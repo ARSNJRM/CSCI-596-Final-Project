@@ -1,0 +1,22 @@
+{
+  "_comment": "TARGET schema for the Step-5 MPI driver (--config). The C++ core does NOT read this yet; it documents the frozen contract so B (MPI/OpenMP) and C/D (Python) can build against it in parallel. Keep keys stable once agreed.",
+  "L": 32,
+  "init": "rand",
+  "q": 0.5,
+  "master_seed": 2026,
+  "burnin_sweeps": 20000,
+  "temperatures": [
+    {"temperature_id": 0, "T": 1.5},
+    {"temperature_id": 1, "T": 1.9},
+    {"temperature_id": 2, "T": 2.1},
+    {"temperature_id": 3, "T": 2.2},
+    {"temperature_id": 4, "T": 2.27},
+    {"temperature_id": 5, "T": 2.35},
+    {"temperature_id": 6, "T": 2.5},
+    {"temperature_id": 7, "T": 2.9},
+    {"temperature_id": 8, "T": 3.5}
+  ],
+  "phase": "pilot",
+  "pilot_sweeps": 50000,
+  "output_dir": "results/pilot"
+}
