@@ -49,8 +49,13 @@ public:
     long long total_energy() const {
         long long e = 0;
         for (int i = 0; i < N_; ++i)
-            e += static_cast<long long>(spin_[i]) * (spin_[right_[i]] + spin_[down_[i]]);
-        return -e;  // H = -sum ...
+            e += energy_term(i);
+        return e;
+    }
+    // One site's right/down bonds. Summing these terms counts each bond once
+    // and is safe to use in an OpenMP 64-bit reduction.
+    long long energy_term(int i) const {
+        return -static_cast<long long>(spin_[i]) * (spin_[right_[i]] + spin_[down_[i]]);
     }
     // Signed magnetization M = sum_i s_i (int64 to avoid overflow for big L).
     long long magnetization() const {

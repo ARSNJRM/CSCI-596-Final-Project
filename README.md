@@ -12,14 +12,13 @@ that beats uniform allocation at equal cost.
 | 1 | Lattice, periodic boundaries, observables | **done** (`include/ising/lattice.hpp`) |
 | 2 | Serial checkerboard Metropolis, lazy proposal q=0.5 | **done** (`include/ising/metropolis.hpp`) |
 | 3 | Burn-in + production runner, L=4 exact-enumeration validation | **done** (`src/ising_main.cpp`, `scripts/`) |
-| 4 | OpenMP intra-lattice parallelism | todo |
-| 5 | MPI temperature-task distribution | todo |
+| 4 | OpenMP intra-lattice parallelism | implemented (`parallel_runner.hpp`); multi-thread runtime check pending |
+| 5 | MPI temperature-task distribution | implemented (`hybrid_main.cpp`); multi-rank runtime check pending |
 | 6–9 | Pilot diagnostics, budget allocation, production, comparison | todo (Python) |
 | 10 | Strong-scaling + visualization | todo |
 | 11 | Reproducible pipeline wiring | partial |
 
-The serial core is validated: MC means match exact L=4 averages within Monte
-Carlo error across the full temperature grid. Run it yourself:
+The serial core can be checked against exact L=4 averages with:
 
 ```bash
 bash scripts/run_validation.sh
@@ -33,6 +32,15 @@ cmake --build build -j
 
 # single temperature, serial
 ./build/ising --L 4 --T 2.27 --burnin 20000 --sweeps 500000 --seed 2026 --out run.csv
+
+# nine-temperature MPI/OpenMP pilot (requires MPI and OpenMP installed)
+OMP_NUM_THREADS=4 mpirun -np 4 ./build/ising --config configs/pilot.example.json
+
+# frozen production plan; each temperature may have its own sweep count
+OMP_NUM_THREADS=4 mpirun -np 4 ./build/ising --plan configs/production.example.json
+
+# Step 4/5 acceptance on a machine with MPI + OpenMP
+python3 scripts/check_hybrid.py
 
 # exact reference (L=4 only)
 python3 scripts/exact_enumeration.py --L 4 --grid
@@ -55,17 +63,29 @@ one must change, change it in one PR and tell everyone.
   engine name. **Step 4 rule:** each OpenMP thread gets its own `Rng` with its
   own `thread_id`; never share a mutable engine.
 - **Runner output CSV**: `T,chain_id,sweep,abs_m,e` with `abs_m = |M|/N`, `e = H/N`.
-- **Config schema** (`configs/pilot.example.json`): target `--config`/`--plan`
-  interface for Step 5. Not yet read by the C++ core; documented so Python
-  (allocator) and the MPI driver build against the same keys.
+- **Config schema**: `--config` reads `configs/pilot.example.json` with a
+  top-level `pilot_sweeps`; `--plan` reads the same common fields with a
+  top-level `production_sweeps` or per-temperature `sweeps` overrides (see
+  `configs/production.example.json`). Temperature IDs must be unique integers.
+  The driver assigns `temperature_id % rank_count`, saves each full chain as
+  `T_id_<id>.csv`, and writes `summary.csv` plus `run_metadata.txt` to
+  `output_dir`. The summary keeps temperature IDs separate and reports the
+  maximum rank wall time. Its means are descriptive; final uncertainty
+  analysis belongs to Steps 6–9.
+- **Thread/MPI behavior**: one persistent OpenMP region per complete chain;
+  a thread-private `mt19937_64` stream uses `(master_seed, temperature_id,
+  thread_id)`. Implicit `omp for` barriers separate colors, and 64-bit
+  reductions finish before one thread records each sweep. MPI requests
+  `MPI_THREAD_FUNNELED`; only the main thread calls MPI. One rank owns each
+  whole temperature chain, with no spatial domain decomposition.
 
 ## Layout
 
 ```
-include/ising/   lattice.hpp  metropolis.hpp  rng.hpp   (header-only core)
-src/             ising_main.cpp                         (CLI runner)
-scripts/         exact_enumeration.py  validate_serial.py  run_validation.sh
-configs/         pilot.example.json                     (frozen config schema)
+include/ising/   lattice.hpp  metropolis.hpp  rng.hpp  parallel_runner.hpp  config.hpp
+src/             hybrid_main.cpp  ising_main.cpp         (hybrid runner; original serial baseline)
+scripts/         exact_enumeration.py  validate_serial.py  run_validation.sh  check_hybrid.py
+configs/         pilot.example.json  production.example.json
 ```
 
 ## Team mapping (from the outline)
@@ -79,10 +99,10 @@ configs/         pilot.example.json                     (frozen config schema)
 - **D — production & analysis** wires the pipeline, runs the three-strategy
   comparison, and makes the magnetization / MSE-vs-cost figures.
 
-## Next step
+## Validation note
 
-Implement **Step 4 (OpenMP)** inside `Metropolis::update_color`: parallelize the
-loop over one color's sites with `#pragma omp parallel for`, give each thread its
-own `Rng(master_seed, task_id, omp_get_thread_num())`, keep the barrier between
-colors. Then re-run `scripts/run_validation.sh` — the pass/fail check must still
-pass (statistical agreement, not bit-identical trajectories).
+The single-thread hybrid runner matches the original serial baseline byte for
+byte for the same seed and parameters. MPI/OpenMP builds and 2/4/8-thread,
+multi-rank statistical checks must be run on a machine with both toolchains.
+The original fixed-seed `run_validation.sh` can fail its 3-sigma criterion at
+T=2.27 with 500,000 sweeps; a longer 2,000,000-sweep check passed locally.

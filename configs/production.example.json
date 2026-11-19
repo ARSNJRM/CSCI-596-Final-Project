@@ -1,0 +1,20 @@
+{
+  "L": 32,
+  "init": "rand",
+  "q": 0.5,
+  "master_seed": 2027,
+  "burnin_sweeps": 20000,
+  "temperatures": [
+    {"temperature_id": 0, "T": 1.5, "sweeps": 50000},
+    {"temperature_id": 1, "T": 1.9, "sweeps": 50000},
+    {"temperature_id": 2, "T": 2.1, "sweeps": 50000},
+    {"temperature_id": 3, "T": 2.2, "sweeps": 50000},
+    {"temperature_id": 4, "T": 2.27, "sweeps": 50000},
+    {"temperature_id": 5, "T": 2.35, "sweeps": 50000},
+    {"temperature_id": 6, "T": 2.5, "sweeps": 50000},
+    {"temperature_id": 7, "T": 2.9, "sweeps": 50000},
+    {"temperature_id": 8, "T": 3.5, "sweeps": 50000}
+  ],
+  "phase": "production",
+  "output_dir": "results/production_example"
+}

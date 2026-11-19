@@ -38,19 +38,19 @@ public:
         update_color(lat, rng, 1);
     }
 
+    // Called by the OpenMP runner for distinct same-color sites. Each caller
+    // owns its RNG; neighbor spins belong to the other, stable color.
+    void attempt_update(Lattice& lat, Rng& rng, int idx) const {
+        if (rng.uniform() >= q_) return;
+        int dE = 2 * lat.spin(idx) * lat.neighbor_sum(idx);
+        if (dE <= 0 || rng.uniform() < ((dE == 4) ? acc4_ : acc8_))
+            lat.flip(idx);
+    }
+
 private:
     void update_color(Lattice& lat, Rng& rng, int color) const {
         const std::vector<int>& sites = lat.color_sites(color);
-        for (int idx : sites) {
-            if (rng.uniform() >= q_) continue;            // lazy: no proposal
-            int dE = 2 * lat.spin(idx) * lat.neighbor_sum(idx);
-            if (dE <= 0) {                                 // always accept
-                lat.flip(idx);
-            } else {
-                double a = (dE == 4) ? acc4_ : acc8_;     // dE is 4 or 8
-                if (rng.uniform() < a) lat.flip(idx);
-            }
-        }
+        for (int idx : sites) attempt_update(lat, rng, idx);
     }
 
     double T_, q_;

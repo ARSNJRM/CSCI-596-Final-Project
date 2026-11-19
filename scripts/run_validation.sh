@@ -4,6 +4,7 @@
 # This is the "preliminary repo" demo: `bash scripts/run_validation.sh`.
 set -euo pipefail
 cd "$(dirname "$0")/.."
+export OMP_NUM_THREADS=1  # validate the unchanged serial baseline
 
 cmake -S . -B build -DCMAKE_BUILD_TYPE=Release >/dev/null
 cmake --build build -j >/dev/null
