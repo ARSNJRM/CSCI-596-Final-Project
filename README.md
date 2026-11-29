@@ -14,7 +14,8 @@ that beats uniform allocation at equal cost.
 | 3 | Burn-in + production runner, L=4 exact-enumeration validation | **done** (`src/ising_main.cpp`, `scripts/`) |
 | 4 | OpenMP intra-lattice parallelism | implemented (`parallel_runner.hpp`); multi-thread runtime check pending |
 | 5 | MPI temperature-task distribution | implemented (`hybrid_main.cpp`); multi-rank runtime check pending |
-| 6–9 | Pilot diagnostics, budget allocation, production, comparison | todo (Python) |
+| 6–7 | Pilot diagnostics, extension/fallback, budget allocation | **implemented, local acceptance passed** (1 rank × 1 thread, `scripts/acceptance_small.py`); integration with D's production/analysis **pending**; g/allocation diagnostic figures deferred to Step 10 |
+| 8–9 | Production sampling, strategy comparison | todo (D) |
 | 10 | Strong-scaling + visualization | todo |
 | 11 | Reproducible pipeline wiring | partial |
 
@@ -278,6 +279,74 @@ master_seed = h & (2^53 − 1)
 - A nearly frozen series (e.g. a single `2/N` deviation) passes `v_near_zero`
   with `g ≈ 1`; that `g` is not physically meaningful, but it is harmless
   because `a_i` is tiny and the temperature gets `n_min`.
+- `c_i` is approximate (`cost_method=approx_task_seconds`): it includes
+  burn-in and CSV I/O and comes from one short pilot task, so it inherits
+  wall-clock noise. In acceptance, actual per-sweep cost was typically
+  1–6% above the pilot estimate; one task on a shared laptop ran at 1.8×.
+  The allocator outputs predicted cost only; D records actual core-seconds.
+- When a temperature stays unreliable at the extension cap, the outline
+  fallback replaces its `g` by its neighbors' `g`, which can underestimate
+  `g` at the hardest temperature. A more conservative alternative,
+  `max(neighbors, own g_raw)`, is not implemented, to stay with the outline.
+- Adaptive strategies pay for the pilot and analysis out of the same total;
+  when the total budget is only a few times the pilot cost they can lose to
+  uniform simply because `B_prod` is smaller.
+- Only 1 rank × 1 thread was exercised here (Apple clang, no OpenMP/MPI).
+  `c_i` is valid only for the pilot's hardware and thread configuration.
+
+### Handoff notes for D (Steps 8–9)
+
+Dependencies: C++17 + CMake for `build/ising`; Python 3 with NumPy only.
+
+Per replicate `k` (`--seed-base` must be the same in every command):
+
+```bash
+# once: build
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release && cmake --build build -j
+
+# 1. pilot attempt 1 with derived seed
+python3 scripts/make_pilot.py --base-config configs/pilot.example.json --rep <k> --seed-base 2026
+OMP_NUM_THREADS=<p> ./build/ising --config results/pilot/rep_<k>/run_001/pilot_config.json
+
+# 2. once, before the comparison: static cap check against the smallest budget level
+python3 scripts/diagnostics.py --input results/pilot/rep_<k> --check-cap --budget-min <B_min> --n-min <n_min>
+
+# 3. diagnostics; if it prints EXTENSION PENDING, run the printed command and repeat
+python3 scripts/diagnostics.py --input results/pilot/rep_<k> --seed-base 2026
+#    record its wall time (x 1 core) as the analysis cost
+
+# 4. three frozen plans
+python3 scripts/allocate_budget.py --diagnostics results/pilot/rep_<k>/pilot_diagnostics.csv \
+    --base-config configs/production.example.json --budget-total <B> \
+    --n-min <n_min> --n-max <n_max> --rep <k> --seed-base 2026 --threads <p> \
+    --analysis-cost <seconds> --analysis-cost-source "<how measured>"
+
+# 5. production, one run per strategy (output_dir is in each plan)
+OMP_NUM_THREADS=<p> ./build/ising --plan results/plans/rep_<k>/aware.json   # likewise uniform, variance
+```
+
+- **Budget levels** are decided in Step 9. The smallest level should be
+  well above the worst-case cap-check total: 59.66 core-s for `rep_000`
+  (L=32, 9 temperatures, `n_min = 10000`), so e.g. ≥ 120 core-s. Rerun the
+  cap check for the final grid, `n_min` and thread configuration.
+- **Two budget levels**: use a separate `--out` per level (e.g.
+  `results/plans/rep_<k>/B<level>/`) and a matching `--production-root`, so
+  plans and production outputs never overwrite each other.
+- **Fields**: cost columns, `cost_method`, `pilot_cost`, `B_prod` and the
+  summary JSON are defined above (Cost accounting, Allocation outputs).
+  Report D's actual core-seconds next to `predicted_total`.
+- **Extension and seed rules**: see "Pilot extension and fallback" and
+  "Seeds". Production seeds depend on `(rep, strategy)` only, so the two
+  budget levels of one replicate reuse the same three seeds.
+- **Sample run**: `python3 scripts/acceptance_small.py` runs the whole chain
+  on `configs/acceptance_small.json` (L=16, 5 temperatures, budget 15
+  core-s) and writes a sample pilot, `pilot_diagnostics.csv`, plans and
+  production under `results/acceptance/` (gitignored; ~1 min on an Apple
+  M2). Use `--rep <k>` for a fresh run; existing directories are never
+  overwritten. A development sample for the full grid is
+  `results/pilot/rep_000/` with `results/plans/rep_000/` (budget 60 core-s).
+- **Tests**: `python3 scripts/test_diagnostics.py` and
+  `python3 scripts/test_allocate_budget.py` (both also run under pytest).
 
 ## Layout
 
@@ -285,7 +354,9 @@ master_seed = h & (2^53 − 1)
 include/ising/   lattice.hpp  metropolis.hpp  rng.hpp  parallel_runner.hpp  config.hpp
 src/             hybrid_main.cpp  ising_main.cpp         (hybrid runner; original serial baseline)
 scripts/         exact_enumeration.py  validate_serial.py  run_validation.sh  check_hybrid.py
-configs/         pilot.example.json  production.example.json
+                 diagnostics.py  allocate_budget.py  make_pilot.py  acceptance_small.py
+                 test_diagnostics.py  test_allocate_budget.py       (Steps 6–7)
+configs/         pilot.example.json  production.example.json  diagnostics.json  acceptance_small.json
 ```
 
 ## Team mapping (from the outline)
