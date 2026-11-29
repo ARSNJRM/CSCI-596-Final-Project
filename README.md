@@ -172,11 +172,18 @@ Written to `--out` (normally `results/plans/rep_<k>/`):
 - `<strategy>_meta.csv` — per temperature: `temperature_id`, `T`, `a_i`,
   continuous `n_star`, integer `n`, `predicted_cost` (`c_i · n`, core-seconds,
   measurement only), `clipped_min`, `clipped_max`.
-- `<strategy>_summary.json` — `strategy`, `rep`, `master_seed`, `threads`,
-  `n_min`, `n_max`, `cost_method`, `budget_total`, each overhead item
-  (`production_burnin`, `pilot`, `analysis`, plus how `analysis` was
-  obtained), `B_prod`, `predicted_cost`, `leftover`, `rounding_loss`
-  (adaptive only), and `fallback_reason` (e.g. all `a_i = 0` → uniform).
+- `<strategy>_summary.json` — `strategy`, `rep`, `seed_base`, `master_seed`,
+  `threads`, `n_min`, `n_max`, `cost_method`, `unit`, `budget_total`,
+  `overheads` (`production_burnin`, `pilot`, `analysis`) with
+  `analysis_cost_source`, `B_prod`, `predicted_cost` (`Σ c_i·n_i`),
+  `predicted_total` (`predicted_cost` + overheads), `leftover`
+  (`B_prod − predicted_cost`), `solver` (`uniform`, `bisection`, `all_caps`,
+  `uniform_fallback`), `objective_continuous` / `objective_integer`
+  (`Σ a_i/n_i` at `n_star` and at integer `n`), `rounding_loss`
+  (their difference; adaptive only, `null` for uniform), `fallback_reason`
+  (e.g. all `a_i = 0` → uniform), and the input paths and `output_dir`.
+- `clipped_min` / `clipped_max` in the meta CSV are `1`/`0` flags taken from the
+  continuous solution `n_star` (the active bound constraints).
 
 Weights are `w_i = 1/M`. Variance-only uses `a_i = w_i·v_i`; aware uses
 `a_i = w_i·g_i·v_i`.
@@ -194,8 +201,9 @@ Weights are `w_i = 1/M`. Variance-only uses `a_i = w_i·v_i`; aware uses
 - `pilot_cost_i = Σ_attempts threads × task_seconds` (includes every attempt's burn-in).
 - Production burn-in overhead: `Σ_i c_i · burnin`.
 - Analysis overhead: `--analysis-cost` in core-seconds (default 0), e.g.
-  measured wall time of `diagnostics.py` × 1 core; deducted only for the
-  adaptive strategies. Its source is recorded in the summary JSON.
+  measured wall time of `diagnostics.py` × 1 core (example: `--analysis-cost 0.48`,
+  the 0.48 s run on `rep_000/run_001`); deducted only for the adaptive
+  strategies. Its source (`--analysis-cost-source`) is recorded in the summary JSON.
 - `B_prod`:
   - uniform: `budget_total − Σ c_i·burnin`
   - adaptive: `budget_total − Σ c_i·burnin − Σ pilot_cost_i − analysis_cost`
@@ -230,6 +238,12 @@ master_seed = h & (2^53 − 1)
 - Exception: `results/pilot/rep_000/run_001` (the Step 0 development pilot)
   used the example config's `master_seed = 2026` unchanged. Real replicates
   start at `rep_001` and use derived seeds.
+
+### Known limitations
+
+- A nearly frozen series (e.g. a single `2/N` deviation) passes `v_near_zero`
+  with `g ≈ 1`; that `g` is not physically meaningful, but it is harmless
+  because `a_i` is tiny and the temperature gets `n_min`.
 
 ## Layout
 
