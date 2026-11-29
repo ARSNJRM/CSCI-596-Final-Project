@@ -1,0 +1,8 @@
+{
+  "min_eff_samples": 50,
+  "v_near_zero": 1e-12,
+  "max_disagreement": 0.3,
+  "eps": 1e-12,
+  "extension_factor": 2,
+  "max_extension_factor": 4
+}

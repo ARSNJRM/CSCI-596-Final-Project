@@ -1,0 +1,28 @@
+{
+  "_comment": "Step 6-7 local acceptance (scripts/acceptance_small.py). Small lattice, own budget, seeds and output roots; not an experiment configuration.",
+  "base": {
+    "L": 16,
+    "init": "rand",
+    "q": 0.5,
+    "burnin_sweeps": 2000,
+    "pilot_sweeps": 5000,
+    "temperatures": [
+      {"temperature_id": 0, "T": 1.5},
+      {"temperature_id": 1, "T": 2.1},
+      {"temperature_id": 2, "T": 2.27},
+      {"temperature_id": 3, "T": 2.5},
+      {"temperature_id": 4, "T": 3.5}
+    ]
+  },
+  "rep": 1,
+  "seed_base": 596,
+  "threads": 1,
+  "launcher": [],
+  "budget_total": 15.0,
+  "n_min": 2000,
+  "n_max": 5000000,
+  "diagnostics_config": "configs/diagnostics.json",
+  "pilot_root": "results/acceptance/pilot",
+  "plans_root": "results/acceptance/plans",
+  "production_root": "results/acceptance/production"
+}
