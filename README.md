@@ -79,6 +79,158 @@ one must change, change it in one PR and tell everyone.
   `MPI_THREAD_FUNNELED`; only the main thread calls MPI. One rank owns each
   whole temperature chain, with no spatial domain decomposition.
 
+## Step 6–7 interface
+
+Frozen contract for pilot diagnostics (`scripts/diagnostics.py`) and budget
+allocation (`scripts/allocate_budget.py`). Later code and Workstream D follow
+it. Python dependency: NumPy only.
+
+### Directories
+
+| What | Path |
+|------|------|
+| Pilot attempt `a` of replicate `k` (never overwritten) | `results/pilot/rep_<k>/run_<a>/` (`run_001`, `run_002`, …) |
+| Diagnostics table | `results/pilot/rep_<k>/pilot_diagnostics.csv` (this exact name; there is no `diagnostics.csv`) |
+| Diagnostics thresholds used | `results/pilot/rep_<k>/pilot_diagnostics_config.json` (copy of the config below) |
+| Plans for replicate `k` | `results/plans/rep_<k>/` |
+| Production output | `results/production/rep_<k>/<strategy>/`, set as each plan's `output_dir` |
+
+The pilot is rerun for every replicate (Step 9), so pilot attempts,
+diagnostics and plans are all keyed by `rep_<k>`. `rep_000` is development
+data: `results/pilot/rep_000/run_001` is the Step 0 pilot, run with the
+example config's `master_seed = 2026` rather than the derived seed rule
+below; it is not part of the comparison.
+
+Each pilot run directory holds the config copy that was run
+(`pilot_config.json`), the runner outputs (`T_id_<id>.csv`, `summary.csv`,
+`run_metadata.txt`), and `run_info.txt` (attempt id, seed, command, git commit,
+build info, compiler, hardware, wall time). `threads_per_rank=` in
+`run_metadata.txt` is the authoritative thread count for cost estimation.
+
+### `results/pilot/rep_<k>/pilot_diagnostics.csv` (one row per temperature)
+
+The observable is `abs_m` from the runner CSV.
+
+| Column | Meaning |
+|---|---|
+| `temperature_id`, `T` | identifiers |
+| `attempt_id`, `n_pilot` | pilot attempt whose series is used (the last complete one); number of samples actually read |
+| `v_raw`, `v` | raw sample variance; variance actually used after fallback |
+| `g_ips`, `g_sokal` | raw results of both estimators; IPS is primary |
+| `ips_lag`, `sokal_window` | last lag used by IPS; Sokal window `W`; empty and flagged when no truncation was found |
+| `g_raw`, `g` | primary raw estimate (`g_ips`); value actually used (clipped to ≥ 1 and/or filled by fallback) |
+| `c`, `cost_method` | cost per sweep in core-seconds; `approx_task_seconds` or `measured` |
+| `pilot_cost` | core-seconds of **all** pilot attempts at this temperature, including each attempt's burn-in |
+| `status` | `ok` if both `v_status` and `g_status` are `ok`, else `unreliable` |
+| `v_status`, `g_status` | `ok` / `unreliable` / `unavailable`, decided separately |
+| `extension_count` | number of pilot extensions (attempts − 1) |
+| `fallback_reason` | empty if no fallback; otherwise what was filled and from which temperatures |
+
+Estimator definitions (outline Step 6):
+
+- `ρ(k)` from the mean-subtracted series, zero-padded to `2n`, FFT; lag `k`
+  divided by `(n − k)`, then normalized by `ρ(0)`.
+- IPS: `Γ_m = ρ(2m) + ρ(2m+1)`, summed until the first `Γ_m ≤ 0`;
+  `g = −1 + 2 Σ Γ_m`, `τ_int = g/2` (equivalent to `1 + 2 Σ_{k≥1} ρ(k)`).
+- Sokal: smallest window `W` with `W ≥ 5·g(W)`, where `g(W) = 1 + 2 Σ_{k=1}^{W} ρ(k)`.
+  In the `τ_int = 1/2 + Σρ` convention this is `W ≥ c·τ_int` with `c = 10`.
+- Disagreement, computed before clipping:
+  `|g_ips − g_sokal| / max(|g_ips|, |g_sokal|, eps)`; non-finite estimates are
+  flagged directly and excluded.
+
+### Diagnostics config: `configs/diagnostics.json`
+
+All thresholds live here, are fixed before the comparison, and are copied to
+`results/pilot/rep_<k>/pilot_diagnostics_config.json` on every run.
+
+| Key | Meaning | Initial value |
+|---|---|---|
+| `min_eff_samples` | `g_status` unreliable if `n_pilot < min_eff_samples · g` (50·g = 100·τ_int) | 50 |
+| `v_near_zero` | `v_status` unavailable if `v_raw` < this or non-finite | 1e-12 |
+| `max_disagreement` | `g_status` unreliable if IPS/Sokal disagreement exceeds this | 0.3 |
+| `eps` | floor in the disagreement denominator | 1e-12 |
+| `extension_factor` | length multiplier per extension | 2 |
+| `max_extension_factor` | cap on pilot length relative to the starting length | 4 |
+
+`v_near_zero = 1e-12` is only a division guard that catches effectively
+constant series. At L=32 the smallest change in `abs_m` is `2/N`, and a
+single such deviation in 50,000 samples already gives `v ≈ 8e-11`, so any
+series that moves at all clears the threshold. Low but real variance (e.g.
+a nearly frozen low-temperature chain) is handled by `min_eff_samples`, not
+by this threshold.
+
+### Allocation outputs (per strategy: `uniform`, `variance`, `aware`)
+
+Written to `--out` (normally `results/plans/rep_<k>/`):
+
+- `<strategy>.json` — plan read directly by `./build/ising --plan`, same schema
+  as `configs/production.example.json` (`L`, `init`, `q`, `master_seed`,
+  `burnin_sweeps`, `phase: "production"`, `output_dir`, and per-temperature
+  `{temperature_id, T, sweeps}`). `L`, `q`, `init`, `burnin_sweeps` and the
+  temperature list come from `--base-config`. `sweeps` ≤ 2^31 − 1 (`config.hpp`
+  reads it as a 32-bit `int`).
+- `<strategy>_meta.csv` — per temperature: `temperature_id`, `T`, `a_i`,
+  continuous `n_star`, integer `n`, `predicted_cost` (`c_i · n`, core-seconds,
+  measurement only), `clipped_min`, `clipped_max`.
+- `<strategy>_summary.json` — `strategy`, `rep`, `master_seed`, `threads`,
+  `n_min`, `n_max`, `cost_method`, `budget_total`, each overhead item
+  (`production_burnin`, `pilot`, `analysis`, plus how `analysis` was
+  obtained), `B_prod`, `predicted_cost`, `leftover`, `rounding_loss`
+  (adaptive only), and `fallback_reason` (e.g. all `a_i = 0` → uniform).
+
+Weights are `w_i = 1/M`. Variance-only uses `a_i = w_i·v_i`; aware uses
+`a_i = w_i·g_i·v_i`.
+
+### Cost accounting
+
+- Unit: **core-seconds** everywhere.
+- First-version cost per sweep, from the attempt used:
+  `c_i ≈ threads × task_seconds / (burnin + n_pilot)`, `cost_method=approx_task_seconds`.
+  `task_seconds` covers burn-in, production and CSV writing for the whole task
+  (there is no production-only timer), so `c_i` includes burn-in and I/O time.
+  It is valid only when pilot and production use the same hardware and
+  thread configuration; `allocate_budget.py --threads` must equal the pilot's
+  `threads_per_rank`.
+- `pilot_cost_i = Σ_attempts threads × task_seconds` (includes every attempt's burn-in).
+- Production burn-in overhead: `Σ_i c_i · burnin`.
+- Analysis overhead: `--analysis-cost` in core-seconds (default 0), e.g.
+  measured wall time of `diagnostics.py` × 1 core; deducted only for the
+  adaptive strategies. Its source is recorded in the summary JSON.
+- `B_prod`:
+  - uniform: `budget_total − Σ c_i·burnin`
+  - adaptive: `budget_total − Σ c_i·burnin − Σ pilot_cost_i − analysis_cost`
+    (pilot burn-in is already in `pilot_cost`; it is not deducted twice).
+- This workstream outputs **predicted** cost only. D records actual
+  core-seconds (including idle reserved cores); cluster queue time is
+  recorded separately.
+
+### Seeds
+
+Every config gets one `master_seed`; the runner derives per-thread streams
+via splitmix64 from `(master_seed, temperature_id, thread_id)`. The Python
+side derives `master_seed` as:
+
+```text
+mix(x)  = splitmix64 finalizer on uint64 (wrapping arithmetic)
+h       = mix(seed_base)
+h       = mix(h ^ domain)      # domain: 1 = pilot, 2 = production
+h       = mix(h ^ rep)         # replicate index k
+h       = mix(h ^ sub)         # pilot: attempt_id; production: 0 uniform, 1 variance, 2 aware
+master_seed = h & (2^53 − 1)
+```
+
+- Pilot seeds depend on `(rep, attempt)`; production seeds on
+  `(rep, strategy)`. The three strategies never share a seed, and production
+  seeds never equal pilot seeds (the domain tag separates them; the
+  allocator also errors on any collision among seeds it has written).
+- `config.hpp` accepts only exact non-negative integers ≤ 2^53 − 1; every seed
+  is checked against that range before a config is written.
+- `seed_base` is a command-line argument (default 2026) and is recorded in
+  every summary.
+- Exception: `results/pilot/rep_000/run_001` (the Step 0 development pilot)
+  used the example config's `master_seed = 2026` unchanged. Real replicates
+  start at `rep_001` and use derived seeds.
+
 ## Layout
 
 ```
