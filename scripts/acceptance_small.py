@@ -91,11 +91,13 @@ def main(argv=None):
         failures.append("cap check exceeds budget_total")
 
     # 3. diagnostics, running each requested extension
+    diag_passes = []
     for _ in range(10):
         p, diag_dt = py("diagnostics.py", "--input", rep_dir, "--config", acc["diagnostics_config"],
                         "--seed-base", acc["seed_base"])
         if p.returncode != 0:
             raise SystemExit("diagnostics failed")
+        diag_passes.append(diag_dt)
         if "EXTENSION PENDING" not in p.stdout:
             break
         runs = sorted(n for n in os.listdir(rep_dir) if n.startswith("run_"))
@@ -106,7 +108,8 @@ def main(argv=None):
               f"{[t['temperature_id'] for t in ext['temperatures']]}) done in {dt:.2f} s")
     else:
         raise SystemExit("extension loop did not terminate")
-    print(f"[diag] final pass {diag_dt:.2f} s")
+    print(f"[diag] {len(diag_passes)} pass(es), total {sum(diag_passes):.2f} s "
+          f"({', '.join(f'{d:.2f}' for d in diag_passes)})")
     diag_csv = os.path.join(rep_dir, "pilot_diagnostics.csv")
     rows = list(csv.DictReader(open(diag_csv)))
     for r in rows:
@@ -116,13 +119,15 @@ def main(argv=None):
         if r["v"] == "" or r["g"] == "":
             failures.append(f"diagnostics id {r['temperature_id']}: empty v/g")
 
-    # 4. allocation (analysis cost = measured final diagnostics wall time x 1 core)
-    analysis = round(diag_dt, 3)
+    # 4. allocation (analysis cost = summed wall time of every diagnostics pass x 1 core;
+    #    the one-off static cap check is excluded)
+    analysis = round(sum(diag_passes), 3)
     p, _ = py("allocate_budget.py", "--diagnostics", diag_csv, "--base-config", base_path,
               "--budget-total", acc["budget_total"], "--n-min", acc["n_min"],
               "--n-max", acc["n_max"], "--rep", rep, "--seed-base", acc["seed_base"],
               "--threads", acc["threads"], "--analysis-cost", analysis,
-              "--analysis-cost-source", "final diagnostics.py wall time x 1 core (acceptance)",
+              "--analysis-cost-source", f"sum of {len(diag_passes)} diagnostics.py pass wall times x 1 core "
+              "(acceptance; cap check excluded)",
               "--out", plans, "--production-root", acc["production_root"])
     if p.returncode != 0:
         raise SystemExit("allocate_budget failed")

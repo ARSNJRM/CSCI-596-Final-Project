@@ -193,7 +193,8 @@ def load_run(run_dir):
     with open(os.path.join(run_dir, "pilot_config.json")) as f:
         pcfg = json.load(f)
     burnin = int(pcfg["burnin_sweeps"])
-    cfg_T = {int(t["temperature_id"]): float(t["T"]) for t in pcfg["temperatures"]}
+    cfg_T = {int(t["temperature_id"]): _finite_float(t["T"], "pilot_config.json T")
+             for t in pcfg["temperatures"]}
 
     summary = {}
     with open(os.path.join(run_dir, "summary.csv")) as f:
@@ -261,6 +262,8 @@ def load_series(path, T_expected):
         raise ValueError(f"{path}: more than one chain_id")
     if not np.all(np.isfinite(x)):
         raise ValueError(f"{path}: NaN/Inf in abs_m at sweeps {sweep[~np.isfinite(x)][:5].tolist()}")
+    if not np.all(np.isfinite(T)):
+        raise ValueError(f"{path}: non-finite T at sweeps {sweep[~np.isfinite(T)][:5].tolist()}")
     if np.any(np.abs(T - T_expected) > T_TOL):
         raise ValueError(f"{path}: T column does not match summary.csv T={T_expected}")
     if not np.array_equal(sweep, np.arange(sweep[0], sweep[0] + len(sweep))):
@@ -409,6 +412,11 @@ def load_attempts(rep_dir):
         for tid, s in r["summary"].items():
             if abs(s["T"] - runs[0]["summary"][tid]["T"]) > T_TOL:
                 raise ValueError(f"{r['run_dir']}: T of id {tid} differs from run_001")
+    for r in runs[1:]:
+        for k in ("L", "q", "init"):
+            if r["pcfg"].get(k) != runs[0]["pcfg"].get(k):
+                raise ValueError(f"{r['run_dir']}: {k}={r['pcfg'].get(k)!r} differs from run_001 "
+                                 f"{k}={runs[0]['pcfg'].get(k)!r}; attempts must simulate the same model")
     threads = {r["threads"] for r in runs}
     if len(threads) != 1:
         raise ValueError(f"{rep_dir}: attempts use different threads_per_rank {sorted(threads)}")

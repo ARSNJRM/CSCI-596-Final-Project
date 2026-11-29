@@ -283,6 +283,8 @@ def load_diagnostics(path):
         "pilot_cost": np.array([_num(r["pilot_cost"]) for r in rows]),
         "cost_method": methods.pop(),
     }
+    if not np.all(np.isfinite(d["T"])):
+        raise ValueError(f"{path}: non-finite T")
     check_costs(d["c"])
     if not np.all(np.isfinite(d["pilot_cost"])) or np.any(d["pilot_cost"] < 0):
         raise ValueError(f"{path}: pilot_cost must be finite and non-negative")
@@ -306,15 +308,24 @@ def load_diagnostics(path):
 
 
 def pilot_runs(rep_dir, attempt_ids, threads):
-    """Check every pilot attempt in rep_dir used `threads`; return their master_seeds."""
+    """Check every pilot attempt in rep_dir used `threads`.
+
+    Returns (master_seeds, pilot_configs) where pilot_configs maps run name to
+    that attempt's pilot_config.json.
+    """
     runs = sorted(n for n in os.listdir(rep_dir)
                   if re.fullmatch(r"run_\d+", n) and os.path.isdir(os.path.join(rep_dir, n)))
     found = {int(n[4:]) for n in runs}
     missing = [a for a in attempt_ids if a not in found]
     if missing:
         raise ValueError(f"{rep_dir}: pilot attempts {missing} referenced by diagnostics not found")
-    seeds = []
+    seeds, configs = [], {}
     for n in runs:
+        cfg_path = os.path.join(rep_dir, n, "pilot_config.json")
+        if not os.path.isfile(cfg_path):
+            raise ValueError(f"{rep_dir}/{n}: missing pilot_config.json")
+        with open(cfg_path) as f:
+            configs[n] = json.load(f)
         meta = {}
         with open(os.path.join(rep_dir, n, "run_metadata.txt")) as f:
             for line in f:
@@ -327,7 +338,28 @@ def pilot_runs(rep_dir, attempt_ids, threads):
                              "c_i is only valid for the pilot's thread configuration")
         if "master_seed" in meta:
             seeds.append(int(meta["master_seed"]))
-    return seeds
+    return seeds, configs
+
+
+PHYSICS_KEYS = ("L", "q", "init")
+
+
+def check_pilot_physics(base, pilot_configs, base_path):
+    """L, q and init of the base config must equal every pilot attempt's.
+
+    burnin_sweeps may differ (pilot vs production); returns the pilot burn-ins
+    per attempt for the summary.
+    """
+    burnins = {}
+    for name, pc in sorted(pilot_configs.items()):
+        for k in PHYSICS_KEYS:
+            if k not in pc:
+                raise ValueError(f"{name}/pilot_config.json: missing {k}")
+            if pc[k] != base[k]:
+                raise ValueError(f"{base_path}: {k}={base[k]!r} differs from pilot {name} "
+                                 f"{k}={pc[k]!r}; c_i, v_i and g_i were measured for the pilot's model")
+        burnins[name] = pc.get("burnin_sweeps")
+    return burnins
 
 
 def load_base(path, diag):
@@ -341,6 +373,8 @@ def load_base(path, diag):
     if ids != diag["ids"]:
         raise ValueError(f"{path}: temperature_ids {ids} != diagnostics {diag['ids']}")
     for t, T in zip(temps, diag["T"]):
+        if not math.isfinite(float(t["T"])):
+            raise ValueError(f"{path}: non-finite T for id {t['temperature_id']}: {t['T']!r}")
         if abs(float(t["T"]) - T) > T_TOL:
             raise ValueError(f"{path}: T mismatch for id {t['temperature_id']}: {t['T']} vs {T}")
     burnin = base["burnin_sweeps"]
@@ -410,8 +444,9 @@ def main(argv=None):
         raise ValueError(f"--rep {args.rep} does not match diagnostics directory {rep_dir}")
 
     diag = load_diagnostics(args.diagnostics)
-    pilot_seeds = pilot_runs(rep_dir, diag["attempt_ids"], args.threads)
+    pilot_seeds, pilot_configs = pilot_runs(rep_dir, diag["attempt_ids"], args.threads)
     base, temps = load_base(args.base_config, diag)
+    pilot_burnins = check_pilot_physics(base, pilot_configs, args.base_config)
     burnin = base["burnin_sweeps"]
     c = diag["c"]
 
@@ -440,6 +475,8 @@ def main(argv=None):
             "master_seed": seeds[strategy], "threads": args.threads,
             "n_min": args.n_min, "n_max": args.n_max, "cost_method": diag["cost_method"],
             "unit": "core-seconds",
+            "production_burnin_sweeps": burnin,
+            "pilot_burnin_sweeps": pilot_burnins,
             "budget_total": args.budget_total,
             "overheads": {"production_burnin": budget["production_burnin"],
                           "pilot": budget["pilot"], "analysis": budget["analysis"]},

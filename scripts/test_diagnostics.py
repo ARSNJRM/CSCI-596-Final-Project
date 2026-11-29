@@ -151,14 +151,15 @@ def _raises(fn, *a, **kw):
     return False
 
 
-def write_run(rep_dir, attempt, temps, burnin=100, threads=1, seed=2026, sec_per_sweep=1e-5):
+def write_run(rep_dir, attempt, temps, burnin=100, threads=1, seed=2026, sec_per_sweep=1e-5,
+              L=8, q=0.5, init="rand"):
     """Write a fake runner output. temps: [(tid, T, series)]."""
     d = os.path.join(rep_dir, f"run_{attempt:03d}")
     os.makedirs(d, exist_ok=True)
     cfg_path = os.path.join(d, "pilot_config.json")
     if not os.path.exists(cfg_path):  # extensions already have their config
         with open(cfg_path, "w") as f:
-            json.dump({"L": 8, "init": "rand", "q": 0.5, "master_seed": seed,
+            json.dump({"L": L, "init": init, "q": q, "master_seed": seed,
                        "burnin_sweeps": burnin, "phase": "pilot", "output_dir": d,
                        "temperatures": [{"temperature_id": t, "T": T, "sweeps": len(x)}
                                         for t, T, x in temps]}, f)
@@ -244,6 +245,36 @@ def test_edge_truncated_series_uses_samples_read():
         open(path, "w").write("\n".join(lines[:2001]) + "\n")  # header + 2000 rows
         per = dg.collect(dg.load_attempts(rep), CFG)
         assert per[0]["diag"]["n_pilot"] == 2000
+
+
+def test_edge_nonfinite_T_rejected():
+    for bad in ("nan", "inf"):
+        with tempfile.TemporaryDirectory() as tmp:
+            rep = os.path.join(tmp, "rep_001")
+            d, _ = write_run(rep, 1, [(0, 2.0, ar1(0.5, 300, 1))])
+            path = os.path.join(d, "T_id_0.csv")
+            lines = open(path).read().splitlines()
+            lines[5] = f"{bad},0,4,0.5,-1.0"
+            open(path, "w").write("\n".join(lines) + "\n")
+            try:
+                dg.load_attempts(rep)
+                raise AssertionError(f"T={bad} accepted")
+            except ValueError as e:
+                assert "non-finite T" in str(e), e
+
+
+def test_attempts_must_share_L_q_init():
+    for k, bad in (("L", 16), ("q", 0.4), ("init", "up")):
+        with tempfile.TemporaryDirectory() as tmp:
+            rep = os.path.join(tmp, "rep_001")
+            write_run(rep, 1, [(0, 2.0, ar1(0.5, 300, 1)), (1, 3.0, ar1(0.2, 300, 2))])
+            write_run(rep, 2, [(0, 2.0, ar1(0.5, 600, 3))], **{k: bad})
+            assert _raises(dg.load_attempts, rep), k
+    with tempfile.TemporaryDirectory() as tmp:  # burn-in may differ between attempts
+        rep = os.path.join(tmp, "rep_001")
+        write_run(rep, 1, [(0, 2.0, ar1(0.5, 300, 1))])
+        write_run(rep, 2, [(0, 2.0, ar1(0.5, 600, 3))], burnin=200)
+        assert len(dg.load_attempts(rep)) == 2
 
 
 def _run_diag(rep, *extra):

@@ -162,13 +162,19 @@ def test_b_prod_formulas():
 
 
 # ---------------------------------------------------------------- end to end
-def _make_fixture(tmp, threads=1):
+def _make_fixture(tmp, threads=1, pilot=None):
+    """pilot: overrides for run_001/pilot_config.json (L, q, init, burnin_sweeps)."""
     rep = os.path.join(tmp, "pilot", "rep_007")
     run = os.path.join(rep, "run_001")
     os.makedirs(run)
     with open(os.path.join(run, "run_metadata.txt"), "w") as f:
         f.write(f"master_seed=2026\nthreads_per_rank={threads}\n")
     temps = [{"temperature_id": i, "T": T} for i, T in enumerate((1.5, 2.27, 3.5))]
+    pc = {"L": 32, "init": "rand", "q": 0.5, "master_seed": 2026, "burnin_sweeps": 20000,
+          "temperatures": temps, "phase": "pilot", "pilot_sweeps": 50000, "output_dir": run}
+    pc.update(pilot or {})
+    with open(os.path.join(run, "pilot_config.json"), "w") as f:
+        json.dump(pc, f)
     with open(os.path.join(rep, "pilot_diagnostics.csv"), "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=["temperature_id", "T", "attempt_id", "v", "g",
                                           "c", "cost_method", "pilot_cost", "status"])
@@ -225,6 +231,57 @@ def test_cli_threads_mismatch_errors():
                                  "--budget-total", "30", "--n-min", "10000",
                                  "--n-max", "3000000", "--rep", "7", "--threads", "1",
                                  "--out", os.path.join(tmp, "plans")])
+
+
+def _cli(tmp, diag, base, **over):
+    args = {"--diagnostics": diag, "--base-config": base, "--budget-total": "30",
+            "--n-min": "10000", "--n-max": "3000000", "--rep": "7", "--threads": "1",
+            "--out": os.path.join(tmp, "plans"),
+            "--production-root": os.path.join(tmp, "production")}
+    args.update(over)
+    return ab.main([x for kv in args.items() for x in kv])
+
+
+def test_check_pilot_physics():
+    base = {"L": 32, "q": 0.5, "init": "rand", "burnin_sweeps": 20000}
+    ok = {"run_001": dict(base, burnin_sweeps=5000), "run_002": dict(base)}
+    assert ab.check_pilot_physics(base, ok, "b") == {"run_001": 5000, "run_002": 20000}
+    for k, bad in (("L", 16), ("q", 0.4), ("init", "up")):
+        assert _raises(ab.check_pilot_physics, base,
+                       {"run_001": dict(base), "run_002": dict(base, **{k: bad})}, "b")
+    assert _raises(ab.check_pilot_physics, base, {"run_001": {"L": 32, "q": 0.5}}, "b")
+
+
+def test_cli_rejects_physics_mismatch():
+    for k, bad in (("L", 16), ("q", 0.4), ("init", "up")):
+        with tempfile.TemporaryDirectory() as tmp:
+            diag, base = _make_fixture(tmp, pilot={k: bad})
+            assert _raises(_cli, tmp, diag, base), k
+
+
+def test_cli_burnin_may_differ_and_is_recorded():
+    with tempfile.TemporaryDirectory() as tmp:
+        diag, base = _make_fixture(tmp, pilot={"burnin_sweeps": 5000})
+        assert _cli(tmp, diag, base) == 0
+        summ = json.load(open(os.path.join(tmp, "plans", "aware_summary.json")))
+        assert summ["production_burnin_sweeps"] == 20000
+        assert summ["pilot_burnin_sweeps"] == {"run_001": 5000}
+
+
+def test_rejects_nonfinite_T():
+    with tempfile.TemporaryDirectory() as tmp:
+        diag, base = _make_fixture(tmp)
+        b = json.load(open(base))
+        for bad in (float("nan"), float("inf")):
+            b["temperatures"][1]["T"] = bad
+            json.dump(b, open(base, "w"))  # writes NaN / Infinity, which json.load accepts
+            assert _raises(_cli, tmp, diag, base), bad
+        # non-finite T in the diagnostics table is rejected too
+        diag2, base2 = os.path.join(tmp, "d2.csv"), os.path.join(tmp, "b2.json")
+        lines = open(diag).read().splitlines()
+        lines[2] = lines[2].replace("2.270000", "nan", 1)
+        open(diag2, "w").write("\n".join(lines) + "\n")
+        assert _raises(ab.load_diagnostics, diag2)
 
 
 if __name__ == "__main__":

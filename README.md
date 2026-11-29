@@ -313,7 +313,8 @@ python3 scripts/diagnostics.py --input results/pilot/rep_<k> --check-cap --budge
 
 # 3. diagnostics; if it prints EXTENSION PENDING, run the printed command and repeat
 python3 scripts/diagnostics.py --input results/pilot/rep_<k> --seed-base 2026
-#    record its wall time (x 1 core) as the analysis cost
+#    analysis cost = sum of the wall times (x 1 core) of ALL diagnostics passes of
+#    this replicate, including those that produced extensions
 
 # 4. three frozen plans
 python3 scripts/allocate_budget.py --diagnostics results/pilot/rep_<k>/pilot_diagnostics.csv \
