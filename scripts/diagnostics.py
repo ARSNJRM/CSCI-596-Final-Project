@@ -1,25 +1,36 @@
 #!/usr/bin/env python3
-"""Step 6 pilot diagnostics: variance, integrated autocorrelation, cost.
+"""Step 6 pilot diagnostics: variance, autocorrelation, cost, extension, fallback.
 
-Reads one pilot run directory (runner output: T_id_<id>.csv, summary.csv,
-run_metadata.txt, pilot_config.json) and writes, into the replicate directory
-(default: the parent of the run directory, i.e. results/pilot/rep_<k>/):
+Reads every pilot attempt results/pilot/rep_<k>/run_<a>/ (runner output:
+T_id_<id>.csv, summary.csv, run_metadata.txt, pilot_config.json) and, per
+temperature, diagnoses the series of the LAST attempt that contains it
+(attempts restart from scratch and are never concatenated).
 
-    pilot_diagnostics.csv           one row per temperature (README "Step 6-7 interface")
-    pilot_diagnostics_config.json   copy of the thresholds used
+Two outcomes:
+  * Some temperature is unreliable (v unavailable or g unreliable) and its
+    next length (x extension_factor) stays within max_extension_factor x the
+    run_001 length: write run_<a+1>/pilot_config.json + extension.json with
+    only those temperatures, a new derived seed and the longer length, and
+    print the command to run. pilot_diagnostics.csv is NOT written (an older
+    one is renamed to pilot_diagnostics.superseded.csv).
+  * Otherwise (or with --no-extend): apply the outline Step 6 fallback and
+    write, into rep_<k>/,
+        pilot_diagnostics.csv           one row per temperature, v and g filled
+        pilot_diagnostics_config.json   copy of the thresholds used
+  Both outcomes write pilot_attempts.csv (seed, length, reason, timing per
+  attempt and temperature).
 
 Observable: abs_m. Estimators (see README):
     rho(k)  zero-padded FFT, lag k divided by (n-k), normalized by rho(0)
     IPS     g = -1 + 2 * sum_m Gamma_m, Gamma_m = rho(2m)+rho(2m+1), stop at first Gamma_m <= 0
     Sokal   smallest W with W >= 5 g(W), g(W) = 1 + 2 sum_{k=1..W} rho(k)
 
-Step 2 scope: single attempt per temperature. Pilot extension and fallback
-filling (outline Step 6 item 7) are Step 4; rows that would need a fallback
-are written with empty v/g and a fallback_reason saying so.
-
 Usage:
-    python3 scripts/diagnostics.py --input results/pilot/rep_000/run_001 \
-                                   [--config configs/diagnostics.json] [--out DIR]
+    python3 scripts/diagnostics.py --input results/pilot/rep_001 \
+        [--config configs/diagnostics.json] [--seed-base 2026] [--no-extend]
+    # one-off static cap check (worst case: every temperature extended to the cap)
+    python3 scripts/diagnostics.py --input results/pilot/rep_001 \
+        --check-cap --budget-min 60 --n-min 10000
 Dependencies: NumPy only.
 """
 import argparse
@@ -34,6 +45,7 @@ import numpy as np
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from validate_serial import blocked_se  # noqa: E402  (reused, not copied)
+from allocate_budget import DOMAIN_PILOT, derive_seed  # noqa: E402  (one seed rule)
 
 CONFIG_KEYS = ("min_eff_samples", "v_near_zero", "max_disagreement", "eps",
                "extension_factor", "max_extension_factor")
@@ -144,6 +156,8 @@ def load_config(path):
     for k in CONFIG_KEYS:
         if not (isinstance(cfg[k], (int, float)) and math.isfinite(cfg[k]) and cfg[k] >= 0):
             raise ValueError(f"{path}: {k} must be a finite non-negative number")
+    if not cfg["extension_factor"] > 1 or not cfg["max_extension_factor"] >= 1:
+        raise ValueError(f"{path}: need extension_factor > 1 and max_extension_factor >= 1")
     return cfg
 
 
@@ -191,6 +205,8 @@ def load_run(run_dir):
                 "T": _finite_float(row["T"], "summary.csv T"),
                 "sweeps": int(row["sweeps"]),
                 "task_seconds": _finite_float(row["task_seconds"], "summary.csv task_seconds"),
+                "max_rank_seconds": _finite_float(row["max_rank_seconds"],
+                                                  "summary.csv max_rank_seconds"),
             }
     if set(summary) != set(cfg_T):
         raise ValueError(f"{run_dir}: summary.csv temperature_ids {sorted(summary)} "
@@ -211,8 +227,14 @@ def load_run(run_dir):
              if (m := re.fullmatch(r"T_id_(\d+)\.csv", f))} - set(summary)
     if extra:
         raise ValueError(f"{run_dir}: T_id files without summary rows: {sorted(extra)}")
+    ext = {}
+    ext_path = os.path.join(run_dir, "extension.json")
+    if os.path.isfile(ext_path):
+        with open(ext_path) as f:
+            ext = {int(t["temperature_id"]): t["reason"] for t in json.load(f)["temperatures"]}
     return {"run_dir": run_dir, "attempt_id": attempt_id, "threads": threads,
-            "burnin": burnin, "summary": summary, "series": series}
+            "burnin": burnin, "summary": summary, "series": series, "pcfg": pcfg,
+            "master_seed": meta.get("master_seed", ""), "ext_reasons": ext}
 
 
 def load_series(path, T_expected):
@@ -284,42 +306,268 @@ def diagnose(x, cfg):
     return out
 
 
-def build_rows(run, cfg):
-    rows, details = [], []
-    threads, burnin = run["threads"], run["burnin"]
-    for tid in sorted(run["summary"]):
-        s, x = run["summary"][tid], run["series"][tid]
-        d = diagnose(x, cfg)
-        n = d["n_pilot"]
-        if n != s["sweeps"]:
-            print(f"warning: T_id_{tid}: read {n} samples, summary.csv says {s['sweeps']}",
-                  file=sys.stderr)
-        c = threads * s["task_seconds"] / (burnin + n)
-        pilot_cost = threads * s["task_seconds"]  # single attempt in Step 2
+# --------------------------------------------------------------------------
+# Fallback (outline Step 6 item 7)
+# --------------------------------------------------------------------------
+def _nearest_ok(order_pos, ok_sorted, step):
+    j = order_pos + step
+    while 0 <= j < len(ok_sorted):
+        if ok_sorted[j]:
+            return j
+        j += step
+    return None
 
-        v_used = d["v_raw"] if d["v_status"] == "ok" else None
-        g_used = max(d["g_ips"], 1.0) if d["g_status"] == "ok" else None
-        pending = []
-        if v_used is None:
-            pending.append("v")
-        if g_used is None:
-            pending.append("g")
-        fallback = (f"{'/'.join(pending)} needs fallback (not implemented until Step 4): "
-                    + "; ".join(d["reasons"])) if pending else ""
-        status = "ok" if d["v_status"] == "ok" and d["g_status"] == "ok" else "unreliable"
+
+def fill_fallback(T, v, v_ok, g, g_ok):
+    """Fill unavailable v and g from the ORIGINALLY reliable temperatures.
+
+    Neighbors are the nearest reliable temperatures below and above in T;
+    filled values never act as neighbors.
+      g: max of both sides; one side -> that value; none -> 1; then clip >= 1.
+      v: max of both sides; one side -> that value; no reliable v anywhere -> None
+         (the allocator then allocates uniformly).
+    Returns (v_used, g_used, notes) as lists; notes[i] is a list of strings.
+    """
+    T = np.asarray(T, dtype=float)
+    order = np.argsort(T, kind="stable")
+    pos = np.empty_like(order)
+    pos[order] = np.arange(len(order))
+    v_ok_s = [bool(v_ok[i]) for i in order]
+    g_ok_s = [bool(g_ok[i]) for i in order]
+    v_used, g_used, notes = [], [], []
+    for i in range(len(T)):
+        note = []
+        if v_ok[i]:
+            vu = float(v[i])
+        else:
+            src = [order[j] for j in (_nearest_ok(pos[i], v_ok_s, -1),
+                                      _nearest_ok(pos[i], v_ok_s, +1)) if j is not None]
+            if src:
+                vu = max(float(v[k]) for k in src)
+                note.append(f"v filled = {vu:.6g} (max of reliable neighbors "
+                            + ", ".join(f"T={T[k]:.6g}" for k in src) + ")")
+            else:
+                vu = None
+                note.append("no temperature has a usable variance; adaptive strategies allocate uniformly")
+        if g_ok[i]:
+            gu = max(float(g[i]), 1.0)
+        else:
+            src = [order[j] for j in (_nearest_ok(pos[i], g_ok_s, -1),
+                                      _nearest_ok(pos[i], g_ok_s, +1)) if j is not None]
+            if src:
+                gu = max(max(float(g[k]), 1.0) for k in src)
+                note.append(f"g filled = {gu:.6g} (max of reliable neighbors "
+                            + ", ".join(f"T={T[k]:.6g}" for k in src) + ")")
+            else:
+                gu = 1.0
+                note.append("g filled = 1 (no reliable g at any temperature)")
+            gu = max(gu, 1.0)
+        v_used.append(vu)
+        g_used.append(gu)
+        notes.append(note)
+    return v_used, g_used, notes
+
+
+# --------------------------------------------------------------------------
+# Attempts, extension, static cap
+# --------------------------------------------------------------------------
+def resolve_rep_dir(path):
+    path = os.path.normpath(path)
+    if re.fullmatch(r"run_\d+", os.path.basename(path)):
+        path = os.path.dirname(path)
+    return path
+
+
+def rep_index(rep_dir):
+    m = re.fullmatch(r"rep_(\d+)", os.path.basename(os.path.normpath(rep_dir)))
+    if not m:
+        raise ValueError(f"{rep_dir}: directory name must be rep_<k>")
+    return int(m.group(1))
+
+
+def run_command(run_dir):
+    return f"OMP_NUM_THREADS=<threads> ./build/ising --config {os.path.join(run_dir, 'pilot_config.json')}"
+
+
+def load_attempts(rep_dir):
+    """All run_<a> attempts in rep_dir, ascending. run_001 must cover every temperature."""
+    names = sorted((n for n in os.listdir(rep_dir)
+                    if re.fullmatch(r"run_\d+", n) and os.path.isdir(os.path.join(rep_dir, n))),
+                   key=lambda n: int(n[4:]))
+    if not names or int(names[0][4:]) != 1:
+        raise ValueError(f"{rep_dir}: expected run_001 as the first pilot attempt")
+    runs = []
+    for n in names:
+        d = os.path.join(rep_dir, n)
+        if not os.path.isfile(os.path.join(d, "summary.csv")):
+            raise ValueError(f"{d}: attempt has not been run (no summary.csv). Run:\n  {run_command(d)}")
+        runs.append(load_run(d))
+    all_ids = set(runs[0]["summary"])
+    for r in runs[1:]:
+        if not set(r["summary"]) <= all_ids:
+            raise ValueError(f"{r['run_dir']}: temperatures not in run_001")
+        for tid, s in r["summary"].items():
+            if abs(s["T"] - runs[0]["summary"][tid]["T"]) > T_TOL:
+                raise ValueError(f"{r['run_dir']}: T of id {tid} differs from run_001")
+    threads = {r["threads"] for r in runs}
+    if len(threads) != 1:
+        raise ValueError(f"{rep_dir}: attempts use different threads_per_rank {sorted(threads)}")
+    return runs
+
+
+def worst_case_pilot_cost(c, burnin, start_len, factor, max_factor):
+    """Per-temperature pilot cost if every temperature is extended to the cap.
+
+    Same definition as pilot_cost: sum over attempts of c_i * (burnin + length),
+    lengths start_len * factor^j while <= start_len * max_factor.
+    """
+    c = np.asarray(c, dtype=float)
+    start = np.asarray(start_len, dtype=float)
+    total = np.zeros_like(c)
+    mult = 1.0
+    while mult <= max_factor * (1 + 1e-12):
+        total += c * (burnin + start * mult)
+        mult *= factor
+    return total
+
+
+def check_cap(runs, cfg, budget_min, n_min, prod_burnin=None):
+    first = runs[0]
+    ids = sorted(first["summary"])
+    s = first["summary"]
+    n0 = np.array([len(first["series"][t]) for t in ids], dtype=float)
+    c = np.array([first["threads"] * s[t]["task_seconds"] / (first["burnin"] + len(first["series"][t]))
+                  for t in ids])
+    pb = first["burnin"] if prod_burnin is None else prod_burnin
+    pilot = worst_case_pilot_cost(c, first["burnin"], n0, cfg["extension_factor"],
+                                  cfg["max_extension_factor"])
+    prod_min = c * (pb + n_min)
+    total = float(pilot.sum() + prod_min.sum())
+    return {"worst_case_pilot_cost": float(pilot.sum()), "production_minimum": float(prod_min.sum()),
+            "total": total, "budget_min": budget_min, "ok": total <= budget_min}
+
+
+def plan_extension(per_temp, cfg, no_extend):
+    """Split unreliable temperatures into (to_extend [(tid, next_len, reason)], capped {tid: note})."""
+    extend, capped = [], {}
+    for tid, p in per_temp.items():
+        d = p["diag"]
+        if d["v_status"] == "ok" and d["g_status"] == "ok":
+            continue
+        reason = "; ".join(d["reasons"])
+        if no_extend:
+            capped[tid] = "extension disabled (--no-extend)"
+            continue
+        nxt = int(round(d["n_pilot"] * cfg["extension_factor"]))
+        cap = p["start_len"] * cfg["max_extension_factor"]
+        if nxt <= cap * (1 + 1e-12):
+            extend.append((tid, nxt, reason))
+        else:
+            capped[tid] = (f"extension cap reached ({p['n_attempts']} attempt(s), "
+                           f"next length {nxt} > {cfg['max_extension_factor']:g} x {p['start_len']})")
+    return extend, capped
+
+
+def write_extension(rep_dir, runs, extend, seed_base):
+    attempt = runs[-1]["attempt_id"] + 1
+    run_dir = os.path.join(rep_dir, f"run_{attempt:03d}")
+    if os.path.exists(run_dir):
+        raise ValueError(f"{run_dir} already exists")
+    seed = derive_seed(seed_base, DOMAIN_PILOT, rep_index(rep_dir), attempt)
+    used = {str(r["master_seed"]) for r in runs}
+    if str(seed) in used:
+        raise ValueError(f"derived pilot seed {seed} collides with an earlier attempt")
+    base = runs[0]["pcfg"]
+    T_of = runs[0]["summary"]
+    cfg = {k: base[k] for k in ("L", "init", "q", "burnin_sweeps")}
+    cfg.update({"master_seed": seed,
+                "temperatures": [{"temperature_id": tid, "T": float(f"{T_of[tid]['T']:.6f}"),
+                                  "sweeps": n} for tid, n, _ in sorted(extend)],
+                "phase": "pilot", "output_dir": run_dir})
+    os.makedirs(run_dir)
+    with open(os.path.join(run_dir, "pilot_config.json"), "w") as f:
+        json.dump(cfg, f, indent=2)
+        f.write("\n")
+    ext = {"attempt_id": attempt, "previous_attempt": runs[-1]["attempt_id"],
+           "rep": rep_index(rep_dir), "seed_base": seed_base, "master_seed": seed,
+           "seed_rule": "derive_seed(seed_base, domain=1 pilot, rep, attempt_id)",
+           "temperatures": [{"temperature_id": tid, "sweeps": n, "reason": reason}
+                            for tid, n, reason in sorted(extend)]}
+    with open(os.path.join(run_dir, "extension.json"), "w") as f:
+        json.dump(ext, f, indent=2)
+        f.write("\n")
+    return run_dir
+
+
+def write_attempts_csv(rep_dir, runs):
+    path = os.path.join(rep_dir, "pilot_attempts.csv")
+    with open(path, "w", newline="") as f:
+        w = csv.writer(f)
+        w.writerow(["attempt_id", "temperature_id", "T", "master_seed", "threads", "burnin",
+                    "pilot_sweeps", "task_seconds", "core_seconds", "max_rank_seconds", "reason"])
+        for r in runs:
+            for tid in sorted(r["summary"]):
+                s = r["summary"][tid]
+                reason = "initial" if r["attempt_id"] == 1 else r["ext_reasons"].get(tid, "")
+                w.writerow([r["attempt_id"], tid, f"{s['T']:.6f}", r["master_seed"], r["threads"],
+                            r["burnin"], len(r["series"][tid]), repr(s["task_seconds"]),
+                            repr(r["threads"] * s["task_seconds"]), repr(s["max_rank_seconds"]),
+                            reason])
+    return path
+
+
+# --------------------------------------------------------------------------
+# Rows
+# --------------------------------------------------------------------------
+def collect(runs, cfg):
+    """Per temperature: last attempt's diagnosis, cost per sweep, cumulative pilot cost."""
+    per_temp = {}
+    for tid in sorted(runs[0]["summary"]):
+        having = [r for r in runs if tid in r["summary"]]
+        last = having[-1]
+        s = last["summary"][tid]
+        x = last["series"][tid]
+        if len(x) != s["sweeps"]:
+            print(f"warning: {last['run_dir']}/T_id_{tid}.csv: read {len(x)} samples, "
+                  f"summary.csv says {s['sweeps']}", file=sys.stderr)
+        per_temp[tid] = {
+            "T": s["T"], "x": x, "diag": diagnose(x, cfg), "attempt_id": last["attempt_id"],
+            "n_attempts": len(having), "start_len": len(runs[0]["series"][tid]),
+            "c": last["threads"] * s["task_seconds"] / (last["burnin"] + len(x)),
+            "pilot_cost": sum(r["threads"] * r["summary"][tid]["task_seconds"] for r in having),
+        }
+    return per_temp
+
+
+def build_rows(per_temp, capped):
+    ids = sorted(per_temp)
+    T = [per_temp[t]["T"] for t in ids]
+    D = [per_temp[t]["diag"] for t in ids]
+    v_ok = [d["v_status"] == "ok" for d in D]
+    g_ok = [d["g_status"] == "ok" for d in D]
+    v_used, g_used, notes = fill_fallback(T, [d["v_raw"] for d in D], v_ok,
+                                          [d["g_ips"] for d in D], g_ok)
+    rows = []
+    for i, tid in enumerate(ids):
+        p, d = per_temp[tid], D[i]
+        fb = ""
+        if notes[i]:
+            fb = "; ".join(notes[i] + [f"cause: {'; '.join(d['reasons'])}", capped.get(tid, "")])
+            fb = fb.rstrip("; ")
         rows.append({
-            "temperature_id": tid, "T": f"{s['T']:.6f}", "attempt_id": run["attempt_id"],
-            "n_pilot": n, "v_raw": _fmt(d["v_raw"]), "v": _fmt(v_used),
+            "temperature_id": tid, "T": f"{p['T']:.6f}", "attempt_id": p["attempt_id"],
+            "n_pilot": d["n_pilot"], "v_raw": _fmt(d["v_raw"]), "v": _fmt(v_used[i]),
             "g_ips": _fmt(d["g_ips"]), "g_sokal": _fmt(d["g_sokal"]),
             "ips_lag": "" if d["ips_lag"] is None else d["ips_lag"],
             "sokal_window": "" if d["sokal_window"] is None else d["sokal_window"],
-            "g_raw": _fmt(d["g_ips"]), "g": _fmt(g_used),
-            "c": _fmt(c), "cost_method": "approx_task_seconds", "pilot_cost": _fmt(pilot_cost),
-            "status": status, "v_status": d["v_status"], "g_status": d["g_status"],
-            "extension_count": 0, "fallback_reason": fallback,
+            "g_raw": _fmt(d["g_ips"]), "g": _fmt(g_used[i]),
+            "c": _fmt(p["c"]), "cost_method": "approx_task_seconds",
+            "pilot_cost": _fmt(p["pilot_cost"]),
+            "status": "ok" if v_ok[i] and g_ok[i] else "unreliable",
+            "v_status": d["v_status"], "g_status": d["g_status"],
+            "extension_count": p["n_attempts"] - 1, "fallback_reason": fb,
         })
-        details.append((tid, s["T"], x, d))
-    return rows, details
+    return rows
 
 
 def _fmt(v):
@@ -328,54 +576,97 @@ def _fmt(v):
     return repr(float(v))
 
 
-def print_report(rows, details):
-    print(f"{'id':>3} {'T':>6} {'n':>7} {'v_raw':>10} {'g_ips':>9} {'g_sokal':>9} "
-          f"{'lag':>5} {'W':>5} {'disagr':>7} {'c[core-s/sweep]':>16} {'v/g status':>20}")
-    for row, (_, _, _, d) in zip(rows, details):
-        print(f"{row['temperature_id']:>3} {float(row['T']):>6.3f} {row['n_pilot']:>7} "
-              f"{d['v_raw']:>10.3e} {d['g_ips']:>9.2f} {d['g_sokal']:>9.2f} "
-              f"{str(row['ips_lag']):>5} {str(row['sokal_window']):>5} {d['disagreement']:>7.3f} "
-              f"{float(row['c']):>16.3e} {d['v_status'] + '/' + d['g_status']:>20}")
+def print_report(per_temp):
+    print(f"{'id':>3} {'T':>6} {'att':>3} {'n':>7} {'v_raw':>10} {'g_ips':>9} {'g_sokal':>9} "
+          f"{'lag':>5} {'W':>5} {'disagr':>7} {'c[core-s/sweep]':>16} {'v/g status':>22}")
+    for tid, p in sorted(per_temp.items()):
+        d = p["diag"]
+        print(f"{tid:>3} {p['T']:>6.3f} {p['attempt_id']:>3} {d['n_pilot']:>7} {d['v_raw']:>10.3e} "
+              f"{d['g_ips']:>9.2f} {d['g_sokal']:>9.2f} {str(d['ips_lag'] or ''):>5} "
+              f"{str(d['sokal_window'] or ''):>5} {d['disagreement']:>7.3f} {p['c']:>16.3e} "
+              f"{d['v_status'] + '/' + d['g_status']:>22}")
         for reason in d["reasons"]:
             print(f"      - {reason}")
     print("\nBlocked SE curve of mean(abs_m) (diagnostic only; plateau should approach sqrt(g*v/n))")
-    for tid, T, x, d in details:
-        curve = blocked_se_curve(x)
+    for tid, p in sorted(per_temp.items()):
+        d, x = p["diag"], p["x"]
+        if len(x) < 20:
+            continue
         ref = math.sqrt(max(d["g_ips"], 1.0) * d["v_raw"] / len(x)) \
             if math.isfinite(d["g_ips"]) and d["v_status"] == "ok" else float("nan")
-        pts = "  ".join(f"{bl}:{se:.2e}" for _, bl, se in curve)
-        print(f"  id {tid} T={T:.3f} sqrt(gv/n)={ref:.2e} | block_len:SE  {pts}")
+        pts = "  ".join(f"{bl}:{se:.2e}" for _, bl, se in blocked_se_curve(x))
+        print(f"  id {tid} T={p['T']:.3f} sqrt(gv/n)={ref:.2e} | block_len:SE  {pts}")
 
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("--input", required=True, help="pilot run directory results/pilot/rep_<k>/run_<a>")
+    ap.add_argument("--input", required=True, help="replicate directory results/pilot/rep_<k>")
     ap.add_argument("--config", default="configs/diagnostics.json")
-    ap.add_argument("--out", default=None, help="output directory (default: parent of --input)")
+    ap.add_argument("--seed-base", type=int, default=2026, help="seed base for extension attempts")
+    ap.add_argument("--no-extend", action="store_true",
+                    help="do not generate extensions; apply the fallback now")
+    ap.add_argument("--check-cap", action="store_true",
+                    help="only run the static worst-case cap check and exit")
+    ap.add_argument("--budget-min", type=float, help="smallest budget level (core-seconds)")
+    ap.add_argument("--n-min", type=int, help="production minimum sweeps per temperature")
+    ap.add_argument("--prod-burnin", type=int, default=None,
+                    help="production burn-in (default: pilot burn-in)")
     args = ap.parse_args(argv)
 
     cfg = load_config(args.config)
-    run = load_run(args.input)
-    out_dir = args.out or os.path.dirname(os.path.normpath(args.input))
-    os.makedirs(out_dir, exist_ok=True)
+    rep_dir = resolve_rep_dir(args.input)
+    runs = load_attempts(rep_dir)
 
-    rows, details = build_rows(run, cfg)
-    out_csv = os.path.join(out_dir, "pilot_diagnostics.csv")
+    if args.check_cap:
+        if args.budget_min is None or args.n_min is None:
+            raise ValueError("--check-cap needs --budget-min and --n-min")
+        r = check_cap(runs, cfg, args.budget_min, args.n_min, args.prod_burnin)
+        print(f"worst-case pilot cost (all temperatures to x{cfg['max_extension_factor']:g}): "
+              f"{r['worst_case_pilot_cost']:.4f} core-s")
+        print(f"production minimum sum c_i*(burnin + n_min):              {r['production_minimum']:.4f} core-s")
+        print(f"total {r['total']:.4f} vs smallest budget {r['budget_min']:.4f}: "
+              f"{'OK' if r['ok'] else 'EXCEEDS BUDGET - lower the cap or raise the budget'}")
+        return 0 if r["ok"] else 1
+
+    per_temp = collect(runs, cfg)
+    print_report(per_temp)
+    attempts_csv = write_attempts_csv(rep_dir, runs)
+    extend, capped = plan_extension(per_temp, cfg, args.no_extend)
+    out_csv = os.path.join(rep_dir, "pilot_diagnostics.csv")
+
+    if extend:
+        run_dir = write_extension(rep_dir, runs, extend, args.seed_base)
+        if os.path.exists(out_csv):
+            os.replace(out_csv, os.path.join(rep_dir, "pilot_diagnostics.superseded.csv"))
+            print(f"\nrenamed stale {out_csv} -> pilot_diagnostics.superseded.csv")
+        print(f"\nEXTENSION PENDING: {len(extend)} temperature(s) -> {run_dir}")
+        for tid, n, reason in sorted(extend):
+            print(f"  id {tid}: {n} sweeps ({reason})")
+        print(f"Run (same threads as before: {runs[0]['threads']}):\n  "
+              + run_command(run_dir).replace("<threads>", str(runs[0]["threads"])))
+        print(f"then rerun: python3 scripts/diagnostics.py --input {rep_dir}")
+        print(f"wrote {attempts_csv}")
+        return 0
+
+    rows = build_rows(per_temp, capped)
     with open(out_csv, "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=OUT_COLUMNS)
         w.writeheader()
         w.writerows(rows)
     cfg_copy = dict(cfg)
-    cfg_copy["_source"] = args.config
-    cfg_copy["_input"] = args.input
-    with open(os.path.join(out_dir, "pilot_diagnostics_config.json"), "w") as f:
+    cfg_copy.update({"_source": args.config, "_input": rep_dir,
+                     "_attempts": [r["attempt_id"] for r in runs], "_no_extend": args.no_extend})
+    with open(os.path.join(rep_dir, "pilot_diagnostics_config.json"), "w") as f:
         json.dump(cfg_copy, f, indent=2)
         f.write("\n")
-
-    print_report(rows, details)
-    print(f"\nwrote {out_csv} ({len(rows)} temperatures)")
+    nfb = sum(1 for r in rows if r["fallback_reason"])
+    print(f"\nwrote {out_csv} ({len(rows)} temperatures, {nfb} with fallback) and {attempts_csv}")
     return 0
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    try:
+        raise SystemExit(main())
+    except (ValueError, FileNotFoundError) as e:
+        print(f"error: {e}", file=sys.stderr)
+        raise SystemExit(2)

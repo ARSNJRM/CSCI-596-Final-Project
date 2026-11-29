@@ -92,6 +92,7 @@ it. Python dependency: NumPy only.
 | Pilot attempt `a` of replicate `k` (never overwritten) | `results/pilot/rep_<k>/run_<a>/` (`run_001`, `run_002`, …) |
 | Diagnostics table | `results/pilot/rep_<k>/pilot_diagnostics.csv` (this exact name; there is no `diagnostics.csv`) |
 | Diagnostics thresholds used | `results/pilot/rep_<k>/pilot_diagnostics_config.json` (copy of the config below) |
+| Per-attempt ledger | `results/pilot/rep_<k>/pilot_attempts.csv` (seed, length, reason, `task_seconds`, core-seconds, `max_rank_seconds` per attempt × temperature) |
 | Plans for replicate `k` | `results/plans/rep_<k>/` |
 | Production output | `results/production/rep_<k>/<strategy>/`, set as each plan's `output_dir` |
 
@@ -158,6 +159,39 @@ single such deviation in 50,000 samples already gives `v ≈ 8e-11`, so any
 series that moves at all clears the threshold. Low but real variance (e.g.
 a nearly frozen low-temperature chain) is handled by `min_eff_samples`, not
 by this threshold.
+
+### Pilot extension and fallback
+
+`python3 scripts/diagnostics.py --input results/pilot/rep_<k>` reads every
+`run_<a>/` in the replicate. Each temperature is diagnosed on the **last**
+attempt that contains it; attempts restart from scratch and are never
+concatenated. `pilot_cost` sums `threads × task_seconds` over all attempts at
+that temperature, and `extension_count` = attempts − 1.
+
+- **Extension.** A temperature is extended if `v_status` is not `ok` or
+  `g_status` is not `ok`, and its next length (`extension_factor` × current)
+  is ≤ `max_extension_factor` × its `run_001` length (the starting length).
+  The script then writes `run_<a+1>/pilot_config.json` (only those
+  temperatures, per-temperature `sweeps`, seed `derive_seed(seed_base, 1, k, a+1)`)
+  plus `extension.json` (reasons), prints the runner command, and does
+  **not** write `pilot_diagnostics.csv`. Any older CSV is renamed to
+  `pilot_diagnostics.superseded.csv`. Rerun the script after the attempt has run.
+- **Fallback.** Once nothing can be extended (cap reached, or `--no-extend`),
+  missing values are filled from the originally reliable temperatures only,
+  using neighbors in `T` (filled values are never neighbors):
+  `g` = max of the nearest reliable values on both sides, one side → that
+  value, none → 1, then clipped to ≥ 1; `v` = the same rule, and if no
+  temperature has a usable variance `v` stays empty and the adaptive
+  strategies allocate uniformly. An unreliable `g` does not change `v`.
+  Each filled row records the values, source temperatures and cause in
+  `fallback_reason`. The written CSV is directly usable by `allocate_budget.py`.
+- **Static cap check** (once, before the comparison):
+  `python3 scripts/diagnostics.py --input results/pilot/rep_<k> --check-cap --budget-min <B> --n-min <n>`
+  verifies worst-case `Σ pilot_cost` (every temperature extended to the cap,
+  each attempt with burn-in, same definition as `pilot_cost`) plus
+  `Σ c_i·(burnin + n_min)` ≤ the smallest budget level; exit code 1 if it
+  exceeds. On `rep_000` with `x4`, `n_min = 10000`: 55.59 + 4.07 = 59.66 core-s,
+  which only just fits a 60 core-s budget.
 
 ### Allocation outputs (per strategy: `uniform`, `variance`, `aware`)
 
