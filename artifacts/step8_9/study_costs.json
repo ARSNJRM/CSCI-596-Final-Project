@@ -1,0 +1,13 @@
+{
+  "reference_core_seconds": 2077,
+  "repeated_workflows_core_seconds": 4281,
+  "reference_job_costs": {
+    "reference_sample_job": 1672,
+    "reference_report_job": 405
+  },
+  "reference_is_separate_from_policy_budgets": true,
+  "finish_job_id": "15256378",
+  "finish_job_cost_pending_completion": false,
+  "finish_core_seconds": 2,
+  "physical_study_core_seconds": 6360
+}

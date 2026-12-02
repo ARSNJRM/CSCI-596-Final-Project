@@ -4,3 +4,7 @@ __pycache__/
 *.o
 *.pyc
 .DS_Store
+/.venv-carc/
+/.venv/
+/.tools/
+*.out

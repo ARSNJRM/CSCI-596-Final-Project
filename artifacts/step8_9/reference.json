@@ -1,0 +1,5304 @@
+{
+  "L": 16,
+  "independent": true,
+  "master_seeds": [
+    1361367974005482,
+    3069145812293456,
+    3410563529746824,
+    1689215524607400,
+    5964679415242559,
+    1365326932532583,
+    5984664449667550,
+    823306555876581
+  ],
+  "temperatures": [
+    {
+      "temperature_id": 0,
+      "T": 1.5,
+      "abs_m": 0.986494869140625,
+      "se": 1.6283421777323577e-05
+    },
+    {
+      "temperature_id": 1,
+      "T": 1.9,
+      "abs_m": 0.938282185546875,
+      "se": 5.717812212851072e-05
+    },
+    {
+      "temperature_id": 2,
+      "T": 2.1,
+      "abs_m": 0.8689770029296875,
+      "se": 0.0003151991249127716
+    },
+    {
+      "temperature_id": 3,
+      "T": 2.2,
+      "abs_m": 0.7951653291015625,
+      "se": 0.0004450053396913602
+    },
+    {
+      "temperature_id": 4,
+      "T": 2.27,
+      "abs_m": 0.711229708984375,
+      "se": 0.0007049391840860155
+    },
+    {
+      "temperature_id": 5,
+      "T": 2.35,
+      "abs_m": 0.5925680869140625,
+      "se": 0.0009295438054222399
+    },
+    {
+      "temperature_id": 6,
+      "T": 2.5,
+      "abs_m": 0.38950394824218754,
+      "se": 0.0005729162324049147
+    },
+    {
+      "temperature_id": 7,
+      "T": 2.9,
+      "abs_m": 0.19021463183593748,
+      "se": 0.00018607150455502938
+    },
+    {
+      "temperature_id": 8,
+      "T": 3.5,
+      "abs_m": 0.12400466015625,
+      "se": 8.095963416589652e-05
+    }
+  ],
+  "method": "equal-weight longest independent chains; max(pooled blocked SE, between-chain SE)",
+  "checks": {
+    "0": {
+      "abs_m": {
+        "groups": {
+          "length_0": {
+            "mean": 0.98650821484375,
+            "se": 1.829155595032551e-05,
+            "stable": true,
+            "diagnostics_ok": true,
+            "chain_means": [
+              0.986496875,
+              0.9864756484375,
+              0.98649965625,
+              0.9865606796875
+            ],
+            "g": [
+              4.727558467888176,
+              4.710880258095792,
+              4.757294085301733,
+              4.597787420060009
+            ],
+            "between_chain_se": 1.829155595032551e-05,
+            "blocks": [
+              {
+                "block_length": 24,
+                "blocks_per_chain": 41666,
+                "se": 1.2969463225611875e-05
+              },
+              {
+                "block_length": 48,
+                "blocks_per_chain": 20833,
+                "se": 1.3292272108444927e-05
+              },
+              {
+                "block_length": 96,
+                "blocks_per_chain": 10416,
+                "se": 1.3389959752853119e-05
+              },
+              {
+                "block_length": 192,
+                "blocks_per_chain": 5208,
+                "se": 1.3568350588208344e-05
+              },
+              {
+                "block_length": 384,
+                "blocks_per_chain": 2604,
+                "se": 1.363357567874315e-05
+              },
+              {
+                "block_length": 768,
+                "blocks_per_chain": 1302,
+                "se": 1.3610778689688226e-05
+              },
+              {
+                "block_length": 1536,
+                "blocks_per_chain": 651,
+                "se": 1.3722973017217867e-05
+              },
+              {
+                "block_length": 3072,
+                "blocks_per_chain": 325,
+                "se": 1.3871935607965749e-05
+              },
+              {
+                "block_length": 6144,
+                "blocks_per_chain": 162,
+                "se": 1.415759574326571e-05
+              },
+              {
+                "block_length": 12288,
+                "blocks_per_chain": 81,
+                "se": 1.4817307037834048e-05
+              },
+              {
+                "block_length": 24576,
+                "blocks_per_chain": 40,
+                "se": 1.5018433677814979e-05
+              },
+              {
+                "block_length": 49152,
+                "blocks_per_chain": 20,
+                "se": 1.4059786188952644e-05
+              }
+            ]
+          },
+          "length_1": {
+            "mean": 0.986494869140625,
+            "se": 1.6283421777323577e-05,
+            "stable": true,
+            "diagnostics_ok": true,
+            "chain_means": [
+              0.98652624609375,
+              0.98645614453125,
+              0.98648023046875,
+              0.98651685546875
+            ],
+            "g": [
+              4.7432873947243435,
+              4.760523164775485,
+              4.818331914356078,
+              4.64828434886082
+            ],
+            "between_chain_se": 1.6283421777323577e-05,
+            "blocks": [
+              {
+                "block_length": 25,
+                "blocks_per_chain": 80000,
+                "se": 9.212551101351368e-06
+              },
+              {
+                "block_length": 50,
+                "blocks_per_chain": 40000,
+                "se": 9.460796823892724e-06
+              },
+              {
+                "block_length": 100,
+                "blocks_per_chain": 20000,
+                "se": 9.569787778180994e-06
+              },
+              {
+                "block_length": 200,
+                "blocks_per_chain": 10000,
+                "se": 9.624427843639722e-06
+              },
+              {
+                "block_length": 400,
+                "blocks_per_chain": 5000,
+                "se": 9.632844533818157e-06
+              },
+              {
+                "block_length": 800,
+                "blocks_per_chain": 2500,
+                "se": 9.66974656916445e-06
+              },
+              {
+                "block_length": 1600,
+                "blocks_per_chain": 1250,
+                "se": 9.75294326892362e-06
+              },
+              {
+                "block_length": 3200,
+                "blocks_per_chain": 625,
+                "se": 9.718813038177252e-06
+              },
+              {
+                "block_length": 6400,
+                "blocks_per_chain": 312,
+                "se": 9.709698721752687e-06
+              },
+              {
+                "block_length": 12800,
+                "blocks_per_chain": 156,
+                "se": 9.658546872187976e-06
+              },
+              {
+                "block_length": 25600,
+                "blocks_per_chain": 78,
+                "se": 9.170054971477545e-06
+              },
+              {
+                "block_length": 51200,
+                "blocks_per_chain": 39,
+                "se": 9.872383495575312e-06
+              }
+            ]
+          },
+          "rand": {
+            "mean": 0.98650323828125,
+            "se": 2.3007812499975522e-05,
+            "stable": true,
+            "diagnostics_ok": true,
+            "chain_means": [
+              0.98652624609375,
+              0.98648023046875
+            ],
+            "g": [
+              4.7432873947243435,
+              4.818331914356078
+            ],
+            "between_chain_se": 2.3007812499975522e-05,
+            "blocks": [
+              {
+                "block_length": 25,
+                "blocks_per_chain": 80000,
+                "se": 1.3031070293945855e-05
+              },
+              {
+                "block_length": 50,
+                "blocks_per_chain": 40000,
+                "se": 1.3409864854976651e-05
+              },
+              {
+                "block_length": 100,
+                "blocks_per_chain": 20000,
+                "se": 1.358685083980295e-05
+              },
+              {
+                "block_length": 200,
+                "blocks_per_chain": 10000,
+                "se": 1.3666621796212095e-05
+              },
+              {
+                "block_length": 400,
+                "blocks_per_chain": 5000,
+                "se": 1.3560046343744928e-05
+              },
+              {
+                "block_length": 800,
+                "blocks_per_chain": 2500,
+                "se": 1.3696579807800161e-05
+              },
+              {
+                "block_length": 1600,
+                "blocks_per_chain": 1250,
+                "se": 1.3782245480104307e-05
+              },
+              {
+                "block_length": 3200,
+                "blocks_per_chain": 625,
+                "se": 1.360605752251137e-05
+              },
+              {
+                "block_length": 6400,
+                "blocks_per_chain": 312,
+                "se": 1.3446603581290928e-05
+              },
+              {
+                "block_length": 12800,
+                "blocks_per_chain": 156,
+                "se": 1.3809421536666963e-05
+              },
+              {
+                "block_length": 25600,
+                "blocks_per_chain": 78,
+                "se": 1.3797243468079617e-05
+              },
+              {
+                "block_length": 51200,
+                "blocks_per_chain": 39,
+                "se": 1.5106652597077764e-05
+              }
+            ]
+          },
+          "up": {
+            "mean": 0.9864865,
+            "se": 3.035546875002071e-05,
+            "stable": true,
+            "diagnostics_ok": true,
+            "chain_means": [
+              0.98645614453125,
+              0.98651685546875
+            ],
+            "g": [
+              4.760523164775485,
+              4.64828434886082
+            ],
+            "between_chain_se": 3.035546875002071e-05,
+            "blocks": [
+              {
+                "block_length": 24,
+                "blocks_per_chain": 83333,
+                "se": 1.2997162146916646e-05
+              },
+              {
+                "block_length": 48,
+                "blocks_per_chain": 41666,
+                "se": 1.3330542225330587e-05
+              },
+              {
+                "block_length": 96,
+                "blocks_per_chain": 20833,
+                "se": 1.3442016589310833e-05
+              },
+              {
+                "block_length": 192,
+                "blocks_per_chain": 10416,
+                "se": 1.3560824075230662e-05
+              },
+              {
+                "block_length": 384,
+                "blocks_per_chain": 5208,
+                "se": 1.3562987251781263e-05
+              },
+              {
+                "block_length": 768,
+                "blocks_per_chain": 2604,
+                "se": 1.3662389873229584e-05
+              },
+              {
+                "block_length": 1536,
+                "blocks_per_chain": 1302,
+                "se": 1.388224452743173e-05
+              },
+              {
+                "block_length": 3072,
+                "blocks_per_chain": 651,
+                "se": 1.4048397300673282e-05
+              },
+              {
+                "block_length": 6144,
+                "blocks_per_chain": 325,
+                "se": 1.4087109593983046e-05
+              },
+              {
+                "block_length": 12288,
+                "blocks_per_chain": 162,
+                "se": 1.4066375417607956e-05
+              },
+              {
+                "block_length": 24576,
+                "blocks_per_chain": 81,
+                "se": 1.47587949408609e-05
+              },
+              {
+                "block_length": 49152,
+                "blocks_per_chain": 40,
+                "se": 1.3454115886740119e-05
+              },
+              {
+                "block_length": 98304,
+                "blocks_per_chain": 20,
+                "se": 1.309117377269221e-05
+              }
+            ]
+          }
+        },
+        "length_check": {
+          "z": 0.544958294682541,
+          "status": "consistent_at_measured_precision"
+        },
+        "init_check": {
+          "z": 0.4394454823921191,
+          "status": "consistent_at_measured_precision"
+        },
+        "accepted": true
+      },
+      "e": {
+        "groups": {
+          "length_0": {
+            "mean": -1.95114083203125,
+            "se": 5.617398124784677e-05,
+            "stable": true,
+            "diagnostics_ok": true,
+            "chain_means": [
+              -1.95109684375,
+              -1.951047375,
+              -1.95111534375,
+              -1.951303765625
+            ],
+            "g": [
+              4.2629329249353365,
+              4.366988009719555,
+              4.327798679897044,
+              4.277370983646581
+            ],
+            "between_chain_se": 5.617398124784677e-05,
+            "blocks": [
+              {
+                "block_length": 22,
+                "blocks_per_chain": 45454,
+                "se": 4.1028613785856905e-05
+              },
+              {
+                "block_length": 44,
+                "blocks_per_chain": 22727,
+                "se": 4.2119175696961755e-05
+              },
+              {
+                "block_length": 88,
+                "blocks_per_chain": 11363,
+                "se": 4.2494273607125587e-05
+              },
+              {
+                "block_length": 176,
+                "blocks_per_chain": 5681,
+                "se": 4.274203068603943e-05
+              },
+              {
+                "block_length": 352,
+                "blocks_per_chain": 2840,
+                "se": 4.307433115685183e-05
+              },
+              {
+                "block_length": 704,
+                "blocks_per_chain": 1420,
+                "se": 4.3005299435210506e-05
+              },
+              {
+                "block_length": 1408,
+                "blocks_per_chain": 710,
+                "se": 4.362316550167923e-05
+              },
+              {
+                "block_length": 2816,
+                "blocks_per_chain": 355,
+                "se": 4.355847647033787e-05
+              },
+              {
+                "block_length": 5632,
+                "blocks_per_chain": 177,
+                "se": 4.441191874258475e-05
+              },
+              {
+                "block_length": 11264,
+                "blocks_per_chain": 88,
+                "se": 4.57497494638677e-05
+              },
+              {
+                "block_length": 22528,
+                "blocks_per_chain": 44,
+                "se": 4.525002036329127e-05
+              },
+              {
+                "block_length": 45056,
+                "blocks_per_chain": 22,
+                "se": 4.304406191816061e-05
+              }
+            ]
+          },
+          "length_1": {
+            "mean": -1.95110434765625,
+            "se": 5.128296827884329e-05,
+            "stable": true,
+            "diagnostics_ok": true,
+            "chain_means": [
+              -1.9511938671875,
+              -1.9509763671875,
+              -1.951066890625,
+              -1.951180265625
+            ],
+            "g": [
+              4.382189941774312,
+              4.4023290068625025,
+              4.340660438991358,
+              4.318142363518692
+            ],
+            "between_chain_se": 5.128296827884329e-05,
+            "blocks": [
+              {
+                "block_length": 23,
+                "blocks_per_chain": 86956,
+                "se": 2.9195260959362315e-05
+              },
+              {
+                "block_length": 46,
+                "blocks_per_chain": 43478,
+                "se": 2.9923448625214222e-05
+              },
+              {
+                "block_length": 92,
+                "blocks_per_chain": 21739,
+                "se": 3.03406902017235e-05
+              },
+              {
+                "block_length": 184,
+                "blocks_per_chain": 10869,
+                "se": 3.0457762840206452e-05
+              },
+              {
+                "block_length": 368,
+                "blocks_per_chain": 5434,
+                "se": 3.0782010583096165e-05
+              },
+              {
+                "block_length": 736,
+                "blocks_per_chain": 2717,
+                "se": 3.049551098647999e-05
+              },
+              {
+                "block_length": 1472,
+                "blocks_per_chain": 1358,
+                "se": 3.0535698935600583e-05
+              },
+              {
+                "block_length": 2944,
+                "blocks_per_chain": 679,
+                "se": 3.052401650717786e-05
+              },
+              {
+                "block_length": 5888,
+                "blocks_per_chain": 339,
+                "se": 3.0583849861311955e-05
+              },
+              {
+                "block_length": 11776,
+                "blocks_per_chain": 169,
+                "se": 3.0937368455504136e-05
+              },
+              {
+                "block_length": 23552,
+                "blocks_per_chain": 84,
+                "se": 3.207981472777176e-05
+              },
+              {
+                "block_length": 47104,
+                "blocks_per_chain": 42,
+                "se": 3.163233291517479e-05
+              },
+              {
+                "block_length": 94208,
+                "blocks_per_chain": 21,
+                "se": 3.367682302816719e-05
+              }
+            ]
+          },
+          "rand": {
+            "mean": -1.95113037890625,
+            "se": 6.34882812500237e-05,
+            "stable": true,
+            "diagnostics_ok": true,
+            "chain_means": [
+              -1.9511938671875,
+              -1.951066890625
+            ],
+            "g": [
+              4.382189941774312,
+              4.340660438991358
+            ],
+            "between_chain_se": 6.34882812500237e-05,
+            "blocks": [
+              {
+                "block_length": 22,
+                "blocks_per_chain": 90909,
+                "se": 4.1158487451961466e-05
+              },
+              {
+                "block_length": 44,
+                "blocks_per_chain": 45454,
+                "se": 4.226971995117221e-05
+              },
+              {
+                "block_length": 88,
+                "blocks_per_chain": 22727,
+                "se": 4.295696238391901e-05
+              },
+              {
+                "block_length": 176,
+                "blocks_per_chain": 11363,
+                "se": 4.337801727983331e-05
+              },
+              {
+                "block_length": 352,
+                "blocks_per_chain": 5681,
+                "se": 4.347938484974359e-05
+              },
+              {
+                "block_length": 704,
+                "blocks_per_chain": 2840,
+                "se": 4.316351976901878e-05
+              },
+              {
+                "block_length": 1408,
+                "blocks_per_chain": 1420,
+                "se": 4.327943293251536e-05
+              },
+              {
+                "block_length": 2816,
+                "blocks_per_chain": 710,
+                "se": 4.309110304165533e-05
+              },
+              {
+                "block_length": 5632,
+                "blocks_per_chain": 355,
+                "se": 4.279935221249155e-05
+              },
+              {
+                "block_length": 11264,
+                "blocks_per_chain": 177,
+                "se": 4.323080254886391e-05
+              },
+              {
+                "block_length": 22528,
+                "blocks_per_chain": 88,
+                "se": 4.460930585878226e-05
+              },
+              {
+                "block_length": 45056,
+                "blocks_per_chain": 44,
+                "se": 4.787263786353325e-05
+              },
+              {
+                "block_length": 90112,
+                "blocks_per_chain": 22,
+                "se": 5.046692793576988e-05
+              }
+            ]
+          },
+          "up": {
+            "mean": -1.95107831640625,
+            "se": 0.00010194921874995266,
+            "stable": true,
+            "diagnostics_ok": true,
+            "chain_means": [
+              -1.9509763671875,
+              -1.951180265625
+            ],
+            "g": [
+              4.4023290068625025,
+              4.318142363518692
+            ],
+            "between_chain_se": 0.00010194921874995266,
+            "blocks": [
+              {
+                "block_length": 23,
+                "blocks_per_chain": 86956,
+                "se": 4.1353849153061765e-05
+              },
+              {
+                "block_length": 46,
+                "blocks_per_chain": 43478,
+                "se": 4.2361096846839525e-05
+              },
+              {
+                "block_length": 92,
+                "blocks_per_chain": 21739,
+                "se": 4.2932864251421414e-05
+              },
+              {
+                "block_length": 184,
+                "blocks_per_chain": 10869,
+                "se": 4.314650480044578e-05
+              },
+              {
+                "block_length": 368,
+                "blocks_per_chain": 5434,
+                "se": 4.351802021279086e-05
+              },
+              {
+                "block_length": 736,
+                "blocks_per_chain": 2717,
+                "se": 4.297479352264812e-05
+              },
+              {
+                "block_length": 1472,
+                "blocks_per_chain": 1358,
+                "se": 4.337539179430389e-05
+              },
+              {
+                "block_length": 2944,
+                "blocks_per_chain": 679,
+                "se": 4.403421804044416e-05
+              },
+              {
+                "block_length": 5888,
+                "blocks_per_chain": 339,
+                "se": 4.446092208536766e-05
+              },
+              {
+                "block_length": 11776,
+                "blocks_per_chain": 169,
+                "se": 4.274351970530854e-05
+              },
+              {
+                "block_length": 23552,
+                "blocks_per_chain": 84,
+                "se": 4.2227089030670796e-05
+              },
+              {
+                "block_length": 47104,
+                "blocks_per_chain": 42,
+                "se": 4.107639137314166e-05
+              },
+              {
+                "block_length": 94208,
+                "blocks_per_chain": 21,
+                "se": 4.5435694071476495e-05
+              }
+            ]
+          }
+        },
+        "length_check": {
+          "z": 0.47966496735193814,
+          "status": "consistent_at_measured_precision"
+        },
+        "init_check": {
+          "z": 0.43348698620870324,
+          "status": "consistent_at_measured_precision"
+        },
+        "accepted": true
+      }
+    },
+    "1": {
+      "abs_m": {
+        "groups": {
+          "length_0": {
+            "mean": 0.9382296191406251,
+            "se": 7.325062089418363e-05,
+            "stable": true,
+            "diagnostics_ok": true,
+            "chain_means": [
+              0.938187125,
+              0.938249328125,
+              0.93833953125,
+              0.9381424921875
+            ],
+            "g": [
+              16.262616858245185,
+              12.491664922812543,
+              13.947138171403978,
+              12.475986814644573
+            ],
+            "between_chain_se": 4.2686818614044496e-05,
+            "blocks": [
+              {
+                "block_length": 82,
+                "blocks_per_chain": 12195,
+                "se": 6.681014285528998e-05
+              },
+              {
+                "block_length": 164,
+                "blocks_per_chain": 6097,
+                "se": 6.863266242710685e-05
+              },
+              {
+                "block_length": 328,
+                "blocks_per_chain": 3048,
+                "se": 7.000854080152571e-05
+              },
+              {
+                "block_length": 656,
+                "blocks_per_chain": 1524,
+                "se": 7.121585459881193e-05
+              },
+              {
+                "block_length": 1312,
+                "blocks_per_chain": 762,
+                "se": 7.12162553286767e-05
+              },
+              {
+                "block_length": 2624,
+                "blocks_per_chain": 381,
+                "se": 7.213557920232122e-05
+              },
+              {
+                "block_length": 5248,
+                "blocks_per_chain": 190,
+                "se": 7.268366931878442e-05
+              },
+              {
+                "block_length": 10496,
+                "blocks_per_chain": 95,
+                "se": 7.1257488959889e-05
+              },
+              {
+                "block_length": 20992,
+                "blocks_per_chain": 47,
+                "se": 6.921593207538307e-05
+              },
+              {
+                "block_length": 41984,
+                "blocks_per_chain": 23,
+                "se": 7.325062089418363e-05
+              }
+            ]
+          },
+          "length_1": {
+            "mean": 0.938282185546875,
+            "se": 5.717812212851072e-05,
+            "stable": true,
+            "diagnostics_ok": true,
+            "chain_means": [
+              0.93838899609375,
+              0.93827609375,
+              0.938262109375,
+              0.93820154296875
+            ],
+            "g": [
+              12.778069739328823,
+              25.40814312645222,
+              12.988009175850454,
+              15.045364143438235
+            ],
+            "between_chain_se": 3.910656487589305e-05,
+            "blocks": [
+              {
+                "block_length": 128,
+                "blocks_per_chain": 15625,
+                "se": 5.0247715591421725e-05
+              },
+              {
+                "block_length": 256,
+                "blocks_per_chain": 7812,
+                "se": 5.310887062941678e-05
+              },
+              {
+                "block_length": 512,
+                "blocks_per_chain": 3906,
+                "se": 5.3173321732046265e-05
+              },
+              {
+                "block_length": 1024,
+                "blocks_per_chain": 1953,
+                "se": 5.376300529465063e-05
+              },
+              {
+                "block_length": 2048,
+                "blocks_per_chain": 976,
+                "se": 5.43161428991273e-05
+              },
+              {
+                "block_length": 4096,
+                "blocks_per_chain": 488,
+                "se": 5.572904400444626e-05
+              },
+              {
+                "block_length": 8192,
+                "blocks_per_chain": 244,
+                "se": 5.5580049308179637e-05
+              },
+              {
+                "block_length": 16384,
+                "blocks_per_chain": 122,
+                "se": 5.4309240948833325e-05
+              },
+              {
+                "block_length": 32768,
+                "blocks_per_chain": 61,
+                "se": 5.68658578579338e-05
+              },
+              {
+                "block_length": 65536,
+                "blocks_per_chain": 30,
+                "se": 5.717812212851072e-05
+              }
+            ]
+          },
+          "rand": {
+            "mean": 0.938325552734375,
+            "se": 7.749299433641615e-05,
+            "stable": true,
+            "diagnostics_ok": true,
+            "chain_means": [
+              0.93838899609375,
+              0.938262109375
+            ],
+            "g": [
+              12.778069739328823,
+              12.988009175850454
+            ],
+            "between_chain_se": 6.34433593750261e-05,
+            "blocks": [
+              {
+                "block_length": 65,
+                "blocks_per_chain": 30769,
+                "se": 6.351708714259304e-05
+              },
+              {
+                "block_length": 130,
+                "blocks_per_chain": 15384,
+                "se": 6.629067345020854e-05
+              },
+              {
+                "block_length": 260,
+                "blocks_per_chain": 7692,
+                "se": 6.702890349180155e-05
+              },
+              {
+                "block_length": 520,
+                "blocks_per_chain": 3846,
+                "se": 6.776086008239649e-05
+              },
+              {
+                "block_length": 1040,
+                "blocks_per_chain": 1923,
+                "se": 6.781421046281045e-05
+              },
+              {
+                "block_length": 2080,
+                "blocks_per_chain": 961,
+                "se": 6.825558591813182e-05
+              },
+              {
+                "block_length": 4160,
+                "blocks_per_chain": 480,
+                "se": 6.782039433166506e-05
+              },
+              {
+                "block_length": 8320,
+                "blocks_per_chain": 240,
+                "se": 6.936202352507223e-05
+              },
+              {
+                "block_length": 16640,
+                "blocks_per_chain": 120,
+                "se": 6.841553851221975e-05
+              },
+              {
+                "block_length": 33280,
+                "blocks_per_chain": 60,
+                "se": 7.390085820155258e-05
+              },
+              {
+                "block_length": 66560,
+                "blocks_per_chain": 30,
+                "se": 7.749299433641615e-05
+              }
+            ]
+          },
+          "up": {
+            "mean": 0.9382388183593751,
+            "se": 8.342082126881424e-05,
+            "stable": true,
+            "diagnostics_ok": true,
+            "chain_means": [
+              0.93827609375,
+              0.93820154296875
+            ],
+            "g": [
+              25.40814312645222,
+              15.045364143438235
+            ],
+            "between_chain_se": 3.727539062498009e-05,
+            "blocks": [
+              {
+                "block_length": 128,
+                "blocks_per_chain": 15625,
+                "se": 7.564580850666191e-05
+              },
+              {
+                "block_length": 256,
+                "blocks_per_chain": 7812,
+                "se": 8.220872295364843e-05
+              },
+              {
+                "block_length": 512,
+                "blocks_per_chain": 3906,
+                "se": 8.206943643857864e-05
+              },
+              {
+                "block_length": 1024,
+                "blocks_per_chain": 1953,
+                "se": 8.328041486622128e-05
+              },
+              {
+                "block_length": 2048,
+                "blocks_per_chain": 976,
+                "se": 8.394121235710339e-05
+              },
+              {
+                "block_length": 4096,
+                "blocks_per_chain": 488,
+                "se": 8.763941621331901e-05
+              },
+              {
+                "block_length": 8192,
+                "blocks_per_chain": 244,
+                "se": 8.71519432880499e-05
+              },
+              {
+                "block_length": 16384,
+                "blocks_per_chain": 122,
+                "se": 8.41525012004029e-05
+              },
+              {
+                "block_length": 32768,
+                "blocks_per_chain": 61,
+                "se": 8.716524107828756e-05
+              },
+              {
+                "block_length": 65536,
+                "blocks_per_chain": 30,
+                "se": 8.342082126881424e-05
+              }
+            ]
+          }
+        },
+        "length_check": {
+          "z": 0.5656884865840954,
+          "status": "consistent_at_measured_precision"
+        },
+        "init_check": {
+          "z": 0.7617604707542988,
+          "status": "consistent_at_measured_precision"
+        },
+        "accepted": true
+      },
+      "e": {
+        "groups": {
+          "length_0": {
+            "mean": -1.8093849570312501,
+            "se": 0.0001211947834810374,
+            "stable": true,
+            "diagnostics_ok": true,
+            "chain_means": [
+              -1.809189515625,
+              -1.809432953125,
+              -1.809696484375,
+              -1.809220875
+            ],
+            "g": [
+              8.5862392856857,
+              8.18254331566656,
+              8.161455143684883,
+              8.382769823630825
+            ],
+            "between_chain_se": 0.0001170730424333931,
+            "blocks": [
+              {
+                "block_length": 43,
+                "blocks_per_chain": 23255,
+                "se": 0.00011949204884774523
+              },
+              {
+                "block_length": 86,
+                "blocks_per_chain": 11627,
+                "se": 0.0001235865483663848
+              },
+              {
+                "block_length": 172,
+                "blocks_per_chain": 5813,
+                "se": 0.000126088200616105
+              },
+              {
+                "block_length": 344,
+                "blocks_per_chain": 2906,
+                "se": 0.0001272810464770681
+              },
+              {
+                "block_length": 688,
+                "blocks_per_chain": 1453,
+                "se": 0.00012916778600907466
+              },
+              {
+                "block_length": 1376,
+                "blocks_per_chain": 726,
+                "se": 0.0001287799832948759
+              },
+              {
+                "block_length": 2752,
+                "blocks_per_chain": 363,
+                "se": 0.00012878857742292018
+              },
+              {
+                "block_length": 5504,
+                "blocks_per_chain": 181,
+                "se": 0.00013003475383860057
+              },
+              {
+                "block_length": 11008,
+                "blocks_per_chain": 90,
+                "se": 0.0001362329023450898
+              },
+              {
+                "block_length": 22016,
+                "blocks_per_chain": 45,
+                "se": 0.0001356449064887513
+              },
+              {
+                "block_length": 44032,
+                "blocks_per_chain": 22,
+                "se": 0.0001211947834810374
+              }
+            ]
+          },
+          "length_1": {
+            "mean": -1.80949285546875,
+            "se": 0.00010756710069287728,
+            "stable": true,
+            "diagnostics_ok": true,
+            "chain_means": [
+              -1.80965125,
+              -1.8095464609375,
+              -1.809441921875,
+              -1.8093317890625
+            ],
+            "g": [
+              8.307011667021868,
+              8.791698770660773,
+              8.33202068945606,
+              8.582643945928051
+            ],
+            "between_chain_se": 6.861668407681673e-05,
+            "blocks": [
+              {
+                "block_length": 44,
+                "blocks_per_chain": 45454,
+                "se": 8.479317737842433e-05
+              },
+              {
+                "block_length": 88,
+                "blocks_per_chain": 22727,
+                "se": 8.809953781846898e-05
+              },
+              {
+                "block_length": 176,
+                "blocks_per_chain": 11363,
+                "se": 9.026584529887707e-05
+              },
+              {
+                "block_length": 352,
+                "blocks_per_chain": 5681,
+                "se": 9.113200366681763e-05
+              },
+              {
+                "block_length": 704,
+                "blocks_per_chain": 2840,
+                "se": 9.200631129679523e-05
+              },
+              {
+                "block_length": 1408,
+                "blocks_per_chain": 1420,
+                "se": 9.25644590048062e-05
+              },
+              {
+                "block_length": 2816,
+                "blocks_per_chain": 710,
+                "se": 9.193202365470085e-05
+              },
+              {
+                "block_length": 5632,
+                "blocks_per_chain": 355,
+                "se": 9.147735254586343e-05
+              },
+              {
+                "block_length": 11264,
+                "blocks_per_chain": 177,
+                "se": 9.110573974730415e-05
+              },
+              {
+                "block_length": 22528,
+                "blocks_per_chain": 88,
+                "se": 9.54033847846639e-05
+              },
+              {
+                "block_length": 45056,
+                "blocks_per_chain": 44,
+                "se": 9.7644089425144e-05
+              },
+              {
+                "block_length": 90112,
+                "blocks_per_chain": 22,
+                "se": 0.00010756710069287728
+              }
+            ]
+          },
+          "rand": {
+            "mean": -1.8095465859375,
+            "se": 0.00015790395461824137,
+            "stable": false,
+            "diagnostics_ok": true,
+            "chain_means": [
+              -1.80965125,
+              -1.809441921875
+            ],
+            "g": [
+              8.307011667021868,
+              8.33202068945606
+            ],
+            "between_chain_se": 0.00010466406249998171,
+            "blocks": [
+              {
+                "block_length": 42,
+                "blocks_per_chain": 47619,
+                "se": 0.00011909146541307577
+              },
+              {
+                "block_length": 84,
+                "blocks_per_chain": 23809,
+                "se": 0.00012373429569945035
+              },
+              {
+                "block_length": 168,
+                "blocks_per_chain": 11904,
+                "se": 0.0001257170430008505
+              },
+              {
+                "block_length": 336,
+                "blocks_per_chain": 5952,
+                "se": 0.0001265262025148552
+              },
+              {
+                "block_length": 672,
+                "blocks_per_chain": 2976,
+                "se": 0.00012705990951426827
+              },
+              {
+                "block_length": 1344,
+                "blocks_per_chain": 1488,
+                "se": 0.0001282294631667268
+              },
+              {
+                "block_length": 2688,
+                "blocks_per_chain": 744,
+                "se": 0.0001284228583920394
+              },
+              {
+                "block_length": 5376,
+                "blocks_per_chain": 372,
+                "se": 0.00012915045955781384
+              },
+              {
+                "block_length": 10752,
+                "blocks_per_chain": 186,
+                "se": 0.00013158637822624755
+              },
+              {
+                "block_length": 21504,
+                "blocks_per_chain": 93,
+                "se": 0.00012464460169268876
+              },
+              {
+                "block_length": 43008,
+                "blocks_per_chain": 46,
+                "se": 0.00014331754844931077
+              },
+              {
+                "block_length": 86016,
+                "blocks_per_chain": 23,
+                "se": 0.00015790395461824137
+              }
+            ]
+          },
+          "up": {
+            "mean": -1.809439125,
+            "se": 0.00013659935055889837,
+            "stable": true,
+            "diagnostics_ok": true,
+            "chain_means": [
+              -1.8095464609375,
+              -1.8093317890625
+            ],
+            "g": [
+              8.791698770660773,
+              8.582643945928051
+            ],
+            "between_chain_se": 0.00010733593750000824,
+            "blocks": [
+              {
+                "block_length": 44,
+                "blocks_per_chain": 45454,
+                "se": 0.00012057598961576403
+              },
+              {
+                "block_length": 88,
+                "blocks_per_chain": 22727,
+                "se": 0.00012541392691405173
+              },
+              {
+                "block_length": 176,
+                "blocks_per_chain": 11363,
+                "se": 0.00012910676331879053
+              },
+              {
+                "block_length": 352,
+                "blocks_per_chain": 5681,
+                "se": 0.0001311907232189319
+              },
+              {
+                "block_length": 704,
+                "blocks_per_chain": 2840,
+                "se": 0.0001325276233276449
+              },
+              {
+                "block_length": 1408,
+                "blocks_per_chain": 1420,
+                "se": 0.00013486095561818015
+              },
+              {
+                "block_length": 2816,
+                "blocks_per_chain": 710,
+                "se": 0.00013361010862503693
+              },
+              {
+                "block_length": 5632,
+                "blocks_per_chain": 355,
+                "se": 0.0001337922389559213
+              },
+              {
+                "block_length": 11264,
+                "blocks_per_chain": 177,
+                "se": 0.0001279147454581066
+              },
+              {
+                "block_length": 22528,
+                "blocks_per_chain": 88,
+                "se": 0.00013365676201536347
+              },
+              {
+                "block_length": 45056,
+                "blocks_per_chain": 44,
+                "se": 0.00013072260509397254
+              },
+              {
+                "block_length": 90112,
+                "blocks_per_chain": 22,
+                "se": 0.00013659935055889837
+              }
+            ]
+          }
+        },
+        "length_check": {
+          "z": 0.6658512955395887,
+          "status": "consistent_at_measured_precision"
+        },
+        "init_check": {
+          "z": 0.5146856263105555,
+          "status": "consistent_at_measured_precision"
+        },
+        "accepted": true
+      }
+    },
+    "2": {
+      "abs_m": {
+        "groups": {
+          "length_0": {
+            "mean": 0.8685544355468751,
+            "se": 0.00035990544207240157,
+            "stable": true,
+            "diagnostics_ok": true,
+            "chain_means": [
+              0.86881296875,
+              0.86862846875,
+              0.86870803125,
+              0.8680682734375
+            ],
+            "g": [
+              55.62750640415664,
+              54.770974309310304,
+              48.766016233953216,
+              60.04646180428019
+            ],
+            "between_chain_se": 0.00016639951144093817,
+            "blocks": [
+              {
+                "block_length": 301,
+                "blocks_per_chain": 3322,
+                "se": 0.0003021608655415293
+              },
+              {
+                "block_length": 602,
+                "blocks_per_chain": 1661,
+                "se": 0.0003115699378545706
+              },
+              {
+                "block_length": 1204,
+                "blocks_per_chain": 830,
+                "se": 0.000316000716791236
+              },
+              {
+                "block_length": 2408,
+                "blocks_per_chain": 415,
+                "se": 0.00032184832461438785
+              },
+              {
+                "block_length": 4816,
+                "blocks_per_chain": 207,
+                "se": 0.0003254819933336362
+              },
+              {
+                "block_length": 9632,
+                "blocks_per_chain": 103,
+                "se": 0.0003269630856952941
+              },
+              {
+                "block_length": 19264,
+                "blocks_per_chain": 51,
+                "se": 0.0003184991112305493
+              },
+              {
+                "block_length": 38528,
+                "blocks_per_chain": 25,
+                "se": 0.00035990544207240157
+              }
+            ]
+          },
+          "length_1": {
+            "mean": 0.8689770029296875,
+            "se": 0.0003151991249127716,
+            "stable": true,
+            "diagnostics_ok": true,
+            "chain_means": [
+              0.8691685859375,
+              0.868816359375,
+              0.8697129375,
+              0.86821012890625
+            ],
+            "g": [
+              48.034854019162225,
+              53.32614694339282,
+              45.67063645246242,
+              64.19502093476243
+            ],
+            "between_chain_se": 0.0003151991249127716,
+            "blocks": [
+              {
+                "block_length": 321,
+                "blocks_per_chain": 6230,
+                "se": 0.00020727970217725153
+              },
+              {
+                "block_length": 642,
+                "blocks_per_chain": 3115,
+                "se": 0.00021521502160275403
+              },
+              {
+                "block_length": 1284,
+                "blocks_per_chain": 1557,
+                "se": 0.00021594610510818069
+              },
+              {
+                "block_length": 2568,
+                "blocks_per_chain": 778,
+                "se": 0.00022005037412178808
+              },
+              {
+                "block_length": 5136,
+                "blocks_per_chain": 389,
+                "se": 0.00021778978293996335
+              },
+              {
+                "block_length": 10272,
+                "blocks_per_chain": 194,
+                "se": 0.00022450158625653832
+              },
+              {
+                "block_length": 20544,
+                "blocks_per_chain": 97,
+                "se": 0.00022111512636071998
+              },
+              {
+                "block_length": 41088,
+                "blocks_per_chain": 48,
+                "se": 0.00021509332873806842
+              },
+              {
+                "block_length": 82176,
+                "blocks_per_chain": 24,
+                "se": 0.00021695971662089817
+              }
+            ]
+          },
+          "rand": {
+            "mean": 0.8694407617187501,
+            "se": 0.00027217578124999475,
+            "stable": true,
+            "diagnostics_ok": true,
+            "chain_means": [
+              0.8691685859375,
+              0.8697129375
+            ],
+            "g": [
+              48.034854019162225,
+              45.67063645246242
+            ],
+            "between_chain_se": 0.00027217578124999475,
+            "blocks": [
+              {
+                "block_length": 241,
+                "blocks_per_chain": 8298,
+                "se": 0.0002679490020737819
+              },
+              {
+                "block_length": 482,
+                "blocks_per_chain": 4149,
+                "se": 0.0002755552892353009
+              },
+              {
+                "block_length": 964,
+                "blocks_per_chain": 2074,
+                "se": 0.0002795692196710894
+              },
+              {
+                "block_length": 1928,
+                "blocks_per_chain": 1037,
+                "se": 0.0002850724593855685
+              },
+              {
+                "block_length": 3856,
+                "blocks_per_chain": 518,
+                "se": 0.0002853387784936641
+              },
+              {
+                "block_length": 7712,
+                "blocks_per_chain": 259,
+                "se": 0.0002831115619917469
+              },
+              {
+                "block_length": 15424,
+                "blocks_per_chain": 129,
+                "se": 0.0002774607391770857
+              },
+              {
+                "block_length": 30848,
+                "blocks_per_chain": 64,
+                "se": 0.0002732978327886017
+              },
+              {
+                "block_length": 61696,
+                "blocks_per_chain": 32,
+                "se": 0.00026786756204058316
+              }
+            ]
+          },
+          "up": {
+            "mean": 0.868513244140625,
+            "se": 0.00036356970215247457,
+            "stable": true,
+            "diagnostics_ok": true,
+            "chain_means": [
+              0.868816359375,
+              0.86821012890625
+            ],
+            "g": [
+              53.32614694339282,
+              64.19502093476243
+            ],
+            "between_chain_se": 0.0003031152343749843,
+            "blocks": [
+              {
+                "block_length": 321,
+                "blocks_per_chain": 6230,
+                "se": 0.0003126157852140412
+              },
+              {
+                "block_length": 642,
+                "blocks_per_chain": 3115,
+                "se": 0.0003261166272591335
+              },
+              {
+                "block_length": 1284,
+                "blocks_per_chain": 1557,
+                "se": 0.0003306921588271045
+              },
+              {
+                "block_length": 2568,
+                "blocks_per_chain": 778,
+                "se": 0.00033768150948456505
+              },
+              {
+                "block_length": 5136,
+                "blocks_per_chain": 389,
+                "se": 0.0003362557705372655
+              },
+              {
+                "block_length": 10272,
+                "blocks_per_chain": 194,
+                "se": 0.0003490714606604414
+              },
+              {
+                "block_length": 20544,
+                "blocks_per_chain": 97,
+                "se": 0.00034755759995819914
+              },
+              {
+                "block_length": 41088,
+                "blocks_per_chain": 48,
+                "se": 0.0003537943858190053
+              },
+              {
+                "block_length": 82176,
+                "blocks_per_chain": 24,
+                "se": 0.00036356970215247457
+              }
+            ]
+          }
+        },
+        "length_check": {
+          "z": 0.8832624291643238,
+          "status": "consistent_at_measured_precision"
+        },
+        "init_check": {
+          "z": 2.042264187243854,
+          "status": "consistent_at_measured_precision"
+        },
+        "accepted": true
+      },
+      "e": {
+        "groups": {
+          "length_0": {
+            "mean": -1.6620050234375,
+            "se": 0.00031589509188423244,
+            "stable": true,
+            "diagnostics_ok": true,
+            "chain_means": [
+              -1.6625605625,
+              -1.662237625,
+              -1.661790421875,
+              -1.661431484375
+            ],
+            "g": [
+              21.987229888686585,
+              21.86209713796084,
+              21.992507811001445,
+              24.025692959432686
+            ],
+            "between_chain_se": 0.0002479462347098665,
+            "blocks": [
+              {
+                "block_length": 121,
+                "blocks_per_chain": 8264,
+                "se": 0.0002692742778528009
+              },
+              {
+                "block_length": 242,
+                "blocks_per_chain": 4132,
+                "se": 0.00028571787080271884
+              },
+              {
+                "block_length": 484,
+                "blocks_per_chain": 2066,
+                "se": 0.00029885756721212
+              },
+              {
+                "block_length": 968,
+                "blocks_per_chain": 1033,
+                "se": 0.00030479050231358714
+              },
+              {
+                "block_length": 1936,
+                "blocks_per_chain": 516,
+                "se": 0.0003079624432319405
+              },
+              {
+                "block_length": 3872,
+                "blocks_per_chain": 258,
+                "se": 0.00031341119124463947
+              },
+              {
+                "block_length": 7744,
+                "blocks_per_chain": 129,
+                "se": 0.0003193126240492733
+              },
+              {
+                "block_length": 15488,
+                "blocks_per_chain": 64,
+                "se": 0.00032352403648037563
+              },
+              {
+                "block_length": 30976,
+                "blocks_per_chain": 32,
+                "se": 0.00031589509188423244
+              }
+            ]
+          },
+          "length_1": {
+            "mean": -1.66236152734375,
+            "se": 0.00021199183813838763,
+            "stable": true,
+            "diagnostics_ok": true,
+            "chain_means": [
+              -1.6623043515625,
+              -1.6623243984375,
+              -1.6627425234375,
+              -1.6620748359375
+            ],
+            "g": [
+              20.15441543485484,
+              21.690450612362902,
+              19.79991532798119,
+              24.165705843692496
+            ],
+            "between_chain_se": 0.000139043641683474,
+            "blocks": [
+              {
+                "block_length": 121,
+                "blocks_per_chain": 16528,
+                "se": 0.0001872466694150922
+              },
+              {
+                "block_length": 242,
+                "blocks_per_chain": 8264,
+                "se": 0.00019800883827624565
+              },
+              {
+                "block_length": 484,
+                "blocks_per_chain": 4132,
+                "se": 0.000204386290080596
+              },
+              {
+                "block_length": 968,
+                "blocks_per_chain": 2066,
+                "se": 0.00020589460231839715
+              },
+              {
+                "block_length": 1936,
+                "blocks_per_chain": 1033,
+                "se": 0.0002074082789965502
+              },
+              {
+                "block_length": 3872,
+                "blocks_per_chain": 516,
+                "se": 0.0002052487426723755
+              },
+              {
+                "block_length": 7744,
+                "blocks_per_chain": 258,
+                "se": 0.00021430752808714103
+              },
+              {
+                "block_length": 15488,
+                "blocks_per_chain": 129,
+                "se": 0.0002078301534108656
+              },
+              {
+                "block_length": 30976,
+                "blocks_per_chain": 64,
+                "se": 0.0002111394383332156
+              },
+              {
+                "block_length": 61952,
+                "blocks_per_chain": 32,
+                "se": 0.00021199183813838763
+              }
+            ]
+          },
+          "rand": {
+            "mean": -1.6625234375,
+            "se": 0.0002487408079635901,
+            "stable": true,
+            "diagnostics_ok": true,
+            "chain_means": [
+              -1.6623043515625,
+              -1.6627425234375
+            ],
+            "g": [
+              20.15441543485484,
+              19.79991532798119
+            ],
+            "between_chain_se": 0.00021908593749997427,
+            "blocks": [
+              {
+                "block_length": 101,
+                "blocks_per_chain": 19801,
+                "se": 0.0002557256278064065
+              },
+              {
+                "block_length": 202,
+                "blocks_per_chain": 9900,
+                "se": 0.00026957226202294245
+              },
+              {
+                "block_length": 404,
+                "blocks_per_chain": 4950,
+                "se": 0.00027935337765665875
+              },
+              {
+                "block_length": 808,
+                "blocks_per_chain": 2475,
+                "se": 0.00027924517547983434
+              },
+              {
+                "block_length": 1616,
+                "blocks_per_chain": 1237,
+                "se": 0.00027877999282583044
+              },
+              {
+                "block_length": 3232,
+                "blocks_per_chain": 618,
+                "se": 0.0002773519849587396
+              },
+              {
+                "block_length": 6464,
+                "blocks_per_chain": 309,
+                "se": 0.0002753895043166997
+              },
+              {
+                "block_length": 12928,
+                "blocks_per_chain": 154,
+                "se": 0.0002763595105116691
+              },
+              {
+                "block_length": 25856,
+                "blocks_per_chain": 77,
+                "se": 0.0002908313797704135
+              },
+              {
+                "block_length": 51712,
+                "blocks_per_chain": 38,
+                "se": 0.0002487408079635901
+              }
+            ]
+          },
+          "up": {
+            "mean": -1.6621996171875,
+            "se": 0.0003491429313303766,
+            "stable": true,
+            "diagnostics_ok": true,
+            "chain_means": [
+              -1.6623243984375,
+              -1.6620748359375
+            ],
+            "g": [
+              21.690450612362902,
+              24.165705843692496
+            ],
+            "between_chain_se": 0.00012478125000003892,
+            "blocks": [
+              {
+                "block_length": 121,
+                "blocks_per_chain": 16528,
+                "se": 0.0002697193170995828
+              },
+              {
+                "block_length": 242,
+                "blocks_per_chain": 8264,
+                "se": 0.0002859763162308881
+              },
+              {
+                "block_length": 484,
+                "blocks_per_chain": 4132,
+                "se": 0.0002980147756731069
+              },
+              {
+                "block_length": 968,
+                "blocks_per_chain": 2066,
+                "se": 0.00030379328965760363
+              },
+              {
+                "block_length": 1936,
+                "blocks_per_chain": 1033,
+                "se": 0.0003098044480057596
+              },
+              {
+                "block_length": 3872,
+                "blocks_per_chain": 516,
+                "se": 0.00030339245229354895
+              },
+              {
+                "block_length": 7744,
+                "blocks_per_chain": 258,
+                "se": 0.0003254237636774453
+              },
+              {
+                "block_length": 15488,
+                "blocks_per_chain": 129,
+                "se": 0.00031492405545568037
+              },
+              {
+                "block_length": 30976,
+                "blocks_per_chain": 64,
+                "se": 0.00033527225964747785
+              },
+              {
+                "block_length": 61952,
+                "blocks_per_chain": 32,
+                "se": 0.0003491429313303766
+              }
+            ]
+          }
+        },
+        "length_check": {
+          "z": 0.9370971971492281,
+          "status": "consistent_at_measured_precision"
+        },
+        "init_check": {
+          "z": 0.7553765522013675,
+          "status": "consistent_at_measured_precision"
+        },
+        "accepted": true
+      }
+    },
+    "3": {
+      "abs_m": {
+        "groups": {
+          "length_0": {
+            "mean": 0.7933968320312499,
+            "se": 0.0007144099162668736,
+            "stable": true,
+            "diagnostics_ok": true,
+            "chain_means": [
+              0.7930194453125,
+              0.793984578125,
+              0.7932658359375,
+              0.79331746875
+            ],
+            "g": [
+              86.57606559674831,
+              90.07641397353296,
+              86.92450664058617,
+              88.22463949202637
+            ],
+            "between_chain_se": 0.00020642284942882851,
+            "blocks": [
+              {
+                "block_length": 451,
+                "blocks_per_chain": 2217,
+                "se": 0.0006445977335168548
+              },
+              {
+                "block_length": 902,
+                "blocks_per_chain": 1108,
+                "se": 0.0006622730308303457
+              },
+              {
+                "block_length": 1804,
+                "blocks_per_chain": 554,
+                "se": 0.0006808559696476843
+              },
+              {
+                "block_length": 3608,
+                "blocks_per_chain": 277,
+                "se": 0.0007010491959230402
+              },
+              {
+                "block_length": 7216,
+                "blocks_per_chain": 138,
+                "se": 0.0007095826720014488
+              },
+              {
+                "block_length": 14432,
+                "blocks_per_chain": 69,
+                "se": 0.0007355983769283057
+              },
+              {
+                "block_length": 28864,
+                "blocks_per_chain": 34,
+                "se": 0.0007144099162668736
+              }
+            ]
+          },
+          "length_1": {
+            "mean": 0.7951653291015625,
+            "se": 0.0004450053396913602,
+            "stable": true,
+            "diagnostics_ok": true,
+            "chain_means": [
+              0.794620640625,
+              0.7960686875,
+              0.7953971015625,
+              0.79457488671875
+            ],
+            "g": [
+              86.53342787756901,
+              87.19661198652761,
+              84.08441122797721,
+              86.50028979550049
+            ],
+            "between_chain_se": 0.0003553264477441726,
+            "blocks": [
+              {
+                "block_length": 436,
+                "blocks_per_chain": 4587,
+                "se": 0.0004369926840843251
+              },
+              {
+                "block_length": 872,
+                "blocks_per_chain": 2293,
+                "se": 0.0004506974775681616
+              },
+              {
+                "block_length": 1744,
+                "blocks_per_chain": 1146,
+                "se": 0.0004558164207942938
+              },
+              {
+                "block_length": 3488,
+                "blocks_per_chain": 573,
+                "se": 0.00046967130344396343
+              },
+              {
+                "block_length": 6976,
+                "blocks_per_chain": 286,
+                "se": 0.000475603510780373
+              },
+              {
+                "block_length": 13952,
+                "blocks_per_chain": 143,
+                "se": 0.00045587472634249244
+              },
+              {
+                "block_length": 27904,
+                "blocks_per_chain": 71,
+                "se": 0.0004370175805810616
+              },
+              {
+                "block_length": 55808,
+                "blocks_per_chain": 35,
+                "se": 0.0004450053396913602
+              }
+            ]
+          },
+          "rand": {
+            "mean": 0.79500887109375,
+            "se": 0.0006382570050949136,
+            "stable": true,
+            "diagnostics_ok": true,
+            "chain_means": [
+              0.794620640625,
+              0.7953971015625
+            ],
+            "g": [
+              86.53342787756901,
+              84.08441122797721
+            ],
+            "between_chain_se": 0.00038823046874997264,
+            "blocks": [
+              {
+                "block_length": 433,
+                "blocks_per_chain": 4618,
+                "se": 0.000616213984176705
+              },
+              {
+                "block_length": 866,
+                "blocks_per_chain": 2309,
+                "se": 0.0006382790626010107
+              },
+              {
+                "block_length": 1732,
+                "blocks_per_chain": 1154,
+                "se": 0.0006411882492289859
+              },
+              {
+                "block_length": 3464,
+                "blocks_per_chain": 577,
+                "se": 0.0006465625249291357
+              },
+              {
+                "block_length": 6928,
+                "blocks_per_chain": 288,
+                "se": 0.0006572190086460652
+              },
+              {
+                "block_length": 13856,
+                "blocks_per_chain": 144,
+                "se": 0.0006613700864285121
+              },
+              {
+                "block_length": 27712,
+                "blocks_per_chain": 72,
+                "se": 0.0006283831858326266
+              },
+              {
+                "block_length": 55424,
+                "blocks_per_chain": 36,
+                "se": 0.0006382570050949136
+              }
+            ]
+          },
+          "up": {
+            "mean": 0.795321787109375,
+            "se": 0.000746900390625027,
+            "stable": true,
+            "diagnostics_ok": true,
+            "chain_means": [
+              0.7960686875,
+              0.79457488671875
+            ],
+            "g": [
+              87.19661198652761,
+              86.50028979550049
+            ],
+            "between_chain_se": 0.000746900390625027,
+            "blocks": [
+              {
+                "block_length": 436,
+                "blocks_per_chain": 4587,
+                "se": 0.0006236743706221929
+              },
+              {
+                "block_length": 872,
+                "blocks_per_chain": 2293,
+                "se": 0.0006403338900705121
+              },
+              {
+                "block_length": 1744,
+                "blocks_per_chain": 1146,
+                "se": 0.000651883107295045
+              },
+              {
+                "block_length": 3488,
+                "blocks_per_chain": 573,
+                "se": 0.0006858043196851477
+              },
+              {
+                "block_length": 6976,
+                "blocks_per_chain": 286,
+                "se": 0.0007094965170744557
+              },
+              {
+                "block_length": 13952,
+                "blocks_per_chain": 143,
+                "se": 0.0006616298534040242
+              },
+              {
+                "block_length": 27904,
+                "blocks_per_chain": 71,
+                "se": 0.0006532681087019078
+              },
+              {
+                "block_length": 55808,
+                "blocks_per_chain": 35,
+                "se": 0.0006430176186151441
+              }
+            ]
+          }
+        },
+        "length_check": {
+          "z": 2.101172027733453,
+          "status": "consistent_at_measured_precision"
+        },
+        "init_check": {
+          "z": 0.3185018002467879,
+          "status": "consistent_at_measured_precision"
+        },
+        "accepted": true
+      },
+      "e": {
+        "groups": {
+          "length_0": {
+            "mean": -1.5494974609375,
+            "se": 0.0004965227474307457,
+            "stable": true,
+            "diagnostics_ok": true,
+            "chain_means": [
+              -1.548951359375,
+              -1.549896625,
+              -1.549787140625,
+              -1.54935471875
+            ],
+            "g": [
+              41.915971164252795,
+              42.146400302359304,
+              40.30713835497707,
+              41.45551436848761
+            ],
+            "between_chain_se": 0.000216380937006693,
+            "blocks": [
+              {
+                "block_length": 211,
+                "blocks_per_chain": 4739,
+                "se": 0.0004539109075118647
+              },
+              {
+                "block_length": 422,
+                "blocks_per_chain": 2369,
+                "se": 0.0004775341696682304
+              },
+              {
+                "block_length": 844,
+                "blocks_per_chain": 1184,
+                "se": 0.000488714123850819
+              },
+              {
+                "block_length": 1688,
+                "blocks_per_chain": 592,
+                "se": 0.0005102384313842527
+              },
+              {
+                "block_length": 3376,
+                "blocks_per_chain": 296,
+                "se": 0.0005111285148669677
+              },
+              {
+                "block_length": 6752,
+                "blocks_per_chain": 148,
+                "se": 0.0005083477549140956
+              },
+              {
+                "block_length": 13504,
+                "blocks_per_chain": 74,
+                "se": 0.0004988405523436312
+              },
+              {
+                "block_length": 27008,
+                "blocks_per_chain": 37,
+                "se": 0.0004965227474307457
+              }
+            ]
+          },
+          "length_1": {
+            "mean": -1.550714541015625,
+            "se": 0.0003462026019985205,
+            "stable": true,
+            "diagnostics_ok": true,
+            "chain_means": [
+              -1.550129203125,
+              -1.551332234375,
+              -1.55095684375,
+              -1.5504398828125
+            ],
+            "g": [
+              39.97842911364741,
+              40.222238467133614,
+              39.82640872815071,
+              39.73802977380159
+            ],
+            "between_chain_se": 0.0002674436507700954,
+            "blocks": [
+              {
+                "block_length": 202,
+                "blocks_per_chain": 9900,
+                "se": 0.00031066070444455877
+              },
+              {
+                "block_length": 404,
+                "blocks_per_chain": 4950,
+                "se": 0.0003301655105792587
+              },
+              {
+                "block_length": 808,
+                "blocks_per_chain": 2475,
+                "se": 0.00033893399536131136
+              },
+              {
+                "block_length": 1616,
+                "blocks_per_chain": 1237,
+                "se": 0.00034639162065355544
+              },
+              {
+                "block_length": 3232,
+                "blocks_per_chain": 618,
+                "se": 0.00034384862191416226
+              },
+              {
+                "block_length": 6464,
+                "blocks_per_chain": 309,
+                "se": 0.0003446085222858254
+              },
+              {
+                "block_length": 12928,
+                "blocks_per_chain": 154,
+                "se": 0.0003544829287994753
+              },
+              {
+                "block_length": 25856,
+                "blocks_per_chain": 77,
+                "se": 0.00035013362319879013
+              },
+              {
+                "block_length": 51712,
+                "blocks_per_chain": 38,
+                "se": 0.0003462026019985205
+              }
+            ]
+          },
+          "rand": {
+            "mean": -1.5505430234375002,
+            "se": 0.000418999348350702,
+            "stable": true,
+            "diagnostics_ok": true,
+            "chain_means": [
+              -1.550129203125,
+              -1.55095684375
+            ],
+            "g": [
+              39.97842911364741,
+              39.82640872815071
+            ],
+            "between_chain_se": 0.00041382031250003504,
+            "blocks": [
+              {
+                "block_length": 200,
+                "blocks_per_chain": 10000,
+                "se": 0.00043764680269958576
+              },
+              {
+                "block_length": 400,
+                "blocks_per_chain": 5000,
+                "se": 0.00046421970840375784
+              },
+              {
+                "block_length": 800,
+                "blocks_per_chain": 2500,
+                "se": 0.0004734521515852887
+              },
+              {
+                "block_length": 1600,
+                "blocks_per_chain": 1250,
+                "se": 0.0004777897880132595
+              },
+              {
+                "block_length": 3200,
+                "blocks_per_chain": 625,
+                "se": 0.00047243944484458777
+              },
+              {
+                "block_length": 6400,
+                "blocks_per_chain": 312,
+                "se": 0.0004759697553745956
+              },
+              {
+                "block_length": 12800,
+                "blocks_per_chain": 156,
+                "se": 0.0004743985091016299
+              },
+              {
+                "block_length": 25600,
+                "blocks_per_chain": 78,
+                "se": 0.0004768774222378072
+              },
+              {
+                "block_length": 51200,
+                "blocks_per_chain": 39,
+                "se": 0.000418999348350702
+              }
+            ]
+          },
+          "up": {
+            "mean": -1.55088605859375,
+            "se": 0.0005066692320414744,
+            "stable": true,
+            "diagnostics_ok": true,
+            "chain_means": [
+              -1.551332234375,
+              -1.5504398828125
+            ],
+            "g": [
+              40.222238467133614,
+              39.73802977380159
+            ],
+            "between_chain_se": 0.0004461757812500577,
+            "blocks": [
+              {
+                "block_length": 202,
+                "blocks_per_chain": 9900,
+                "se": 0.0004395687805818757
+              },
+              {
+                "block_length": 404,
+                "blocks_per_chain": 4950,
+                "se": 0.00046660230171214316
+              },
+              {
+                "block_length": 808,
+                "blocks_per_chain": 2475,
+                "se": 0.0004806738390622984
+              },
+              {
+                "block_length": 1616,
+                "blocks_per_chain": 1237,
+                "se": 0.0004923818272909713
+              },
+              {
+                "block_length": 3232,
+                "blocks_per_chain": 618,
+                "se": 0.0004915293454157738
+              },
+              {
+                "block_length": 6464,
+                "blocks_per_chain": 309,
+                "se": 0.0004850435990750936
+              },
+              {
+                "block_length": 12928,
+                "blocks_per_chain": 154,
+                "se": 0.0005049678198166988
+              },
+              {
+                "block_length": 25856,
+                "blocks_per_chain": 77,
+                "se": 0.0005065207260694291
+              },
+              {
+                "block_length": 51712,
+                "blocks_per_chain": 38,
+                "se": 0.0005066692320414744
+              }
+            ]
+          }
+        },
+        "length_check": {
+          "z": 2.010697359059789,
+          "status": "consistent_at_measured_precision"
+        },
+        "init_check": {
+          "z": 0.5217458354983503,
+          "status": "consistent_at_measured_precision"
+        },
+        "accepted": true
+      }
+    },
+    "4": {
+      "abs_m": {
+        "groups": {
+          "length_0": {
+            "mean": 0.7130134257812499,
+            "se": 0.0009569669674053291,
+            "stable": true,
+            "diagnostics_ok": true,
+            "chain_means": [
+              0.71447475,
+              0.7126281796875,
+              0.7122082265625,
+              0.712742546875
+            ],
+            "g": [
+              95.88331428076339,
+              98.24210866728335,
+              103.48238086216584,
+              91.85159970518075
+            ],
+            "between_chain_se": 0.0005004667978315971,
+            "blocks": [
+              {
+                "block_length": 518,
+                "blocks_per_chain": 1930,
+                "se": 0.0008850629111489999
+              },
+              {
+                "block_length": 1036,
+                "blocks_per_chain": 965,
+                "se": 0.0009070164016894793
+              },
+              {
+                "block_length": 2072,
+                "blocks_per_chain": 482,
+                "se": 0.0009148688883648399
+              },
+              {
+                "block_length": 4144,
+                "blocks_per_chain": 241,
+                "se": 0.0009174398321596393
+              },
+              {
+                "block_length": 8288,
+                "blocks_per_chain": 120,
+                "se": 0.0009193266457761252
+              },
+              {
+                "block_length": 16576,
+                "blocks_per_chain": 60,
+                "se": 0.0009285941951120753
+              },
+              {
+                "block_length": 33152,
+                "blocks_per_chain": 30,
+                "se": 0.0009569669674053291
+              }
+            ]
+          },
+          "length_1": {
+            "mean": 0.711229708984375,
+            "se": 0.0007049391840860155,
+            "stable": true,
+            "diagnostics_ok": true,
+            "chain_means": [
+              0.71019272265625,
+              0.71122367578125,
+              0.711518859375,
+              0.711983578125
+            ],
+            "g": [
+              104.86446055731331,
+              96.92369548033065,
+              94.10467446194299,
+              105.0883391983144
+            ],
+            "between_chain_se": 0.0003793968539936594,
+            "blocks": [
+              {
+                "block_length": 526,
+                "blocks_per_chain": 3802,
+                "se": 0.000640800228349232
+              },
+              {
+                "block_length": 1052,
+                "blocks_per_chain": 1901,
+                "se": 0.0006663191544564909
+              },
+              {
+                "block_length": 2104,
+                "blocks_per_chain": 950,
+                "se": 0.0006771730263321626
+              },
+              {
+                "block_length": 4208,
+                "blocks_per_chain": 475,
+                "se": 0.0006890799453645923
+              },
+              {
+                "block_length": 8416,
+                "blocks_per_chain": 237,
+                "se": 0.0007008041454773611
+              },
+              {
+                "block_length": 16832,
+                "blocks_per_chain": 118,
+                "se": 0.0006708324662979384
+              },
+              {
+                "block_length": 33664,
+                "blocks_per_chain": 59,
+                "se": 0.0006661007710863702
+              },
+              {
+                "block_length": 67328,
+                "blocks_per_chain": 29,
+                "se": 0.0007049391840860155
+              }
+            ]
+          },
+          "rand": {
+            "mean": 0.710855791015625,
+            "se": 0.0010335347134548191,
+            "stable": true,
+            "diagnostics_ok": true,
+            "chain_means": [
+              0.71019272265625,
+              0.711518859375
+            ],
+            "g": [
+              104.86446055731331,
+              94.10467446194299
+            ],
+            "between_chain_se": 0.0006630683593750185,
+            "blocks": [
+              {
+                "block_length": 525,
+                "blocks_per_chain": 3809,
+                "se": 0.0009094074822505811
+              },
+              {
+                "block_length": 1050,
+                "blocks_per_chain": 1904,
+                "se": 0.0009412036220111251
+              },
+              {
+                "block_length": 2100,
+                "blocks_per_chain": 952,
+                "se": 0.0009598199057465493
+              },
+              {
+                "block_length": 4200,
+                "blocks_per_chain": 476,
+                "se": 0.000957220397262754
+              },
+              {
+                "block_length": 8400,
+                "blocks_per_chain": 238,
+                "se": 0.0009693118687623577
+              },
+              {
+                "block_length": 16800,
+                "blocks_per_chain": 119,
+                "se": 0.0009803208550995942
+              },
+              {
+                "block_length": 33600,
+                "blocks_per_chain": 59,
+                "se": 0.000944291049854807
+              },
+              {
+                "block_length": 67200,
+                "blocks_per_chain": 29,
+                "se": 0.0010335347134548191
+              }
+            ]
+          },
+          "up": {
+            "mean": 0.711603626953125,
+            "se": 0.0009428586285324593,
+            "stable": true,
+            "diagnostics_ok": true,
+            "chain_means": [
+              0.71122367578125,
+              0.711983578125
+            ],
+            "g": [
+              96.92369548033065,
+              105.0883391983144
+            ],
+            "between_chain_se": 0.00037995117187500366,
+            "blocks": [
+              {
+                "block_length": 526,
+                "blocks_per_chain": 3802,
+                "se": 0.0009095697651544645
+              },
+              {
+                "block_length": 1052,
+                "blocks_per_chain": 1901,
+                "se": 0.0009407793618688317
+              },
+              {
+                "block_length": 2104,
+                "blocks_per_chain": 950,
+                "se": 0.0009482078991680809
+              },
+              {
+                "block_length": 4208,
+                "blocks_per_chain": 475,
+                "se": 0.000972749700290343
+              },
+              {
+                "block_length": 8416,
+                "blocks_per_chain": 237,
+                "se": 0.0010072602343116058
+              },
+              {
+                "block_length": 16832,
+                "blocks_per_chain": 118,
+                "se": 0.0009588866565717957
+              },
+              {
+                "block_length": 33664,
+                "blocks_per_chain": 59,
+                "se": 0.0009473436527719023
+              },
+              {
+                "block_length": 67328,
+                "blocks_per_chain": 29,
+                "se": 0.0009428586285324593
+              }
+            ]
+          }
+        },
+        "length_check": {
+          "z": 1.5007110559838692,
+          "status": "consistent_at_measured_precision"
+        },
+        "init_check": {
+          "z": 0.5345537082351449,
+          "status": "consistent_at_measured_precision"
+        },
+        "accepted": true
+      },
+      "e": {
+        "groups": {
+          "length_0": {
+            "mean": -1.452039859375,
+            "se": 0.0006157207272303189,
+            "stable": true,
+            "diagnostics_ok": true,
+            "chain_means": [
+              -1.45304646875,
+              -1.45207609375,
+              -1.45140559375,
+              -1.45163128125
+            ],
+            "g": [
+              51.8423934143318,
+              52.73854753795735,
+              56.22698526461553,
+              49.59301564663729
+            ],
+            "between_chain_se": 0.0003632956017550464,
+            "blocks": [
+              {
+                "block_length": 282,
+                "blocks_per_chain": 3546,
+                "se": 0.0005731400332094312
+              },
+              {
+                "block_length": 564,
+                "blocks_per_chain": 1773,
+                "se": 0.0005997779433545125
+              },
+              {
+                "block_length": 1128,
+                "blocks_per_chain": 886,
+                "se": 0.0006063152071364314
+              },
+              {
+                "block_length": 2256,
+                "blocks_per_chain": 443,
+                "se": 0.0006268812415359601
+              },
+              {
+                "block_length": 4512,
+                "blocks_per_chain": 221,
+                "se": 0.0006324889547014693
+              },
+              {
+                "block_length": 9024,
+                "blocks_per_chain": 110,
+                "se": 0.0006437137856527924
+              },
+              {
+                "block_length": 18048,
+                "blocks_per_chain": 55,
+                "se": 0.0006352987068861595
+              },
+              {
+                "block_length": 36096,
+                "blocks_per_chain": 27,
+                "se": 0.0006157207272303189
+              }
+            ]
+          },
+          "length_1": {
+            "mean": -1.450967109375,
+            "se": 0.00046522364601459524,
+            "stable": true,
+            "diagnostics_ok": true,
+            "chain_means": [
+              -1.450344015625,
+              -1.4512069453125,
+              -1.451297046875,
+              -1.4510204296875
+            ],
+            "g": [
+              55.007314501545295,
+              51.50488312100057,
+              50.906638989556555,
+              56.500034827521354
+            ],
+            "between_chain_se": 0.00021553594206010678,
+            "blocks": [
+              {
+                "block_length": 283,
+                "blocks_per_chain": 7067,
+                "se": 0.00041028546567595475
+              },
+              {
+                "block_length": 566,
+                "blocks_per_chain": 3533,
+                "se": 0.0004293318122429865
+              },
+              {
+                "block_length": 1132,
+                "blocks_per_chain": 1766,
+                "se": 0.0004404513752098413
+              },
+              {
+                "block_length": 2264,
+                "blocks_per_chain": 883,
+                "se": 0.00044886262515734875
+              },
+              {
+                "block_length": 4528,
+                "blocks_per_chain": 441,
+                "se": 0.0004582881325694634
+              },
+              {
+                "block_length": 9056,
+                "blocks_per_chain": 220,
+                "se": 0.00046194023657053637
+              },
+              {
+                "block_length": 18112,
+                "blocks_per_chain": 110,
+                "se": 0.00046192943942539524
+              },
+              {
+                "block_length": 36224,
+                "blocks_per_chain": 55,
+                "se": 0.0004753282239320141
+              },
+              {
+                "block_length": 72448,
+                "blocks_per_chain": 27,
+                "se": 0.00046522364601459524
+              }
+            ]
+          },
+          "rand": {
+            "mean": -1.45082053125,
+            "se": 0.0007200156524975932,
+            "stable": true,
+            "diagnostics_ok": true,
+            "chain_means": [
+              -1.450344015625,
+              -1.451297046875
+            ],
+            "g": [
+              55.007314501545295,
+              50.906638989556555
+            ],
+            "between_chain_se": 0.0004765156249999513,
+            "blocks": [
+              {
+                "block_length": 276,
+                "blocks_per_chain": 7246,
+                "se": 0.00058027730186847
+              },
+              {
+                "block_length": 552,
+                "blocks_per_chain": 3623,
+                "se": 0.0006074725506726059
+              },
+              {
+                "block_length": 1104,
+                "blocks_per_chain": 1811,
+                "se": 0.0006226183816784543
+              },
+              {
+                "block_length": 2208,
+                "blocks_per_chain": 905,
+                "se": 0.0006377565114387251
+              },
+              {
+                "block_length": 4416,
+                "blocks_per_chain": 452,
+                "se": 0.00065186725537511
+              },
+              {
+                "block_length": 8832,
+                "blocks_per_chain": 226,
+                "se": 0.0006510976387704189
+              },
+              {
+                "block_length": 17664,
+                "blocks_per_chain": 113,
+                "se": 0.0006764163773643131
+              },
+              {
+                "block_length": 35328,
+                "blocks_per_chain": 56,
+                "se": 0.0007017661234858412
+              },
+              {
+                "block_length": 70656,
+                "blocks_per_chain": 28,
+                "se": 0.0007200156524975932
+              }
+            ]
+          },
+          "up": {
+            "mean": -1.4511136875,
+            "se": 0.0006819716143415262,
+            "stable": true,
+            "diagnostics_ok": true,
+            "chain_means": [
+              -1.4512069453125,
+              -1.4510204296875
+            ],
+            "g": [
+              51.50488312100057,
+              56.500034827521354
+            ],
+            "between_chain_se": 9.325781250002496e-05,
+            "blocks": [
+              {
+                "block_length": 283,
+                "blocks_per_chain": 7067,
+                "se": 0.0005802581085683303
+              },
+              {
+                "block_length": 566,
+                "blocks_per_chain": 3533,
+                "se": 0.0006085373167564932
+              },
+              {
+                "block_length": 1132,
+                "blocks_per_chain": 1766,
+                "se": 0.0006232150442373231
+              },
+              {
+                "block_length": 2264,
+                "blocks_per_chain": 883,
+                "se": 0.000636308238848617
+              },
+              {
+                "block_length": 4528,
+                "blocks_per_chain": 441,
+                "se": 0.0006586835528134137
+              },
+              {
+                "block_length": 9056,
+                "blocks_per_chain": 220,
+                "se": 0.0006718579390871781
+              },
+              {
+                "block_length": 18112,
+                "blocks_per_chain": 110,
+                "se": 0.0006468331042115005
+              },
+              {
+                "block_length": 36224,
+                "blocks_per_chain": 55,
+                "se": 0.0006756160680015445
+              },
+              {
+                "block_length": 72448,
+                "blocks_per_chain": 27,
+                "se": 0.0006819716143415262
+              }
+            ]
+          }
+        },
+        "length_check": {
+          "z": 1.390084535315172,
+          "status": "consistent_at_measured_precision"
+        },
+        "init_check": {
+          "z": 0.2956039604518158,
+          "status": "consistent_at_measured_precision"
+        },
+        "accepted": true
+      }
+    },
+    "5": {
+      "abs_m": {
+        "groups": {
+          "length_0": {
+            "mean": 0.59204290234375,
+            "se": 0.0013000006521859016,
+            "stable": true,
+            "diagnostics_ok": true,
+            "chain_means": [
+              0.5953800234375,
+              0.59273853125,
+              0.5895126171875,
+              0.5905404375
+            ],
+            "g": [
+              92.15494341389797,
+              94.52399754767188,
+              96.75398314338427,
+              96.62887445955728
+            ],
+            "between_chain_se": 0.0013000006521859016,
+            "blocks": [
+              {
+                "block_length": 484,
+                "blocks_per_chain": 2066,
+                "se": 0.0010622700296626286
+              },
+              {
+                "block_length": 968,
+                "blocks_per_chain": 1033,
+                "se": 0.0010749524893175091
+              },
+              {
+                "block_length": 1936,
+                "blocks_per_chain": 516,
+                "se": 0.0010928948438994582
+              },
+              {
+                "block_length": 3872,
+                "blocks_per_chain": 258,
+                "se": 0.0011056563942559894
+              },
+              {
+                "block_length": 7744,
+                "blocks_per_chain": 129,
+                "se": 0.001123662814845841
+              },
+              {
+                "block_length": 15488,
+                "blocks_per_chain": 64,
+                "se": 0.0011246160436335997
+              },
+              {
+                "block_length": 30976,
+                "blocks_per_chain": 32,
+                "se": 0.0012430359568722234
+              }
+            ]
+          },
+          "length_1": {
+            "mean": 0.5925680869140625,
+            "se": 0.0009295438054222399,
+            "stable": true,
+            "diagnostics_ok": true,
+            "chain_means": [
+              0.5928138984375,
+              0.59497633984375,
+              0.5905387421875,
+              0.5919433671875
+            ],
+            "g": [
+              96.15313444968584,
+              95.7668118928091,
+              96.46809077201566,
+              96.19362991029718
+            ],
+            "between_chain_se": 0.0009295438054222399,
+            "blocks": [
+              {
+                "block_length": 483,
+                "blocks_per_chain": 4140,
+                "se": 0.0007549539249868908
+              },
+              {
+                "block_length": 966,
+                "blocks_per_chain": 2070,
+                "se": 0.0007859130969279473
+              },
+              {
+                "block_length": 1932,
+                "blocks_per_chain": 1035,
+                "se": 0.0007897974166254824
+              },
+              {
+                "block_length": 3864,
+                "blocks_per_chain": 517,
+                "se": 0.0007951418777324621
+              },
+              {
+                "block_length": 7728,
+                "blocks_per_chain": 258,
+                "se": 0.0008036971759032417
+              },
+              {
+                "block_length": 15456,
+                "blocks_per_chain": 129,
+                "se": 0.0007933541864316918
+              },
+              {
+                "block_length": 30912,
+                "blocks_per_chain": 64,
+                "se": 0.0007866884049950032
+              },
+              {
+                "block_length": 61824,
+                "blocks_per_chain": 32,
+                "se": 0.0007939576681608835
+              }
+            ]
+          },
+          "rand": {
+            "mean": 0.5916763203125,
+            "se": 0.0011375781249999826,
+            "stable": true,
+            "diagnostics_ok": true,
+            "chain_means": [
+              0.5928138984375,
+              0.5905387421875
+            ],
+            "g": [
+              96.15313444968584,
+              96.46809077201566
+            ],
+            "between_chain_se": 0.0011375781249999826,
+            "blocks": [
+              {
+                "block_length": 483,
+                "blocks_per_chain": 4140,
+                "se": 0.00107050221331038
+              },
+              {
+                "block_length": 966,
+                "blocks_per_chain": 2070,
+                "se": 0.0011173339342668163
+              },
+              {
+                "block_length": 1932,
+                "blocks_per_chain": 1035,
+                "se": 0.0011154683955599946
+              },
+              {
+                "block_length": 3864,
+                "blocks_per_chain": 517,
+                "se": 0.0011143063020998775
+              },
+              {
+                "block_length": 7728,
+                "blocks_per_chain": 258,
+                "se": 0.0011415761394032704
+              },
+              {
+                "block_length": 15456,
+                "blocks_per_chain": 129,
+                "se": 0.001110274160109638
+              },
+              {
+                "block_length": 30912,
+                "blocks_per_chain": 64,
+                "se": 0.001082909582889277
+              },
+              {
+                "block_length": 61824,
+                "blocks_per_chain": 32,
+                "se": 0.001123336947825738
+              }
+            ]
+          },
+          "up": {
+            "mean": 0.593459853515625,
+            "se": 0.0015164863281250107,
+            "stable": true,
+            "diagnostics_ok": true,
+            "chain_means": [
+              0.59497633984375,
+              0.5919433671875
+            ],
+            "g": [
+              95.7668118928091,
+              96.19362991029718
+            ],
+            "between_chain_se": 0.0015164863281250107,
+            "blocks": [
+              {
+                "block_length": 481,
+                "blocks_per_chain": 4158,
+                "se": 0.0010663319511796869
+              },
+              {
+                "block_length": 962,
+                "blocks_per_chain": 2079,
+                "se": 0.0011035610858209507
+              },
+              {
+                "block_length": 1924,
+                "blocks_per_chain": 1039,
+                "se": 0.001112797521759913
+              },
+              {
+                "block_length": 3848,
+                "blocks_per_chain": 519,
+                "se": 0.0011326733500948854
+              },
+              {
+                "block_length": 7696,
+                "blocks_per_chain": 259,
+                "se": 0.001115417198731518
+              },
+              {
+                "block_length": 15392,
+                "blocks_per_chain": 129,
+                "se": 0.0010750063926110215
+              },
+              {
+                "block_length": 30784,
+                "blocks_per_chain": 64,
+                "se": 0.0010872953002560842
+              },
+              {
+                "block_length": 61568,
+                "blocks_per_chain": 32,
+                "se": 0.0011212061205043088
+              }
+            ]
+          }
+        },
+        "length_check": {
+          "z": 0.32862225629481295,
+          "status": "consistent_at_measured_precision"
+        },
+        "init_check": {
+          "z": 0.9408130956500418,
+          "status": "consistent_at_measured_precision"
+        },
+        "accepted": true
+      },
+      "e": {
+        "groups": {
+          "length_0": {
+            "mean": -1.3281072421875,
+            "se": 0.0007358369438159811,
+            "stable": true,
+            "diagnostics_ok": true,
+            "chain_means": [
+              -1.329886640625,
+              -1.328151890625,
+              -1.3267255,
+              -1.3276649375
+            ],
+            "g": [
+              53.58607919728997,
+              54.987872069000346,
+              56.94415025831622,
+              55.694652076010094
+            ],
+            "between_chain_se": 0.0006628912172980431,
+            "blocks": [
+              {
+                "block_length": 285,
+                "blocks_per_chain": 3508,
+                "se": 0.0006208799240552277
+              },
+              {
+                "block_length": 570,
+                "blocks_per_chain": 1754,
+                "se": 0.0006446042555262133
+              },
+              {
+                "block_length": 1140,
+                "blocks_per_chain": 877,
+                "se": 0.0006509172139342809
+              },
+              {
+                "block_length": 2280,
+                "blocks_per_chain": 438,
+                "se": 0.0006651715356243525
+              },
+              {
+                "block_length": 4560,
+                "blocks_per_chain": 219,
+                "se": 0.000666962501343237
+              },
+              {
+                "block_length": 9120,
+                "blocks_per_chain": 109,
+                "se": 0.0006800711011586676
+              },
+              {
+                "block_length": 18240,
+                "blocks_per_chain": 54,
+                "se": 0.0007073168496079153
+              },
+              {
+                "block_length": 36480,
+                "blocks_per_chain": 27,
+                "se": 0.0007358369438159811
+              }
+            ]
+          },
+          "length_1": {
+            "mean": -1.3284562656249999,
+            "se": 0.0005074753231068695,
+            "stable": true,
+            "diagnostics_ok": true,
+            "chain_means": [
+              -1.328451703125,
+              -1.3298463203125,
+              -1.3274486328125,
+              -1.32807840625
+            ],
+            "g": [
+              54.826674530373474,
+              55.998365073593966,
+              56.19836173924361,
+              55.42460364231654
+            ],
+            "between_chain_se": 0.0005074753231068695,
+            "blocks": [
+              {
+                "block_length": 281,
+                "blocks_per_chain": 7117,
+                "se": 0.00043804328468570724
+              },
+              {
+                "block_length": 562,
+                "blocks_per_chain": 3558,
+                "se": 0.00046024353752591337
+              },
+              {
+                "block_length": 1124,
+                "blocks_per_chain": 1779,
+                "se": 0.0004675686455960081
+              },
+              {
+                "block_length": 2248,
+                "blocks_per_chain": 889,
+                "se": 0.00047021037551841865
+              },
+              {
+                "block_length": 4496,
+                "blocks_per_chain": 444,
+                "se": 0.0004792255828967258
+              },
+              {
+                "block_length": 8992,
+                "blocks_per_chain": 222,
+                "se": 0.000474475719077505
+              },
+              {
+                "block_length": 17984,
+                "blocks_per_chain": 111,
+                "se": 0.00047013351009210025
+              },
+              {
+                "block_length": 35968,
+                "blocks_per_chain": 55,
+                "se": 0.0004747547368543179
+              },
+              {
+                "block_length": 71936,
+                "blocks_per_chain": 27,
+                "se": 0.00050206896793021
+              }
+            ]
+          },
+          "rand": {
+            "mean": -1.32795016796875,
+            "se": 0.0006845078184841421,
+            "stable": true,
+            "diagnostics_ok": true,
+            "chain_means": [
+              -1.328451703125,
+              -1.3274486328125
+            ],
+            "g": [
+              54.826674530373474,
+              56.19836173924361
+            ],
+            "between_chain_se": 0.0005015351562500658,
+            "blocks": [
+              {
+                "block_length": 281,
+                "blocks_per_chain": 7117,
+                "se": 0.0006177819888902189
+              },
+              {
+                "block_length": 562,
+                "blocks_per_chain": 3558,
+                "se": 0.0006491068711571437
+              },
+              {
+                "block_length": 1124,
+                "blocks_per_chain": 1779,
+                "se": 0.0006619790312495483
+              },
+              {
+                "block_length": 2248,
+                "blocks_per_chain": 889,
+                "se": 0.0006697154105492568
+              },
+              {
+                "block_length": 4496,
+                "blocks_per_chain": 444,
+                "se": 0.0006860186974916237
+              },
+              {
+                "block_length": 8992,
+                "blocks_per_chain": 222,
+                "se": 0.0006953222603618572
+              },
+              {
+                "block_length": 17984,
+                "blocks_per_chain": 111,
+                "se": 0.0006936799479503689
+              },
+              {
+                "block_length": 35968,
+                "blocks_per_chain": 55,
+                "se": 0.0006783089494593683
+              },
+              {
+                "block_length": 71936,
+                "blocks_per_chain": 27,
+                "se": 0.0006845078184841421
+              }
+            ]
+          },
+          "up": {
+            "mean": -1.32896236328125,
+            "se": 0.0008839570312499933,
+            "stable": true,
+            "diagnostics_ok": true,
+            "chain_means": [
+              -1.3298463203125,
+              -1.32807840625
+            ],
+            "g": [
+              55.998365073593966,
+              55.42460364231654
+            ],
+            "between_chain_se": 0.0008839570312499933,
+            "blocks": [
+              {
+                "block_length": 280,
+                "blocks_per_chain": 7142,
+                "se": 0.000618751935380003
+              },
+              {
+                "block_length": 560,
+                "blocks_per_chain": 3571,
+                "se": 0.0006479880414751301
+              },
+              {
+                "block_length": 1120,
+                "blocks_per_chain": 1785,
+                "se": 0.0006626217167284243
+              },
+              {
+                "block_length": 2240,
+                "blocks_per_chain": 892,
+                "se": 0.0006661391635736457
+              },
+              {
+                "block_length": 4480,
+                "blocks_per_chain": 446,
+                "se": 0.0006502969780125557
+              },
+              {
+                "block_length": 8960,
+                "blocks_per_chain": 223,
+                "se": 0.000661514272475655
+              },
+              {
+                "block_length": 17920,
+                "blocks_per_chain": 111,
+                "se": 0.0006520023137615236
+              },
+              {
+                "block_length": 35840,
+                "blocks_per_chain": 55,
+                "se": 0.0006417529141416912
+              },
+              {
+                "block_length": 71680,
+                "blocks_per_chain": 27,
+                "se": 0.0007121008229631947
+              }
+            ]
+          }
+        },
+        "length_check": {
+          "z": 0.3904673072829417,
+          "status": "consistent_at_measured_precision"
+        },
+        "init_check": {
+          "z": 0.9053600032138865,
+          "status": "consistent_at_measured_precision"
+        },
+        "accepted": true
+      }
+    },
+    "6": {
+      "abs_m": {
+        "groups": {
+          "length_0": {
+            "mean": 0.38896620898437495,
+            "se": 0.0009287841061850191,
+            "stable": true,
+            "diagnostics_ok": true,
+            "chain_means": [
+              0.3893057578125,
+              0.38704340625,
+              0.390247671875,
+              0.389268
+            ],
+            "g": [
+              68.94785448871244,
+              62.859090306856494,
+              63.00184614156815,
+              62.32946492898847
+            ],
+            "between_chain_se": 0.0006798093310604287,
+            "blocks": [
+              {
+                "block_length": 345,
+                "blocks_per_chain": 2898,
+                "se": 0.0008522401282566184
+              },
+              {
+                "block_length": 690,
+                "blocks_per_chain": 1449,
+                "se": 0.0008809268322133363
+              },
+              {
+                "block_length": 1380,
+                "blocks_per_chain": 724,
+                "se": 0.0008952850876266559
+              },
+              {
+                "block_length": 2760,
+                "blocks_per_chain": 362,
+                "se": 0.0009032753058139623
+              },
+              {
+                "block_length": 5520,
+                "blocks_per_chain": 181,
+                "se": 0.0009036678610605789
+              },
+              {
+                "block_length": 11040,
+                "blocks_per_chain": 90,
+                "se": 0.000893420049537169
+              },
+              {
+                "block_length": 22080,
+                "blocks_per_chain": 45,
+                "se": 0.0009010426221893795
+              },
+              {
+                "block_length": 44160,
+                "blocks_per_chain": 22,
+                "se": 0.0009287841061850191
+              }
+            ]
+          },
+          "length_1": {
+            "mean": 0.38950394824218754,
+            "se": 0.0005729162324049147,
+            "stable": true,
+            "diagnostics_ok": true,
+            "chain_means": [
+              0.3886418359375,
+              0.38929596484375,
+              0.39077933203125,
+              0.38929866015625
+            ],
+            "g": [
+              62.12683006997376,
+              61.436558788120266,
+              63.42499818421368,
+              60.865898835678315
+            ],
+            "between_chain_se": 0.0004523311588823727,
+            "blocks": [
+              {
+                "block_length": 318,
+                "blocks_per_chain": 6289,
+                "se": 0.0005975671372162321
+              },
+              {
+                "block_length": 636,
+                "blocks_per_chain": 3144,
+                "se": 0.0006091914232271155
+              },
+              {
+                "block_length": 1272,
+                "blocks_per_chain": 1572,
+                "se": 0.0006178209238995865
+              },
+              {
+                "block_length": 2544,
+                "blocks_per_chain": 786,
+                "se": 0.0006254984665486189
+              },
+              {
+                "block_length": 5088,
+                "blocks_per_chain": 393,
+                "se": 0.0006153718877800205
+              },
+              {
+                "block_length": 10176,
+                "blocks_per_chain": 196,
+                "se": 0.0006127973527075903
+              },
+              {
+                "block_length": 20352,
+                "blocks_per_chain": 98,
+                "se": 0.0006008167420134402
+              },
+              {
+                "block_length": 40704,
+                "blocks_per_chain": 49,
+                "se": 0.0005614699242416242
+              },
+              {
+                "block_length": 81408,
+                "blocks_per_chain": 24,
+                "se": 0.0005729162324049147
+              }
+            ]
+          },
+          "rand": {
+            "mean": 0.38971058398437497,
+            "se": 0.0010687480468749844,
+            "stable": true,
+            "diagnostics_ok": true,
+            "chain_means": [
+              0.3886418359375,
+              0.39077933203125
+            ],
+            "g": [
+              62.12683006997376,
+              63.42499818421368
+            ],
+            "between_chain_se": 0.0010687480468749844,
+            "blocks": [
+              {
+                "block_length": 318,
+                "blocks_per_chain": 6289,
+                "se": 0.0008492146776914919
+              },
+              {
+                "block_length": 636,
+                "blocks_per_chain": 3144,
+                "se": 0.0008642122383157537
+              },
+              {
+                "block_length": 1272,
+                "blocks_per_chain": 1572,
+                "se": 0.0008870150903228998
+              },
+              {
+                "block_length": 2544,
+                "blocks_per_chain": 786,
+                "se": 0.0008913447583089899
+              },
+              {
+                "block_length": 5088,
+                "blocks_per_chain": 393,
+                "se": 0.0008888384120388844
+              },
+              {
+                "block_length": 10176,
+                "blocks_per_chain": 196,
+                "se": 0.0008802110625232321
+              },
+              {
+                "block_length": 20352,
+                "blocks_per_chain": 98,
+                "se": 0.0008740705031444849
+              },
+              {
+                "block_length": 40704,
+                "blocks_per_chain": 49,
+                "se": 0.0007752187990376988
+              },
+              {
+                "block_length": 81408,
+                "blocks_per_chain": 24,
+                "se": 0.0008134130627395932
+              }
+            ]
+          },
+          "up": {
+            "mean": 0.3892973125,
+            "se": 0.0008830689225048662,
+            "stable": true,
+            "diagnostics_ok": true,
+            "chain_means": [
+              0.38929596484375,
+              0.38929866015625
+            ],
+            "g": [
+              61.436558788120266,
+              60.865898835678315
+            ],
+            "between_chain_se": 1.347656249983675e-06,
+            "blocks": [
+              {
+                "block_length": 308,
+                "blocks_per_chain": 6493,
+                "se": 0.0008397202870772738
+              },
+              {
+                "block_length": 616,
+                "blocks_per_chain": 3246,
+                "se": 0.0008589256194333771
+              },
+              {
+                "block_length": 1232,
+                "blocks_per_chain": 1623,
+                "se": 0.000865385503676719
+              },
+              {
+                "block_length": 2464,
+                "blocks_per_chain": 811,
+                "se": 0.0008536278207654015
+              },
+              {
+                "block_length": 4928,
+                "blocks_per_chain": 405,
+                "se": 0.0008714380916622586
+              },
+              {
+                "block_length": 9856,
+                "blocks_per_chain": 202,
+                "se": 0.0008511147249286928
+              },
+              {
+                "block_length": 19712,
+                "blocks_per_chain": 101,
+                "se": 0.0008309321366313015
+              },
+              {
+                "block_length": 39424,
+                "blocks_per_chain": 50,
+                "se": 0.0008555225969740998
+              },
+              {
+                "block_length": 78848,
+                "blocks_per_chain": 25,
+                "se": 0.0008830689225048662
+              }
+            ]
+          }
+        },
+        "length_check": {
+          "z": 0.4927640688643774,
+          "status": "consistent_at_measured_precision"
+        },
+        "init_check": {
+          "z": 0.2980952170108775,
+          "status": "consistent_at_measured_precision"
+        },
+        "accepted": true
+      },
+      "e": {
+        "groups": {
+          "length_0": {
+            "mean": -1.1311019140625,
+            "se": 0.00046951421327771654,
+            "stable": true,
+            "diagnostics_ok": true,
+            "chain_means": [
+              -1.13125365625,
+              -1.13018765625,
+              -1.131796140625,
+              -1.131170203125
+            ],
+            "g": [
+              38.85870399151387,
+              33.47533515980063,
+              33.99500455682049,
+              33.220150296050065
+            ],
+            "between_chain_se": 0.00033485157847945433,
+            "blocks": [
+              {
+                "block_length": 195,
+                "blocks_per_chain": 5128,
+                "se": 0.00043185147264706994
+              },
+              {
+                "block_length": 390,
+                "blocks_per_chain": 2564,
+                "se": 0.00044936820424678416
+              },
+              {
+                "block_length": 780,
+                "blocks_per_chain": 1282,
+                "se": 0.0004665967870179317
+              },
+              {
+                "block_length": 1560,
+                "blocks_per_chain": 641,
+                "se": 0.00046493559121571
+              },
+              {
+                "block_length": 3120,
+                "blocks_per_chain": 320,
+                "se": 0.0004691226894308842
+              },
+              {
+                "block_length": 6240,
+                "blocks_per_chain": 160,
+                "se": 0.0004582762688661162
+              },
+              {
+                "block_length": 12480,
+                "blocks_per_chain": 80,
+                "se": 0.0004578350755513674
+              },
+              {
+                "block_length": 24960,
+                "blocks_per_chain": 40,
+                "se": 0.00046671694905811383
+              },
+              {
+                "block_length": 49920,
+                "blocks_per_chain": 20,
+                "se": 0.00046951421327771654
+              }
+            ]
+          },
+          "length_1": {
+            "mean": -1.1316551953125,
+            "se": 0.0003004586866002937,
+            "stable": true,
+            "diagnostics_ok": true,
+            "chain_means": [
+              -1.1313359453125,
+              -1.131591984375,
+              -1.1321894453125,
+              -1.13150340625
+            ],
+            "g": [
+              33.02824644869801,
+              32.83191612238217,
+              34.17481059032724,
+              32.394826959148645
+            ],
+            "between_chain_se": 0.00018582679370728102,
+            "blocks": [
+              {
+                "block_length": 171,
+                "blocks_per_chain": 11695,
+                "se": 0.00030126042111688835
+              },
+              {
+                "block_length": 342,
+                "blocks_per_chain": 5847,
+                "se": 0.0003146894687181705
+              },
+              {
+                "block_length": 684,
+                "blocks_per_chain": 2923,
+                "se": 0.0003189165167117415
+              },
+              {
+                "block_length": 1368,
+                "blocks_per_chain": 1461,
+                "se": 0.0003190552850211411
+              },
+              {
+                "block_length": 2736,
+                "blocks_per_chain": 730,
+                "se": 0.00032386194014940255
+              },
+              {
+                "block_length": 5472,
+                "blocks_per_chain": 365,
+                "se": 0.00032472202755548047
+              },
+              {
+                "block_length": 10944,
+                "blocks_per_chain": 182,
+                "se": 0.000310509369843662
+              },
+              {
+                "block_length": 21888,
+                "blocks_per_chain": 91,
+                "se": 0.0003130582513971885
+              },
+              {
+                "block_length": 43776,
+                "blocks_per_chain": 45,
+                "se": 0.00030187552002024784
+              },
+              {
+                "block_length": 87552,
+                "blocks_per_chain": 22,
+                "se": 0.0003004586866002937
+              }
+            ]
+          },
+          "rand": {
+            "mean": -1.1317626953125002,
+            "se": 0.0004324878024798873,
+            "stable": true,
+            "diagnostics_ok": true,
+            "chain_means": [
+              -1.1313359453125,
+              -1.1321894453125
+            ],
+            "g": [
+              33.02824644869801,
+              34.17481059032724
+            ],
+            "between_chain_se": 0.00042675000000003127,
+            "blocks": [
+              {
+                "block_length": 171,
+                "blocks_per_chain": 11695,
+                "se": 0.0004266263720899074
+              },
+              {
+                "block_length": 342,
+                "blocks_per_chain": 5847,
+                "se": 0.00044740060686211685
+              },
+              {
+                "block_length": 684,
+                "blocks_per_chain": 2923,
+                "se": 0.00045398919517400214
+              },
+              {
+                "block_length": 1368,
+                "blocks_per_chain": 1461,
+                "se": 0.00045743907805791904
+              },
+              {
+                "block_length": 2736,
+                "blocks_per_chain": 730,
+                "se": 0.00046200134273793983
+              },
+              {
+                "block_length": 5472,
+                "blocks_per_chain": 365,
+                "se": 0.0004630333126130292
+              },
+              {
+                "block_length": 10944,
+                "blocks_per_chain": 182,
+                "se": 0.00044123783949698986
+              },
+              {
+                "block_length": 21888,
+                "blocks_per_chain": 91,
+                "se": 0.00043443380336518164
+              },
+              {
+                "block_length": 43776,
+                "blocks_per_chain": 45,
+                "se": 0.0004326166718099928
+              },
+              {
+                "block_length": 87552,
+                "blocks_per_chain": 22,
+                "se": 0.0004324878024798873
+              }
+            ]
+          },
+          "up": {
+            "mean": -1.1315476953124999,
+            "se": 0.0004217462883841964,
+            "stable": true,
+            "diagnostics_ok": true,
+            "chain_means": [
+              -1.131591984375,
+              -1.13150340625
+            ],
+            "g": [
+              32.83191612238217,
+              32.394826959148645
+            ],
+            "between_chain_se": 4.428906249998032e-05,
+            "blocks": [
+              {
+                "block_length": 165,
+                "blocks_per_chain": 12121,
+                "se": 0.0004238659699421561
+              },
+              {
+                "block_length": 330,
+                "blocks_per_chain": 6060,
+                "se": 0.00044396891736666634
+              },
+              {
+                "block_length": 660,
+                "blocks_per_chain": 3030,
+                "se": 0.0004509108546510419
+              },
+              {
+                "block_length": 1320,
+                "blocks_per_chain": 1515,
+                "se": 0.0004558564954262224
+              },
+              {
+                "block_length": 2640,
+                "blocks_per_chain": 757,
+                "se": 0.00045551092344119976
+              },
+              {
+                "block_length": 5280,
+                "blocks_per_chain": 378,
+                "se": 0.00045394284466701844
+              },
+              {
+                "block_length": 10560,
+                "blocks_per_chain": 189,
+                "se": 0.0004420941741646893
+              },
+              {
+                "block_length": 21120,
+                "blocks_per_chain": 94,
+                "se": 0.0004723918281372123
+              },
+              {
+                "block_length": 42240,
+                "blocks_per_chain": 47,
+                "se": 0.0004440124628514154
+              },
+              {
+                "block_length": 84480,
+                "blocks_per_chain": 23,
+                "se": 0.0004217462883841964
+              }
+            ]
+          }
+        },
+        "length_check": {
+          "z": 0.9925720333042264,
+          "status": "consistent_at_measured_precision"
+        },
+        "init_check": {
+          "z": 0.35591166857311285,
+          "status": "consistent_at_measured_precision"
+        },
+        "accepted": true
+      }
+    },
+    "7": {
+      "abs_m": {
+        "groups": {
+          "length_0": {
+            "mean": 0.18976847070312497,
+            "se": 0.00029417637061033907,
+            "stable": true,
+            "diagnostics_ok": true,
+            "chain_means": [
+              0.1903867734375,
+              0.189454796875,
+              0.189800796875,
+              0.189431515625
+            ],
+            "g": [
+              17.36307565022191,
+              16.879256265462715,
+              17.60390509429906,
+              17.54481611977421
+            ],
+            "between_chain_se": 0.00022272427794781496,
+            "blocks": [
+              {
+                "block_length": 89,
+                "blocks_per_chain": 11235,
+                "se": 0.00027131319946988155
+              },
+              {
+                "block_length": 178,
+                "blocks_per_chain": 5617,
+                "se": 0.0002785242587021822
+              },
+              {
+                "block_length": 356,
+                "blocks_per_chain": 2808,
+                "se": 0.0002824384343418908
+              },
+              {
+                "block_length": 712,
+                "blocks_per_chain": 1404,
+                "se": 0.00028671156064326487
+              },
+              {
+                "block_length": 1424,
+                "blocks_per_chain": 702,
+                "se": 0.0002908484870310811
+              },
+              {
+                "block_length": 2848,
+                "blocks_per_chain": 351,
+                "se": 0.00029120159895780105
+              },
+              {
+                "block_length": 5696,
+                "blocks_per_chain": 175,
+                "se": 0.0002866483475343518
+              },
+              {
+                "block_length": 11392,
+                "blocks_per_chain": 87,
+                "se": 0.0002877956219452097
+              },
+              {
+                "block_length": 22784,
+                "blocks_per_chain": 43,
+                "se": 0.00029869759621696583
+              },
+              {
+                "block_length": 45568,
+                "blocks_per_chain": 21,
+                "se": 0.00029417637061033907
+              }
+            ]
+          },
+          "length_1": {
+            "mean": 0.19021463183593748,
+            "se": 0.00018607150455502938,
+            "stable": true,
+            "diagnostics_ok": true,
+            "chain_means": [
+              0.19009262890625,
+              0.19024471484375,
+              0.19028739453125,
+              0.1902337890625
+            ],
+            "g": [
+              17.964355942388664,
+              17.538776461980966,
+              17.23607721959854,
+              17.399504154220093
+            ],
+            "between_chain_se": 4.227993157721023e-05,
+            "blocks": [
+              {
+                "block_length": 90,
+                "blocks_per_chain": 22222,
+                "se": 0.00019224750357504567
+              },
+              {
+                "block_length": 180,
+                "blocks_per_chain": 11111,
+                "se": 0.00019760763336041488
+              },
+              {
+                "block_length": 360,
+                "blocks_per_chain": 5555,
+                "se": 0.0002004740700225814
+              },
+              {
+                "block_length": 720,
+                "blocks_per_chain": 2777,
+                "se": 0.00020111421018025456
+              },
+              {
+                "block_length": 1440,
+                "blocks_per_chain": 1388,
+                "se": 0.00020254180238085095
+              },
+              {
+                "block_length": 2880,
+                "blocks_per_chain": 694,
+                "se": 0.0002041119203634847
+              },
+              {
+                "block_length": 5760,
+                "blocks_per_chain": 347,
+                "se": 0.00020316612837527806
+              },
+              {
+                "block_length": 11520,
+                "blocks_per_chain": 173,
+                "se": 0.0002046943289678438
+              },
+              {
+                "block_length": 23040,
+                "blocks_per_chain": 86,
+                "se": 0.00021315192243825232
+              },
+              {
+                "block_length": 46080,
+                "blocks_per_chain": 43,
+                "se": 0.0001995026325259173
+              },
+              {
+                "block_length": 92160,
+                "blocks_per_chain": 21,
+                "se": 0.00018607150455502938
+              }
+            ]
+          },
+          "rand": {
+            "mean": 0.19019001171875,
+            "se": 0.0002834016148006789,
+            "stable": true,
+            "diagnostics_ok": true,
+            "chain_means": [
+              0.19009262890625,
+              0.19028739453125
+            ],
+            "g": [
+              17.964355942388664,
+              17.23607721959854
+            ],
+            "between_chain_se": 9.738281249999092e-05,
+            "blocks": [
+              {
+                "block_length": 90,
+                "blocks_per_chain": 22222,
+                "se": 0.0002715689973599863
+              },
+              {
+                "block_length": 180,
+                "blocks_per_chain": 11111,
+                "se": 0.00028023353082652777
+              },
+              {
+                "block_length": 360,
+                "blocks_per_chain": 5555,
+                "se": 0.0002844409487441086
+              },
+              {
+                "block_length": 720,
+                "blocks_per_chain": 2777,
+                "se": 0.0002864574780362636
+              },
+              {
+                "block_length": 1440,
+                "blocks_per_chain": 1388,
+                "se": 0.00028976764089453066
+              },
+              {
+                "block_length": 2880,
+                "blocks_per_chain": 694,
+                "se": 0.00029377639547586884
+              },
+              {
+                "block_length": 5760,
+                "blocks_per_chain": 347,
+                "se": 0.0002909426677465507
+              },
+              {
+                "block_length": 11520,
+                "blocks_per_chain": 173,
+                "se": 0.00030069893292796184
+              },
+              {
+                "block_length": 23040,
+                "blocks_per_chain": 86,
+                "se": 0.0003148563995955179
+              },
+              {
+                "block_length": 46080,
+                "blocks_per_chain": 43,
+                "se": 0.00029327991237598745
+              },
+              {
+                "block_length": 92160,
+                "blocks_per_chain": 21,
+                "se": 0.0002834016148006789
+              }
+            ]
+          },
+          "up": {
+            "mean": 0.190239251953125,
+            "se": 0.00024055943131519694,
+            "stable": true,
+            "diagnostics_ok": true,
+            "chain_means": [
+              0.19024471484375,
+              0.1902337890625
+            ],
+            "g": [
+              17.538776461980966,
+              17.399504154220093
+            ],
+            "between_chain_se": 5.462890625002048e-06,
+            "blocks": [
+              {
+                "block_length": 88,
+                "blocks_per_chain": 22727,
+                "se": 0.0002720475549213897
+              },
+              {
+                "block_length": 176,
+                "blocks_per_chain": 11363,
+                "se": 0.0002777823612430783
+              },
+              {
+                "block_length": 352,
+                "blocks_per_chain": 5681,
+                "se": 0.0002799660304445721
+              },
+              {
+                "block_length": 704,
+                "blocks_per_chain": 2840,
+                "se": 0.00028326013606195307
+              },
+              {
+                "block_length": 1408,
+                "blocks_per_chain": 1420,
+                "se": 0.0002826049601772112
+              },
+              {
+                "block_length": 2816,
+                "blocks_per_chain": 710,
+                "se": 0.00027950127999016623
+              },
+              {
+                "block_length": 5632,
+                "blocks_per_chain": 355,
+                "se": 0.0002725945360066347
+              },
+              {
+                "block_length": 11264,
+                "blocks_per_chain": 177,
+                "se": 0.0002703154961241874
+              },
+              {
+                "block_length": 22528,
+                "blocks_per_chain": 88,
+                "se": 0.0002724309420140042
+              },
+              {
+                "block_length": 45056,
+                "blocks_per_chain": 44,
+                "se": 0.00027471599929039867
+              },
+              {
+                "block_length": 90112,
+                "blocks_per_chain": 22,
+                "se": 0.00024055943131519694
+              }
+            ]
+          }
+        },
+        "length_check": {
+          "z": 1.2817635132162075,
+          "status": "consistent_at_measured_precision"
+        },
+        "init_check": {
+          "z": 0.13246134623805894,
+          "status": "consistent_at_measured_precision"
+        },
+        "accepted": true
+      },
+      "e": {
+        "groups": {
+          "length_0": {
+            "mean": -0.8606906562500001,
+            "se": 0.0001619262512803378,
+            "stable": true,
+            "diagnostics_ok": true,
+            "chain_means": [
+              -0.861035078125,
+              -0.860311859375,
+              -0.86079296875,
+              -0.86062271875
+            ],
+            "g": [
+              7.265409351988771,
+              7.254718094199314,
+              7.624039607786182,
+              7.367900832005459
+            ],
+            "between_chain_se": 0.00015198597853387913,
+            "blocks": [
+              {
+                "block_length": 39,
+                "blocks_per_chain": 25641,
+                "se": 0.00015476733792164733
+              },
+              {
+                "block_length": 78,
+                "blocks_per_chain": 12820,
+                "se": 0.00016084591878267026
+              },
+              {
+                "block_length": 156,
+                "blocks_per_chain": 6410,
+                "se": 0.00016387026471596314
+              },
+              {
+                "block_length": 312,
+                "blocks_per_chain": 3205,
+                "se": 0.00016556967968336657
+              },
+              {
+                "block_length": 624,
+                "blocks_per_chain": 1602,
+                "se": 0.00016821554206981627
+              },
+              {
+                "block_length": 1248,
+                "blocks_per_chain": 801,
+                "se": 0.00016753012730209567
+              },
+              {
+                "block_length": 2496,
+                "blocks_per_chain": 400,
+                "se": 0.0001681347593787764
+              },
+              {
+                "block_length": 4992,
+                "blocks_per_chain": 200,
+                "se": 0.00016666371555560072
+              },
+              {
+                "block_length": 9984,
+                "blocks_per_chain": 100,
+                "se": 0.00016791265154682942
+              },
+              {
+                "block_length": 19968,
+                "blocks_per_chain": 50,
+                "se": 0.00016225428307911678
+              },
+              {
+                "block_length": 39936,
+                "blocks_per_chain": 25,
+                "se": 0.0001619262512803378
+              }
+            ]
+          },
+          "length_1": {
+            "mean": -0.8609944824218749,
+            "se": 0.00012009285565613511,
+            "stable": true,
+            "diagnostics_ok": true,
+            "chain_means": [
+              -0.8607295234375,
+              -0.8609353046875,
+              -0.86100353125,
+              -0.8613095703125
+            ],
+            "g": [
+              7.809769715865395,
+              7.494397831040393,
+              7.445634750965679,
+              7.339108536151484
+            ],
+            "between_chain_se": 0.00012009285565613511,
+            "blocks": [
+              {
+                "block_length": 40,
+                "blocks_per_chain": 50000,
+                "se": 0.0001101493249135223
+              },
+              {
+                "block_length": 80,
+                "blocks_per_chain": 25000,
+                "se": 0.00011420202047094321
+              },
+              {
+                "block_length": 160,
+                "blocks_per_chain": 12500,
+                "se": 0.00011674333284000934
+              },
+              {
+                "block_length": 320,
+                "blocks_per_chain": 6250,
+                "se": 0.00011834113409650298
+              },
+              {
+                "block_length": 640,
+                "blocks_per_chain": 3125,
+                "se": 0.00011848752666584388
+              },
+              {
+                "block_length": 1280,
+                "blocks_per_chain": 1562,
+                "se": 0.00011925382710852322
+              },
+              {
+                "block_length": 2560,
+                "blocks_per_chain": 781,
+                "se": 0.00012014643302102238
+              },
+              {
+                "block_length": 5120,
+                "blocks_per_chain": 390,
+                "se": 0.00011897121033345384
+              },
+              {
+                "block_length": 10240,
+                "blocks_per_chain": 195,
+                "se": 0.00011806308781954371
+              },
+              {
+                "block_length": 20480,
+                "blocks_per_chain": 97,
+                "se": 0.0001218757230639121
+              },
+              {
+                "block_length": 40960,
+                "blocks_per_chain": 48,
+                "se": 0.0001167175941740219
+              },
+              {
+                "block_length": 81920,
+                "blocks_per_chain": 24,
+                "se": 0.00010762859889338789
+              }
+            ]
+          },
+          "rand": {
+            "mean": -0.8608665273437499,
+            "se": 0.00015365230436538597,
+            "stable": true,
+            "diagnostics_ok": true,
+            "chain_means": [
+              -0.8607295234375,
+              -0.86100353125
+            ],
+            "g": [
+              7.809769715865395,
+              7.445634750965679
+            ],
+            "between_chain_se": 0.00013700390624998837,
+            "blocks": [
+              {
+                "block_length": 40,
+                "blocks_per_chain": 50000,
+                "se": 0.00015577156743165388
+              },
+              {
+                "block_length": 80,
+                "blocks_per_chain": 25000,
+                "se": 0.00016159563511608662
+              },
+              {
+                "block_length": 160,
+                "blocks_per_chain": 12500,
+                "se": 0.00016604476738083676
+              },
+              {
+                "block_length": 320,
+                "blocks_per_chain": 6250,
+                "se": 0.00016929326992925228
+              },
+              {
+                "block_length": 640,
+                "blocks_per_chain": 3125,
+                "se": 0.0001700849714071555
+              },
+              {
+                "block_length": 1280,
+                "blocks_per_chain": 1562,
+                "se": 0.00017158734683309532
+              },
+              {
+                "block_length": 2560,
+                "blocks_per_chain": 781,
+                "se": 0.00017251488801090328
+              },
+              {
+                "block_length": 5120,
+                "blocks_per_chain": 390,
+                "se": 0.00017047955512620617
+              },
+              {
+                "block_length": 10240,
+                "blocks_per_chain": 195,
+                "se": 0.00017044928717515834
+              },
+              {
+                "block_length": 20480,
+                "blocks_per_chain": 97,
+                "se": 0.00017374210428185833
+              },
+              {
+                "block_length": 40960,
+                "blocks_per_chain": 48,
+                "se": 0.00016412076073361154
+              },
+              {
+                "block_length": 81920,
+                "blocks_per_chain": 24,
+                "se": 0.00015365230436538597
+              }
+            ]
+          },
+          "up": {
+            "mean": -0.8611224375,
+            "se": 0.00018713281249999045,
+            "stable": true,
+            "diagnostics_ok": true,
+            "chain_means": [
+              -0.8609353046875,
+              -0.8613095703125
+            ],
+            "g": [
+              7.494397831040393,
+              7.339108536151484
+            ],
+            "between_chain_se": 0.00018713281249999045,
+            "blocks": [
+              {
+                "block_length": 38,
+                "blocks_per_chain": 52631,
+                "se": 0.0001548176488987279
+              },
+              {
+                "block_length": 76,
+                "blocks_per_chain": 26315,
+                "se": 0.0001605224532820707
+              },
+              {
+                "block_length": 152,
+                "blocks_per_chain": 13157,
+                "se": 0.00016344823756031147
+              },
+              {
+                "block_length": 304,
+                "blocks_per_chain": 6578,
+                "se": 0.00016485176705543472
+              },
+              {
+                "block_length": 608,
+                "blocks_per_chain": 3289,
+                "se": 0.0001657435204905149
+              },
+              {
+                "block_length": 1216,
+                "blocks_per_chain": 1644,
+                "se": 0.00016524840181514556
+              },
+              {
+                "block_length": 2432,
+                "blocks_per_chain": 822,
+                "se": 0.0001680228884594386
+              },
+              {
+                "block_length": 4864,
+                "blocks_per_chain": 411,
+                "se": 0.0001664966179362314
+              },
+              {
+                "block_length": 9728,
+                "blocks_per_chain": 205,
+                "se": 0.0001604533962181733
+              },
+              {
+                "block_length": 19456,
+                "blocks_per_chain": 102,
+                "se": 0.00016370600680627056
+              },
+              {
+                "block_length": 38912,
+                "blocks_per_chain": 51,
+                "se": 0.00017075259458524953
+              },
+              {
+                "block_length": 77824,
+                "blocks_per_chain": 25,
+                "se": 0.0001634971864635193
+              }
+            ]
+          }
+        },
+        "length_check": {
+          "z": 1.50707714214211,
+          "status": "consistent_at_measured_precision"
+        },
+        "init_check": {
+          "z": 1.0569051616820606,
+          "status": "consistent_at_measured_precision"
+        },
+        "accepted": true
+      }
+    },
+    "8": {
+      "abs_m": {
+        "groups": {
+          "length_0": {
+            "mean": 0.12401331054687499,
+            "se": 0.00013058074060693015,
+            "stable": true,
+            "diagnostics_ok": true,
+            "chain_means": [
+              0.124189078125,
+              0.124173640625,
+              0.123631328125,
+              0.1240591953125
+            ],
+            "g": [
+              6.595963678945575,
+              6.563617586423794,
+              6.5316749055764864,
+              6.461415022120005
+            ],
+            "between_chain_se": 0.00013058074060693015,
+            "blocks": [
+              {
+                "block_length": 33,
+                "blocks_per_chain": 30303,
+                "se": 0.00011126738283859782
+              },
+              {
+                "block_length": 66,
+                "blocks_per_chain": 15151,
+                "se": 0.00011480618008839777
+              },
+              {
+                "block_length": 132,
+                "blocks_per_chain": 7575,
+                "se": 0.00011585144366824808
+              },
+              {
+                "block_length": 264,
+                "blocks_per_chain": 3787,
+                "se": 0.00011660819737089241
+              },
+              {
+                "block_length": 528,
+                "blocks_per_chain": 1893,
+                "se": 0.00011740959832314836
+              },
+              {
+                "block_length": 1056,
+                "blocks_per_chain": 946,
+                "se": 0.0001174690967889635
+              },
+              {
+                "block_length": 2112,
+                "blocks_per_chain": 473,
+                "se": 0.00011715465993830008
+              },
+              {
+                "block_length": 4224,
+                "blocks_per_chain": 236,
+                "se": 0.0001195442956352372
+              },
+              {
+                "block_length": 8448,
+                "blocks_per_chain": 118,
+                "se": 0.00011625432697222969
+              },
+              {
+                "block_length": 16896,
+                "blocks_per_chain": 59,
+                "se": 0.00011662852244806617
+              },
+              {
+                "block_length": 33792,
+                "blocks_per_chain": 29,
+                "se": 0.00012711312999925793
+              }
+            ]
+          },
+          "length_1": {
+            "mean": 0.12400466015625,
+            "se": 8.095963416589652e-05,
+            "stable": true,
+            "diagnostics_ok": true,
+            "chain_means": [
+              0.1240459921875,
+              0.12405076171875,
+              0.12390021484375,
+              0.124021671875
+            ],
+            "g": [
+              6.44464869302628,
+              6.486730619094093,
+              6.482611386645115,
+              6.504463688830625
+            ],
+            "between_chain_se": 3.539292861368974e-05,
+            "blocks": [
+              {
+                "block_length": 33,
+                "blocks_per_chain": 60606,
+                "se": 7.89275438185131e-05
+              },
+              {
+                "block_length": 66,
+                "blocks_per_chain": 30303,
+                "se": 8.098364454411095e-05
+              },
+              {
+                "block_length": 132,
+                "blocks_per_chain": 15151,
+                "se": 8.236906145148254e-05
+              },
+              {
+                "block_length": 264,
+                "blocks_per_chain": 7575,
+                "se": 8.328826749855776e-05
+              },
+              {
+                "block_length": 528,
+                "blocks_per_chain": 3787,
+                "se": 8.372434209812213e-05
+              },
+              {
+                "block_length": 1056,
+                "blocks_per_chain": 1893,
+                "se": 8.398449511426995e-05
+              },
+              {
+                "block_length": 2112,
+                "blocks_per_chain": 946,
+                "se": 8.365429650321606e-05
+              },
+              {
+                "block_length": 4224,
+                "blocks_per_chain": 473,
+                "se": 8.35125909520732e-05
+              },
+              {
+                "block_length": 8448,
+                "blocks_per_chain": 236,
+                "se": 8.417668545046522e-05
+              },
+              {
+                "block_length": 16896,
+                "blocks_per_chain": 118,
+                "se": 8.603952945630293e-05
+              },
+              {
+                "block_length": 33792,
+                "blocks_per_chain": 59,
+                "se": 7.993005144720227e-05
+              },
+              {
+                "block_length": 67584,
+                "blocks_per_chain": 29,
+                "se": 8.095963416589652e-05
+              }
+            ]
+          },
+          "rand": {
+            "mean": 0.12397310351562499,
+            "se": 9.672520804338319e-05,
+            "stable": true,
+            "diagnostics_ok": true,
+            "chain_means": [
+              0.1240459921875,
+              0.12390021484375
+            ],
+            "g": [
+              6.44464869302628,
+              6.482611386645115
+            ],
+            "between_chain_se": 7.288867187500019e-05,
+            "blocks": [
+              {
+                "block_length": 33,
+                "blocks_per_chain": 60606,
+                "se": 0.00011156057192443558
+              },
+              {
+                "block_length": 66,
+                "blocks_per_chain": 30303,
+                "se": 0.0001143984264943436
+              },
+              {
+                "block_length": 132,
+                "blocks_per_chain": 15151,
+                "se": 0.00011644872134675439
+              },
+              {
+                "block_length": 264,
+                "blocks_per_chain": 7575,
+                "se": 0.00011754773565500796
+              },
+              {
+                "block_length": 528,
+                "blocks_per_chain": 3787,
+                "se": 0.00011830932682342151
+              },
+              {
+                "block_length": 1056,
+                "blocks_per_chain": 1893,
+                "se": 0.00011921395597850695
+              },
+              {
+                "block_length": 2112,
+                "blocks_per_chain": 946,
+                "se": 0.0001173704917448937
+              },
+              {
+                "block_length": 4224,
+                "blocks_per_chain": 473,
+                "se": 0.000116707625655685
+              },
+              {
+                "block_length": 8448,
+                "blocks_per_chain": 236,
+                "se": 0.00011564130997358943
+              },
+              {
+                "block_length": 16896,
+                "blocks_per_chain": 118,
+                "se": 0.00011353728117300607
+              },
+              {
+                "block_length": 33792,
+                "blocks_per_chain": 59,
+                "se": 9.957741388061061e-05
+              },
+              {
+                "block_length": 67584,
+                "blocks_per_chain": 29,
+                "se": 9.672520804338319e-05
+              }
+            ]
+          },
+          "up": {
+            "mean": 0.124036216796875,
+            "se": 0.0001306248890805881,
+            "stable": true,
+            "diagnostics_ok": true,
+            "chain_means": [
+              0.12405076171875,
+              0.124021671875
+            ],
+            "g": [
+              6.486730619094093,
+              6.504463688830625
+            ],
+            "between_chain_se": 1.4544921874998229e-05,
+            "blocks": [
+              {
+                "block_length": 33,
+                "blocks_per_chain": 60606,
+                "se": 0.00011168058826571166
+              },
+              {
+                "block_length": 66,
+                "blocks_per_chain": 30303,
+                "se": 0.00011465856367138261
+              },
+              {
+                "block_length": 132,
+                "blocks_per_chain": 15151,
+                "se": 0.00011652778076519344
+              },
+              {
+                "block_length": 264,
+                "blocks_per_chain": 7575,
+                "se": 0.00011802985797859592
+              },
+              {
+                "block_length": 528,
+                "blocks_per_chain": 3787,
+                "se": 0.00011850539845201082
+              },
+              {
+                "block_length": 1056,
+                "blocks_per_chain": 1893,
+                "se": 0.00011834180620001751
+              },
+              {
+                "block_length": 2112,
+                "blocks_per_chain": 946,
+                "se": 0.00011925867757624627
+              },
+              {
+                "block_length": 4224,
+                "blocks_per_chain": 473,
+                "se": 0.00011953784533437343
+              },
+              {
+                "block_length": 8448,
+                "blocks_per_chain": 236,
+                "se": 0.00012245643806404463
+              },
+              {
+                "block_length": 16896,
+                "blocks_per_chain": 118,
+                "se": 0.00012951665758784313
+              },
+              {
+                "block_length": 33792,
+                "blocks_per_chain": 59,
+                "se": 0.00012542277623434048
+              },
+              {
+                "block_length": 67584,
+                "blocks_per_chain": 29,
+                "se": 0.0001306248890805881
+              }
+            ]
+          }
+        },
+        "length_check": {
+          "z": 0.05630233799354515,
+          "status": "consistent_at_measured_precision"
+        },
+        "init_check": {
+          "z": 0.38829842931866226,
+          "status": "consistent_at_measured_precision"
+        },
+        "accepted": true
+      },
+      "e": {
+        "groups": {
+          "length_0": {
+            "mean": -0.6600333359375,
+            "se": 0.0001188821240204884,
+            "stable": true,
+            "diagnostics_ok": true,
+            "chain_means": [
+              -0.66033665625,
+              -0.659848546875,
+              -0.659839125,
+              -0.660109015625
+            ],
+            "g": [
+              3.506301842193273,
+              3.543262410639346,
+              3.5452542243968432,
+              3.5455388803113648
+            ],
+            "between_chain_se": 0.0001188821240204884,
+            "blocks": [
+              {
+                "block_length": 18,
+                "blocks_per_chain": 55555,
+                "se": 9.698953769081195e-05
+              },
+              {
+                "block_length": 36,
+                "blocks_per_chain": 27777,
+                "se": 9.961387990630103e-05
+              },
+              {
+                "block_length": 72,
+                "blocks_per_chain": 13888,
+                "se": 0.00010080878788029754
+              },
+              {
+                "block_length": 144,
+                "blocks_per_chain": 6944,
+                "se": 0.00010185777961116028
+              },
+              {
+                "block_length": 288,
+                "blocks_per_chain": 3472,
+                "se": 0.00010244147822422593
+              },
+              {
+                "block_length": 576,
+                "blocks_per_chain": 1736,
+                "se": 0.00010257458914901474
+              },
+              {
+                "block_length": 1152,
+                "blocks_per_chain": 868,
+                "se": 0.000103612454289555
+              },
+              {
+                "block_length": 2304,
+                "blocks_per_chain": 434,
+                "se": 0.00010413215391565757
+              },
+              {
+                "block_length": 4608,
+                "blocks_per_chain": 217,
+                "se": 0.0001029499274889604
+              },
+              {
+                "block_length": 9216,
+                "blocks_per_chain": 108,
+                "se": 0.00010396832082684788
+              },
+              {
+                "block_length": 18432,
+                "blocks_per_chain": 54,
+                "se": 0.00010300929008058305
+              },
+              {
+                "block_length": 36864,
+                "blocks_per_chain": 27,
+                "se": 0.00010230585153958958
+              }
+            ]
+          },
+          "length_1": {
+            "mean": -0.660165833984375,
+            "se": 7.451947071297985e-05,
+            "stable": true,
+            "diagnostics_ok": true,
+            "chain_means": [
+              -0.6600625078125,
+              -0.660176640625,
+              -0.6602431328125,
+              -0.6601810546875
+            ],
+            "g": [
+              3.6261602880764086,
+              3.632902199425204,
+              3.606017903583308,
+              3.5783584703159343
+            ],
+            "between_chain_se": 3.7638477551864245e-05,
+            "blocks": [
+              {
+                "block_length": 19,
+                "blocks_per_chain": 105263,
+                "se": 6.919974590572847e-05
+              },
+              {
+                "block_length": 38,
+                "blocks_per_chain": 52631,
+                "se": 7.114276532783423e-05
+              },
+              {
+                "block_length": 76,
+                "blocks_per_chain": 26315,
+                "se": 7.228806635631507e-05
+              },
+              {
+                "block_length": 152,
+                "blocks_per_chain": 13157,
+                "se": 7.287499211084971e-05
+              },
+              {
+                "block_length": 304,
+                "blocks_per_chain": 6578,
+                "se": 7.287977136719484e-05
+              },
+              {
+                "block_length": 608,
+                "blocks_per_chain": 3289,
+                "se": 7.2611429172602e-05
+              },
+              {
+                "block_length": 1216,
+                "blocks_per_chain": 1644,
+                "se": 7.244092832711176e-05
+              },
+              {
+                "block_length": 2432,
+                "blocks_per_chain": 822,
+                "se": 7.276405815603057e-05
+              },
+              {
+                "block_length": 4864,
+                "blocks_per_chain": 411,
+                "se": 7.263711642127117e-05
+              },
+              {
+                "block_length": 9728,
+                "blocks_per_chain": 205,
+                "se": 7.297442775638948e-05
+              },
+              {
+                "block_length": 19456,
+                "blocks_per_chain": 102,
+                "se": 7.275751700638979e-05
+              },
+              {
+                "block_length": 38912,
+                "blocks_per_chain": 51,
+                "se": 7.389846492693002e-05
+              },
+              {
+                "block_length": 77824,
+                "blocks_per_chain": 25,
+                "se": 7.451947071297985e-05
+              }
+            ]
+          },
+          "rand": {
+            "mean": -0.6601528203125,
+            "se": 0.00011752908891488693,
+            "stable": true,
+            "diagnostics_ok": true,
+            "chain_means": [
+              -0.6600625078125,
+              -0.6602431328125
+            ],
+            "g": [
+              3.6261602880764086,
+              3.606017903583308
+            ],
+            "between_chain_se": 9.031250000002265e-05,
+            "blocks": [
+              {
+                "block_length": 19,
+                "blocks_per_chain": 105263,
+                "se": 9.795734276116359e-05
+              },
+              {
+                "block_length": 38,
+                "blocks_per_chain": 52631,
+                "se": 0.00010065966104080307
+              },
+              {
+                "block_length": 76,
+                "blocks_per_chain": 26315,
+                "se": 0.00010242707024661899
+              },
+              {
+                "block_length": 152,
+                "blocks_per_chain": 13157,
+                "se": 0.00010286639311665314
+              },
+              {
+                "block_length": 304,
+                "blocks_per_chain": 6578,
+                "se": 0.00010340574826985565
+              },
+              {
+                "block_length": 608,
+                "blocks_per_chain": 3289,
+                "se": 0.00010274572536851937
+              },
+              {
+                "block_length": 1216,
+                "blocks_per_chain": 1644,
+                "se": 0.00010219424094313332
+              },
+              {
+                "block_length": 2432,
+                "blocks_per_chain": 822,
+                "se": 0.00010294313833156964
+              },
+              {
+                "block_length": 4864,
+                "blocks_per_chain": 411,
+                "se": 0.0001031536866243799
+              },
+              {
+                "block_length": 9728,
+                "blocks_per_chain": 205,
+                "se": 0.00010248906334735812
+              },
+              {
+                "block_length": 19456,
+                "blocks_per_chain": 102,
+                "se": 0.00010266720181776555
+              },
+              {
+                "block_length": 38912,
+                "blocks_per_chain": 51,
+                "se": 0.00010447984981362548
+              },
+              {
+                "block_length": 77824,
+                "blocks_per_chain": 25,
+                "se": 0.00011752908891488693
+              }
+            ]
+          },
+          "up": {
+            "mean": -0.66017884765625,
+            "se": 9.274229175304883e-05,
+            "stable": true,
+            "diagnostics_ok": true,
+            "chain_means": [
+              -0.660176640625,
+              -0.6601810546875
+            ],
+            "g": [
+              3.632902199425204,
+              3.5783584703159343
+            ],
+            "between_chain_se": 2.207031249978897e-06,
+            "blocks": [
+              {
+                "block_length": 19,
+                "blocks_per_chain": 105263,
+                "se": 9.77692293726011e-05
+              },
+              {
+                "block_length": 38,
+                "blocks_per_chain": 52631,
+                "se": 0.0001005629042035824
+              },
+              {
+                "block_length": 76,
+                "blocks_per_chain": 26315,
+                "se": 0.00010203502049113179
+              },
+              {
+                "block_length": 152,
+                "blocks_per_chain": 13157,
+                "se": 0.00010325673142316605
+              },
+              {
+                "block_length": 304,
+                "blocks_per_chain": 6578,
+                "se": 0.00010273206001207122
+              },
+              {
+                "block_length": 608,
+                "blocks_per_chain": 3289,
+                "se": 0.00010263792678098677
+              },
+              {
+                "block_length": 1216,
+                "blocks_per_chain": 1644,
+                "se": 0.00010271397351972798
+              },
+              {
+                "block_length": 2432,
+                "blocks_per_chain": 822,
+                "se": 0.00010289481810617893
+              },
+              {
+                "block_length": 4864,
+                "blocks_per_chain": 411,
+                "se": 0.00010235371817195706
+              },
+              {
+                "block_length": 9728,
+                "blocks_per_chain": 205,
+                "se": 0.00010402851627771916
+              },
+              {
+                "block_length": 19456,
+                "blocks_per_chain": 102,
+                "se": 0.00010335148922051834
+              },
+              {
+                "block_length": 38912,
+                "blocks_per_chain": 51,
+                "se": 0.0001050075988445698
+              },
+              {
+                "block_length": 77824,
+                "blocks_per_chain": 25,
+                "se": 9.274229175304883e-05
+              }
+            ]
+          }
+        },
+        "length_check": {
+          "z": 0.9443424500441839,
+          "status": "consistent_at_measured_precision"
+        },
+        "init_check": {
+          "z": 0.17384733535259667,
+          "status": "consistent_at_measured_precision"
+        },
+        "accepted": true
+      }
+    }
+  },
+  "validated": true
+}

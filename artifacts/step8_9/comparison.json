@@ -1,0 +1,22 @@
+{
+  "expected_repeats": 5,
+  "expected_budgets": 2,
+  "design_complete": true,
+  "all_costs_matched": true,
+  "all_uncertainties_stable": false,
+  "reference_sha256": "d09d1d572c1489d73e67cb6fae3399efb6384ec37ba8837a220a4fb7e743ef4f",
+  "reference_noise_floor": 2.2570174935088084e-07,
+  "reference_independence": "declared; supplied seeds checked against every run",
+  "uncertainty": "mean +/- between-repeat standard error conditional on the shared reference; not a 95% confidence interval",
+  "cross_budget_note": "same repeat may reuse seeds across budgets; budgets are correlated",
+  "retained_mismatches": true,
+  "source_snapshot_sha256": [
+    "686fc36d4dc98e5ae7712b50ff3a8be5804122ad665bb883914db3913f2701cb",
+    "675a4dbf726655cd58e4f9e2e2a5522acdb9486c403451813a23eff7981f2ed2",
+    "0013eb742a3df03cc562eec31b0f11671e167f0d9e5cd4685f30c95a7b0e7cb1",
+    "1e88f17995594bc50836123d790d8cd61bd4c44c73ec8f15ed8dd6733c58aa8b",
+    "df6f53529fdb8ff5d822da3caeed5af691cc85613d9566c4d8b29574c34dad4e",
+    "ee42eb475c2029f0cf2e3d2b7927cc75d2c9d6daa1b2e79afe07acc9a01a7cea",
+    "587f26de00fe35a8918c543eb49ffdae1e7e7a3f28f6d62e624626d6d2214507"
+  ]
+}

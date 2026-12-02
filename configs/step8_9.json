@@ -1,0 +1,36 @@
+{
+  "study_id": "step8_9_L16_v1",
+  "purpose": "Steps 8-9 production and strategy comparison",
+  "node": "b11-09",
+  "base": {
+    "L": 16, "init": "rand", "q": 0.5,
+    "burnin_sweeps": 2000, "pilot_sweeps": 5000,
+    "temperatures": [
+      {"temperature_id": 0, "T": 1.5},
+      {"temperature_id": 1, "T": 1.9},
+      {"temperature_id": 2, "T": 2.1},
+      {"temperature_id": 3, "T": 2.2},
+      {"temperature_id": 4, "T": 2.27},
+      {"temperature_id": 5, "T": 2.35},
+      {"temperature_id": 6, "T": 2.5},
+      {"temperature_id": 7, "T": 2.9},
+      {"temperature_id": 8, "T": 3.5}
+    ]
+  },
+  "ranks": 2, "threads": 2, "seed_base": 2026,
+  "budgets": [120, 240], "reps": [101, 102, 103, 104, 105],
+  "budget_reserve_map": {"120": 40, "240": 70},
+  "cost_relative_tolerance": 0.15,
+  "calibration_sweeps": 20000,
+  "n_min": 2000, "n_max": 5000000,
+  "diagnostics_config": "configs/diagnostics.json",
+  "blocking_relative_tolerance": 0.2,
+  "reference": {
+    "burnin_sweeps": 20000,
+    "lengths": [1000000, 2000000],
+    "reps": [1, 2],
+    "initializations": ["rand", "up"],
+    "z_limit": 4.0,
+    "blocking_relative_tolerance": 0.2
+  }
+}
