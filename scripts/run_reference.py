@@ -24,6 +24,14 @@ def reference_plan(cfg, root):
             or len(settings['reps'])<2 or len(set(settings['reps']))!=len(settings['reps'])
             or set(settings['initializations'])!={'rand','up'}):
         raise ValueError('reference needs two increasing lengths and independent hot/cold repeats')
+    grid = {str(t['temperature_id']) for t in cfg['base']['temperatures']}
+    overrides = settings.get('temperature_lengths', {})
+    if set(overrides) - grid:
+        raise ValueError('reference length overrides contain unknown temperature IDs')
+    for lengths in [settings['lengths']] + list(overrides.values()):
+        if (len(lengths)!=2 or any(type(n) is not int or n<2 for n in lengths)
+                or lengths[0]>=lengths[1]):
+            raise ValueError('reference lengths must be two increasing positive integers')
     for level,n in enumerate(settings['lengths']):
         for rep in settings['reps']:
             for init_index,init in enumerate(settings['initializations']):
@@ -31,7 +39,11 @@ def reference_plan(cfg, root):
                 plan=dict(cfg['base'],init=init,burnin_sweeps=settings['burnin_sweeps'],
                           pilot_sweeps=n,master_seed=derive_seed(cfg['seed_base'],5,rep,2*level+init_index),
                           output_dir=str(Path(root)/'chains'/name))
-                jobs.append(dict(name=name,level=level,rep=rep,init=init,n=n,config=plan))
+                counts = {str(t['temperature_id']):overrides.get(str(t['temperature_id']), settings['lengths'])[level]
+                          for t in cfg['base']['temperatures']}
+                plan['temperatures'] = [dict(t, sweeps=counts[str(t['temperature_id'])])
+                                        for t in cfg['base']['temperatures']]
+                jobs.append(dict(name=name,level=level,rep=rep,init=init,n=n,n_by_id=counts,config=plan))
     if len({j['config']['master_seed'] for j in jobs})!=len(jobs):
         raise ValueError('reference seed collision')
     return jobs
@@ -126,7 +138,7 @@ def report(directory):
             if hashlib.sha256(path.read_bytes()).hexdigest()!=job['sha256']:
                 raise ValueError('reference configuration changed after sampling')
             series=load_observables(root/'chains'/job['name']/f'T_id_{tid}.csv',T)
-            if len(series['abs_m'])!=job['n']:
+            if len(series['abs_m'])!=job.get('n_by_id', {}).get(str(tid), job['n']):
                 raise ValueError('reference chain sample count mismatch')
             data[job['name']]=series
         checks={}
@@ -146,7 +158,9 @@ def report(directory):
             checks[observable]=dict(groups=groups,length_check=length_check,init_check=init_check,accepted=accepted)
             ref['validated']=ref['validated'] and accepted
         final=checks['abs_m']['groups']['length_1']
-        ref['temperatures'].append(dict(temperature_id=tid,T=T,abs_m=final['mean'],se=final['se']))
+        lengths = settings.get('temperature_lengths', {}).get(str(tid), settings['lengths'])
+        ref['temperatures'].append(dict(temperature_id=tid,T=T,abs_m=final['mean'],se=final['se'],
+                                        lengths=lengths,chains_per_length=2*len(settings['reps'])))
         ref['checks'][str(tid)]=checks
         save(out/'reference_candidate.json',ref)
         print(f'Reference T={T}: accepted={all(c["accepted"] for c in checks.values())}',flush=True)

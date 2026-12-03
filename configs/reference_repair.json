@@ -1,0 +1,11 @@
+{
+  "temperature_ids": [8],
+  "reference": {
+    "burnin_sweeps": 20000,
+    "lengths": [4000000, 8000000],
+    "reps": [21, 22],
+    "initializations": ["rand", "up"],
+    "z_limit": 4.0,
+    "blocking_relative_tolerance": 0.2
+  }
+}

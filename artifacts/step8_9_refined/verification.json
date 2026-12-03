@@ -1,0 +1,91 @@
+{
+  "checks_passed": 5389,
+  "raw_chains_recomputed": false,
+  "production_rows": 270,
+  "unstable_chains_retained": 25,
+  "composite_reference_validated": true,
+  "original_production_unchanged": true,
+  "original_study_core_seconds": 6360,
+  "followup_core_seconds": 4842,
+  "total_study_core_seconds": 11202,
+  "primary_comparisons": [
+    {
+      "reference": "primary",
+      "budget": 120.0,
+      "strategy": "variance",
+      "mse_means": {
+        "uniform": 3.534012964485076e-06,
+        "variance": 4.133693523157771e-06,
+        "aware": 2.8562863384551043e-06
+      },
+      "reduction_vs_uniform_percent": -16.96882735573302,
+      "paired_mse_difference_vs_uniform": 5.996805586726955e-07,
+      "paired_difference_se": 1.5913303703462247e-06,
+      "shared_reference_sd_of_difference": 2.3835945377355768e-07,
+      "reference_precision_sufficient": true
+    },
+    {
+      "reference": "primary",
+      "budget": 120.0,
+      "strategy": "aware",
+      "mse_means": {
+        "uniform": 3.534012964485076e-06,
+        "variance": 4.133693523157771e-06,
+        "aware": 2.8562863384551043e-06
+      },
+      "reduction_vs_uniform_percent": 19.177253531346906,
+      "paired_mse_difference_vs_uniform": -6.777266260299713e-07,
+      "paired_difference_se": 7.494884314259308e-07,
+      "shared_reference_sd_of_difference": 3.768320616453846e-07,
+      "reference_precision_sufficient": false
+    },
+    {
+      "reference": "primary",
+      "budget": 240.0,
+      "strategy": "variance",
+      "mse_means": {
+        "uniform": 1.829989181751809e-06,
+        "variance": 1.379562682908915e-06,
+        "aware": 9.757451274424372e-07
+      },
+      "reduction_vs_uniform_percent": 24.61361538824565,
+      "paired_mse_difference_vs_uniform": -4.504264988428942e-07,
+      "paired_difference_se": 1.0526933370501236e-06,
+      "shared_reference_sd_of_difference": 2.663532339493331e-07,
+      "reference_precision_sufficient": true
+    },
+    {
+      "reference": "primary",
+      "budget": 240.0,
+      "strategy": "aware",
+      "mse_means": {
+        "uniform": 1.829989181751809e-06,
+        "variance": 1.379562682908915e-06,
+        "aware": 9.757451274424372e-07
+      },
+      "reduction_vs_uniform_percent": 46.68027892337715,
+      "paired_mse_difference_vs_uniform": -8.542440543093718e-07,
+      "paired_difference_se": 5.735030237118164e-07,
+      "shared_reference_sd_of_difference": 3.0025635953578046e-07,
+      "reference_precision_sufficient": false
+    }
+  ],
+  "verification_scope": "cached means, diagnostics arithmetic, frozen source/configuration/input hashes, full saved Slurm accounting and ledgers; raw chains remain on CARC",
+  "archive_sha256": "59ed2c6c7eae6d1759f0167712dcaab6ea9330c34009614eb91d3a85512f2d67",
+  "local_full_comparison_reproduced": true,
+  "paired_t95_intervals_conditional": [
+    {
+      "budget": 120.0,
+      "aware_minus_uniform": -6.777266260299713e-07,
+      "lower": -2.758640112864873e-06,
+      "upper": 1.4031868608049303e-06
+    },
+    {
+      "budget": 240.0,
+      "aware_minus_uniform": -8.542440543093718e-07,
+      "lower": -2.4465437173101816e-06,
+      "upper": 7.380556086914378e-07
+    }
+  ],
+  "paired_interval_caveat": "exploratory t interval, df=4; normality assumption, conditional on shared reference, no multiplicity correction"
+}

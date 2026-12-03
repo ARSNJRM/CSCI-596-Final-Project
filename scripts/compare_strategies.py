@@ -45,7 +45,74 @@ def write_csv(path, rows):
         writer.writerows(rows)
 
 
-def compare(inputs, reference, out, repeats=5, budgets=2):
+def reference_sensitivity(points, reference, alternatives=(), max_reference_fraction=0.5):
+    """Keep the primary estimate fixed; expose dependence on reference noise.
+
+    The reference contribution to a difference of MSEs is linear, conditional
+    on the production means. Its SD assumes independent reference errors across
+    temperatures and uses the measured reference SEs. This is a diagnostic,
+    not a confidence interval or an equivalence/superiority test.
+    """
+    if not math.isfinite(max_reference_fraction) or max_reference_fraction <= 0:
+        raise ValueError('reference precision fraction must be positive')
+    primary = json.loads(Path(reference).read_text())
+    grid = {r['temperature_id']: r['T'] for r in primary['temperatures']}
+    views = []
+    for label, path in [('primary', reference)] + list(alternatives):
+        ref = json.loads(Path(path).read_text())
+        if ref.get('validated') is not True or ref['L'] != primary['L']:
+            raise ValueError('sensitivity references must be validated and match L')
+        rows = {r['temperature_id']: r for r in ref['temperatures']}
+        if len(rows) != len(ref['temperatures']) or {i:r['T'] for i,r in rows.items()} != grid:
+            raise ValueError('sensitivity reference grid differs')
+        views.append((label, rows))
+        for group in ('length_0', 'rand', 'up'):
+            if ref.get('checks'):
+                subset = {i: dict(T=grid[i], abs_m=ref['checks'][str(i)]['abs_m']['groups'][group]['mean'],
+                                  se=ref['checks'][str(i)]['abs_m']['groups'][group]['se']) for i in grid}
+                views.append((f'{label}/{group}', subset))
+    if len({label for label,_ in views}) != len(views):
+        raise ValueError('reference labels must be unique')
+    results = []
+    for label, ref in views:
+        if any(not math.isfinite(r['abs_m']) or not 0 <= r['abs_m'] <= 1
+               or r['se'] is None or not math.isfinite(r['se']) or r['se'] < 0 for r in ref.values()):
+            raise ValueError('invalid sensitivity reference mean/SE')
+        for budget in sorted({p['budget'] for p in points}):
+            grouped = defaultdict(dict)
+            for p in points:
+                if p['budget'] == budget:
+                    grouped[(p['rep'],p['strategy'])][p['temperature_id']] = p['abs_m']
+            if any(set(xs) != set(grid) for xs in grouped.values()):
+                raise ValueError('incomplete sensitivity grid')
+            mse = {key:float(np.mean([(x-ref[i]['abs_m'])**2 for i,x in xs.items()]))
+                   for key,xs in grouped.items()}
+            summaries = {s:mean_se([v for (rep,strategy),v in mse.items() if strategy==s])[0]
+                         for s in STRATEGIES}
+            for s in STRATEGIES:
+                if s == 'uniform': continue
+                reps = sorted(rep for rep,strategy in mse if strategy==s)
+                delta,se = mean_se([mse[(rep,s)]-mse[(rep,'uniform')] for rep in reps])
+                reference_variance = 0.0
+                for i in grid:
+                    gap = float(np.mean([grouped[(rep,s)][i]-grouped[(rep,'uniform')][i] for rep in reps]))
+                    reference_variance += (2*gap*ref[i]['se']/len(grid))**2
+                ref_sd = math.sqrt(reference_variance)
+                sufficient = se is not None and se > 0 and ref_sd <= max_reference_fraction*se
+                results.append(dict(reference=label,budget=budget,strategy=s,mse_means=summaries,
+                    reduction_vs_uniform_percent=100*(1-summaries[s]/summaries['uniform'])
+                        if summaries['uniform']>0 else None,
+                    paired_mse_difference_vs_uniform=delta,paired_difference_se=se,
+                    shared_reference_sd_of_difference=ref_sd,reference_precision_sufficient=sufficient))
+    return dict(primary_reference_sha256=hashlib.sha256(Path(reference).read_bytes()).hexdigest(),
+        max_reference_sd_fraction_of_paired_se=max_reference_fraction,
+        precision_rule='reference SD <= fixed fraction of between-repeat paired SE; diagnostic only',
+        assumptions='independent reference errors across temperatures; estimated SEs; production means held fixed',
+        limitation='subgroups are sensitivity checks, not independent repetitions of the study; no reference selected by ranking',
+        comparisons=results)
+
+
+def compare(inputs, reference, out, repeats=5, budgets=2, sensitivity_references=()):
     if repeats < 2 or budgets < 1:
         raise ValueError('need at least two independent repeats and one budget')
     records, points = [], []
@@ -81,6 +148,8 @@ def compare(inputs, reference, out, repeats=5, budgets=2):
         seen.add((budget,rep))
         manifest['_root'] = str(root)
         ref = reference_table(reference, manifest)
+        for _, alternative in sensitivity_references:
+            reference_table(alternative, manifest)
         reference_rows = ref
         ref_floor = float(np.mean([r['se']**2 for r in ref.values()]))
         job_cost = json.loads((root/'job_cost.json').read_text())
@@ -149,14 +218,21 @@ def compare(inputs, reference, out, repeats=5, budgets=2):
     (out/'reference.json').write_bytes(ref_bytes)
     write_csv(out/'runs.csv',records)
     write_csv(out/'summary.csv',summaries)
+    sensitivity = reference_sensitivity(points, reference, sensitivity_references)
+    save(out/'reference_sensitivity.json', sensitivity)
     save(out/'comparison.json',dict(expected_repeats=repeats,expected_budgets=budgets,
          design_complete=complete,all_costs_matched=all(r['cost_matched'] for r in records),
          all_uncertainties_stable=all(r['all_uncertainties_stable'] for r in records),
          reference_sha256=hashlib.sha256(ref_bytes).hexdigest(),reference_noise_floor=ref_floor,
+         reference_noise_note='mean estimated reference SE squared; not a hard lower bound on observed MSE',
+         reference_precision_sufficient=all(r['reference_precision_sufficient'] for r in sensitivity['comparisons']
+                                          if r['reference']=='primary'),
          reference_independence='declared; supplied seeds checked against every run',
          uncertainty='mean +/- between-repeat standard error conditional on the shared reference; not a 95% confidence interval',
          cross_budget_note='same repeat may reuse seeds across budgets; budgets are correlated',
-         retained_mismatches=True,source_snapshot_sha256=expected_code))
+         retained_mismatches=True,source_snapshot_sha256=expected_code,
+         analysis_source_sha256={name:hashlib.sha256((Path(__file__).parent/name).read_bytes()).hexdigest()
+                                for name in ('compare_strategies.py','analyze_experiment.py')}))
     import matplotlib
     matplotlib.use('Agg')
     import matplotlib.pyplot as plt
@@ -192,9 +268,13 @@ def main(argv=None):
     ap.add_argument('--out',required=True)
     ap.add_argument('--expected-repeats',type=int,default=5)
     ap.add_argument('--expected-budgets',type=int,default=2)
+    ap.add_argument('--sensitivity-reference', action='append', default=[], metavar='LABEL=PATH')
     ap.add_argument('inputs',nargs='+')
     args=ap.parse_args(argv)
-    compare(args.inputs,args.reference,args.out,args.expected_repeats,args.expected_budgets)
+    alternatives = [value.split('=',1) for value in args.sensitivity_reference]
+    if any(len(pair)!=2 or not pair[0] or not pair[1] for pair in alternatives):
+        ap.error('--sensitivity-reference requires LABEL=PATH')
+    compare(args.inputs,args.reference,args.out,args.expected_repeats,args.expected_budgets,alternatives)
 
 
 if __name__=='__main__':

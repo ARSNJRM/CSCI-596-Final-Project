@@ -74,6 +74,12 @@ def reference_table(path, manifest):
     if path is None:
         return None
     ref = json.loads(Path(path).read_text())
+    if ref.get('validated') is not True:
+        raise ValueError('reference checks must pass before analysis')
+    reference_seeds = ref.get('master_seeds', [])
+    if (not reference_seeds or len(set(reference_seeds)) != len(reference_seeds)
+            or any(type(seed) is not int or not 0 <= seed < 2**64 for seed in reference_seeds)):
+        raise ValueError('reference needs unique recorded integer master seeds')
     if ref['L'] != manifest['config']['base']['L'] or ref.get('independent') is not True:
         raise ValueError('reference must declare independence and match finite lattice L')
     table = {int(row['temperature_id']): row for row in ref['temperatures']}

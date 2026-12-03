@@ -1,0 +1,9 @@
+{
+  "original_study_core_seconds": 6360,
+  "reference_followup_core_seconds": 4842,
+  "total_physical_study_core_seconds": 11202,
+  "includes_failed_reference_attempt": true,
+  "production_rerun_core_seconds": 0,
+  "reference_costs_outside_policy_budgets": true,
+  "all_job_costs_finalized": true
+}

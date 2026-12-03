@@ -1,0 +1,8 @@
+# Keep runnable scripts portable between Windows preparation and Linux execution.
+*.py text eol=lf
+*.sh text eol=lf
+*.sbatch text eol=lf
+*.md text eol=lf
+
+# Preserve the reference bytes used by the recorded SHA-256 hashes.
+artifacts/**/reference.json -text

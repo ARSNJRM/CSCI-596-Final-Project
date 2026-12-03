@@ -231,13 +231,22 @@ def finish(directory):
           f'all_costs_matched={flags["all_costs_matched"]}\nDownload: {bundle}')
 
 
-def archive_results(root,manifest):
+def archive_results(root,manifest,bundle=None):
     # Compact deliverable; all raw CSVs and per-job provenance stay on CARC.
-    bundle=root/'step8_9_results.tar.gz'
+    bundle=Path(bundle) if bundle is not None else root/'step8_9_results.tar.gz'
     with tarfile.open(bundle,'w:gz') as tar:
         tar.add(root/'comparison',arcname='comparison')
         tar.add(root/'study.json',arcname='study.json')
         tar.add(Path(manifest['reference_root'])/'reference.json',arcname='reference.json')
+        reference_root=Path(manifest['reference_root'])
+        for name in ('manifest.json','timings.json','report_job.json'):
+            if (reference_root/name).exists():
+                tar.add(reference_root/name,arcname=f'reference_provenance/{name}')
+        for name in ('configs','source','analysis'):
+            if (reference_root/name).exists():
+                tar.add(reference_root/name,arcname=f'reference_provenance/{name}')
+        for record in root.glob('*_sacct.txt'):
+            tar.add(record,arcname=f'accounting/{record.name}')
         for name in manifest['source_sha256']:
             tar.add(Path(manifest['source'])/name,arcname=f'source_snapshot/{name}')
         for cell in manifest['runs']:
@@ -249,6 +258,9 @@ def archive_results(root,manifest):
                         'allocate_budget.py','reconcile_job_cost.py','diagnostics.json','commit.txt')]
             files += [p for p in ('cost_ledger.jsonl','report_job.json','sacct.txt','report_sacct.txt')
                       if (directory/p).exists()]
+            files += [p for p in ('source/python-packages.txt','source/changes.patch',
+                      'sample_accounting.txt','report_accounting.txt','calibration_model.json',
+                      'analysis/blocking.json','analysis/metrics.json') if (directory/p).exists()]
             for file in files:
                 tar.add(directory/file,arcname=f'runs/{name}/{file}')
     return bundle

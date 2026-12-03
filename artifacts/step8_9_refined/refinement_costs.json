@@ -1,0 +1,18 @@
+{
+  "reference_followup_core_seconds": 4840,
+  "new_reference_core_seconds": 1218,
+  "prior_attempt_core_seconds": 3622,
+  "stages": {
+    "sample": 1108,
+    "report": 110
+  },
+  "prior_attempt_stages": {
+    "sample": 2900,
+    "report": 722,
+    "finish": 0
+  },
+  "finish_job_cost_pending_completion": false,
+  "production_rerun_core_seconds": 0,
+  "finish_core_seconds": 2,
+  "total_followup_core_seconds": 4842
+}
