@@ -1,0 +1,103 @@
+{
+  "config": {
+    "L": 128,
+    "init": "rand",
+    "q": 0.5,
+    "burnin_sweeps": 2000,
+    "pilot_sweeps": 6000,
+    "temperatures": [
+      {
+        "temperature_id": 0,
+        "T": 1.5
+      },
+      {
+        "temperature_id": 1,
+        "T": 1.9
+      },
+      {
+        "temperature_id": 2,
+        "T": 2.1
+      },
+      {
+        "temperature_id": 3,
+        "T": 2.2
+      },
+      {
+        "temperature_id": 4,
+        "T": 2.27
+      },
+      {
+        "temperature_id": 5,
+        "T": 2.35
+      },
+      {
+        "temperature_id": 6,
+        "T": 2.5
+      },
+      {
+        "temperature_id": 7,
+        "T": 2.9
+      },
+      {
+        "temperature_id": 8,
+        "T": 3.5
+      }
+    ],
+    "layouts": [
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        1,
+        4
+      ],
+      [
+        1,
+        8
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        4,
+        1
+      ],
+      [
+        8,
+        1
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        2,
+        4
+      ],
+      [
+        4,
+        2
+      ]
+    ],
+    "trial_seeds": [
+      59610,
+      59611,
+      59612
+    ],
+    "order_seed": 596
+  },
+  "launcher": "srun",
+  "binary_sha256": "318f4d8b421e2c1a661540e240082981542967b652538ced681d7a7c03ee9fb1",
+  "build_features": [
+    "openmp=1",
+    "mpi=1"
+  ],
+  "platform": "Linux-4.18.0-553.126.1.el8_10.x86_64-x86_64-with-glibc2.28",
+  "slurm_job_id": "16049055"
+}

@@ -1,0 +1,7 @@
+{
+  "slurm_job_id": "16049055",
+  "archive_sha256": {
+    "strong_scaling.tar.gz": "3bd9645e8fcf7938e35d8b378b0cfbe4df8e00c9fdb192801bbd610c5793a538",
+    "benchmark_source.tar.gz": "fb2e2e7fd2116722a5ff8ad32ed7cf149cf902487ec443b61767e2aace1705ee"
+  }
+}

@@ -6,3 +6,9 @@
 
 # Preserve the reference bytes used by the recorded SHA-256 hashes.
 artifacts/**/reference.json -text
+
+# Preserve files checked byte-for-byte against the Discovery result archive.
+artifacts/step10/build-info.txt -text
+artifacts/step10/environment.txt -text
+artifacts/step10/scaling/* -text
+artifacts/step10/scaling/*.csv whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol

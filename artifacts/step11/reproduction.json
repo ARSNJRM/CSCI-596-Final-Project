@@ -1,0 +1,22 @@
+{
+  "analysis": "Recomputed from saved production means and timing records",
+  "python": "3.11.9",
+  "numpy": "2.4.6",
+  "matplotlib": "3.11.2",
+  "strategy": {
+    "archive_sha256": "59ed2c6c7eae6d1759f0167712dcaab6ea9330c34009614eb91d3a85512f2d67",
+    "paired_repetitions": 10,
+    "matched_policy_rows": 30,
+    "matched_summary_rows": 6,
+    "reference_sha256": "caff30826042a47b2307ec914e7cbe072bab4a7de8d11958991acf7d2ba9ee15"
+  },
+  "scaling": {
+    "slurm_job_id": "16049055",
+    "archives": {
+      "strong_scaling.tar.gz": "3bd9645e8fcf7938e35d8b378b0cfbe4df8e00c9fdb192801bbd610c5793a538",
+      "benchmark_source.tar.gz": "fb2e2e7fd2116722a5ff8ad32ed7cf149cf902487ec443b61767e2aace1705ee"
+    },
+    "matched_layouts": 10,
+    "verified_trials": 30
+  }
+}

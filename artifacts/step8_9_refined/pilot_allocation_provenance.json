@@ -1,0 +1,10 @@
+{
+  "method": "Pilot chains replayed from frozen configurations and seeds using the archived simulator and diagnostic code. The two OpenMP threads per chain were preserved. An MPI rank only assigns temperature tasks.",
+  "crosscheck": "Replay regenerated each extension request and all three original production sweep vectors for every run, using recorded Discovery calibration and planning allowance. Step 8-9 production was not rerun.",
+  "source_archive_sha256": "59ed2c6c7eae6d1759f0167712dcaab6ea9330c34009614eb91d3a85512f2d67",
+  "pilot_attempts": 20,
+  "matched_frozen_plans": 30,
+  "temperature_records": 90,
+  "records_with_g_fallback": 0,
+  "records_with_variance_fallback": 0
+}
